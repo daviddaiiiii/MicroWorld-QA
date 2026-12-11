@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>MicroWorld-QA · 显微成像图谱与模型评测</title>
+  <link rel="stylesheet" href="./assets/site.css">
+  <script src="./assets/bench_data.js"></script>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="wrap masthead">
+      <a class="wordmark" href="#top">MicroWorld<span>-QA</span></a>
+      <nav aria-label="主导航">
+        <a href="#leaderboard">模型评测</a><a href="#atlas">案例图谱</a>
+        <a href="#sources">数据来源</a><a href="#protocol">评测协议</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <h1 id="page-title">显微成像图谱<br>与模型评测</h1>
+        <p class="lede">从活细胞事件到焦面诊断，从组织结构到分割质检。用同一组可审查的图像与判据评测视觉模型。</p>
+        <a class="primary" href="#atlas">浏览案例图谱 <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="showcase">
+        <div hidden id="showcase-modes" class="tabs" role="group" aria-label="对比模式"></div>
+        <div id="comparison" class="comparison">
+          <img id="comparison-right" alt="">
+          <img id="comparison-left" alt="">
+          <span class="split-line" aria-hidden="true"></span>
+          <span class="split-label" id="left-label"></span>
+          <span class="split-label right-label" id="right-label"></span>
+          <label class="visually-hidden" for="split">移动图像分界</label>
+          <input type="range" id="split" min="0" max="100" value="52">
+        </div>
+        <figcaption id="comparison-note"></figcaption>
+      </figure>
+      <dl id="kpis" class="kpis" aria-label="题库概况"></dl>
+      <details class="hero-models"><summary>查看目标模型阵容</summary><div id="hero-models"></div></details>
+    </section>
+
+    <section id="leaderboard">
+      <div class="section-head">
+        <div><h2>模型评测</h2><p>同一组盲测输入，分别比较裸眼判断和限额内的科研工具辅助。</p></div>
+        <div class="tabs" id="board-tabs" role="group" aria-label="排行榜视图">
+          <button type="button" data-board="pure_vision" aria-pressed="true">Track A · 裸眼纯视觉</button>
+          <button type="button" data-board="a800_sandbox" aria-pressed="false">Track B · A800 联网科研沙盒</button>
+        </div>
+      </div>
+      <div id="board-main">
+        <p id="track-note" class="track-note"></p>
+        <div class="table-scroll" tabindex="0" aria-label="可横向滚动的模型矩阵">
+          <table id="board-table"><thead></thead><tbody></tbody></table>
+        </div>
+        <p class="fineprint">质量分按有效作答取均值。表格标注覆盖率，延迟和 Token 仅汇总观测值。 <a href="./results/leaderboard.json">下载榜单 JSON</a></p>
+      </div>
+    </section>
+
+    <section id="atlas">
+      <div class="section-head">
+        <div><h2>案例图谱</h2><p>按支柱和来源筛选。全部 50 题可查看评分与作答，其中 15 题提供公开图像。</p></div>
+        <output id="case-count" class="pill" aria-live="polite"></output>
+      </div>
+      <div class="atlas-controls">
+        <div class="tabs" id="pillars" role="group" aria-label="任务支柱"></div>
+        <div class="filter-row">
+          <label>来源 <select id="origin">
+            <option value="">全部来源</option><option value="mt">mt 真机实拍</option>
+            <option value="trial">活细胞试测</option><option value="public">公开基准库</option>
+          </select></label>
+          <label class="toggle"><input type="checkbox" id="negatives">仅看困难负例</label>
+          <label class="search"><span class="visually-hidden">搜索案例</span>
+            <input type="search" id="case-search" placeholder="搜索案例、模态或来源">
+          </label>
+        </div>
+        <div id="subtasks" class="chips" role="group" aria-label="子任务"></div>
+      </div>
+      <div id="case-grid" class="case-grid"></div>
+    </section>
+
+    <section id="sources">
+      <div class="section-head">
+        <div><h2>公开资源与数据集</h2><p>查看公开原始资料、数据集与文献。</p></div>
+        <output id="source-count" class="pill" aria-live="polite"></output>
+      </div>
+      <div class="filter-row source-filters">
+        <label>支柱 <select id="source-pillar"><option value="">全部支柱</option></select></label>
+        <label>类别 <select id="source-category"><option value="">全部类别</option></select></label>
+      </div>
+      <div id="source-list" class="source-list"></div>
+    </section>
+
+    <section id="protocol">
+      <div class="section-head"><div><h2>评测协议</h2><p>显微图像问答的输入、评分与工具使用口径。</p></div></div>
+      <div class="protocol-layout">
+        <div>
+          <h3>三支柱盲评</h3>
+          <ol>
+            <li><strong>Event</strong> 评估事件判断、触发窗口与误触发。</li>
+            <li><strong>State</strong> 评估对焦、曝光、导航与 ROI 决策。</li>
+            <li><strong>Data</strong> 评估模态、结构、计数、扰动和分割质检。</li>
+          </ol>
+          <p>只向被测模型发送编号图像与盲测问题。模型需引用帧号或区域，并说明证据边界。同源素材应按组划分。</p>
+          <h3>计分</h3>
+          <p>总分由视觉准确度 50%、可靠性抗幻觉 25%、具身可执行性 25% 加权。结构化题先比较帧号、方向或计数误差。双评审用于开放题的图像证据、证据边界与行动建议。延迟、首字与 Token 消耗独立汇报。</p>
+          <p>Track A 只接收匿名像素和问题。Track B 可通过受控连接使用 A800 图像分析，每题至多两次。两条赛道独立计分。</p>
+        </div>
+        <div class="command-panel">
+          <h3>发布结果</h3>
+          <p>公开版包含 50 道题的问答与评分。图像按来源许可发布，案例内保留出处。</p>
+          <p><a href="https://github.com/daviddaiiiii/MicroWorld-QA/tree/main/results">GitHub 逐题结果</a> · <a href="https://github.com/daviddaiiiii/MicroWorld-QA/blob/main/ATTRIBUTION.md">图像署名与许可</a></p>
+        </div>
+      </div>
+      <div class="guardrails">
+        <h3>A800 沙盒的五条规则</h3>
+        <div class="table-scroll" tabindex="0" aria-label="A800 沙盒允许与禁止事项">
+          <table class="guardrail-table">
+            <thead><tr><th scope="col">规则</th><th scope="col">允许</th><th scope="col">禁止</th></tr></thead>
+            <tbody id="a800-rules"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap site-footer"><span>MicroWorld-QA · OpenMHS</span><a href="#top">回到顶部 ↑</a></footer>
+
+  <dialog id="inspector" aria-labelledby="inspect-title">
+    <div class="inspector-panel">
+      <header class="inspect-header">
+        <div><div id="inspect-meta" class="inspect-meta"></div><h2 id="inspect-title"></h2></div>
+        <button type="button" id="close-inspect" aria-label="关闭案例">关闭 <span aria-hidden="true">×</span></button>
+      </header>
+      <div class="inspect-layout">
+        <div class="viewer" id="case-viewer">
+          <div class="tabs viewer-tabs" id="viewer-tabs" role="group" aria-label="图像检视方式">
+            <button type="button" data-view="frames" aria-pressed="true">逐帧检视</button>
+            <button type="button" data-view="strip" aria-pressed="false">拼图总览</button>
+          </div>
+          <div class="viewer-stage"><img id="inspect-image" alt=""></div>
+          <div id="frame-controls" class="frame-controls">
+            <button type="button" id="play">播放</button>
+            <label>速度 <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+            <input id="scrub" type="range" min="1" value="1" aria-label="选择帧">
+            <output id="frame-meter"></output>
+          </div>
+          <div id="filmstrip" class="filmstrip" aria-label="帧缩略图"></div>
+        </div>
+        <aside class="case-review">
+          <p id="media-note" class="fineprint"></p>
+          <div class="command-heading"><h3>盲测提示词</h3><button type="button" data-copy="inspect-prompt">复制</button></div>
+          <p id="inspect-prompt"></p><span id="prompt-copy-status" class="fineprint" aria-live="polite"></span>
+          <details id="truth"><summary>参考答案与评分细则</summary><div id="truth-content"></div></details>
+        </aside>
+      </div>
+      <section class="arena"><h3>模型回答对照</h3><div id="arena-content"></div></section>
+    </div>
+  </dialog>
+  <noscript><p class="wrap">启用 JavaScript 后可浏览图谱、模型矩阵和评测详情。</p></noscript>
+  <script src="./assets/site_app.js"></script>
+</body>
+</html>

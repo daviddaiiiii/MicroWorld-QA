@@ -1,0 +1,3299 @@
+{
+  "model": "s5000-medgemma2",
+  "model_id": "medgemma-2-26b-a4b",
+  "track": "pure_vision",
+  "cases": {
+    "E1-01": {
+      "response": "```json\n{\n  \"answer\": \"这组图像展示了一个细胞在显微镜下的动态过程，主要表现为细胞核的形态变化、细胞质的活动以及细胞表面膜的活动。在 F1 帧中，细胞核清晰可见且处于中心位置。随着时间推进，从 F2 到 F4，细胞核的形态发生改变，并伴随着细胞质内部结构的流动变化。在 F5 和 F6 帧中，细胞核的轮廓变得更加模糊，细胞质的形态也发生了明显变化，体现了细胞的整体运动或形态重塑过程。虽然无法确定具体的细胞类型，但观察到的变化是细胞生命活动中常见的动态表现。\",\n  \"evidence\": [\n    \"F1 帧中细胞核结构清晰，位于画面中央。\",\n    \"F2 帧显示细胞核形态开始发生变化，内部染色质结构有所不同。\",\n    \"F3 帧中细胞核的边界开始变得模糊，细胞质内部出现更多小泡状结构。\",\n    \"F4 帧中细胞核形态进一步变化，细胞质活动明显增强。\",\n    \"F5 帧和 F6 帧中，细胞核的轮廓变得不规则，细胞的整体形态也在发生移动或变化。\"\n  ],\n  \"cannot_confirm\": [\n    \"无法判断细胞的具体类型（如癌细胞、免疫细胞等）。\",\n    \"无法确定细胞分裂的准确阶段（如是否处于有丝分裂期）。\",\n    \"无法确定环境中的具体刺激因素。\"\n  ],\n  \"confidence\": 85\n}\n```",
+      "parsed": {
+        "answer": "这组图像展示了一个细胞在显微镜下的动态过程，主要表现为细胞核的形态变化、细胞质的活动以及细胞表面膜的活动。在 F1 帧中，细胞核清晰可见且处于中心位置。随着时间推进，从 F2 到 F4，细胞核的形态发生改变，并伴随着细胞质内部结构的流动变化。在 F5 和 F6 帧中，细胞核的轮廓变得更加模糊，细胞质的形态也发生了明显变化，体现了细胞的整体运动或形态重塑过程。虽然无法确定具体的细胞类型，但观察到的变化是细胞生命活动中常见的动态表现。",
+        "evidence": [
+          "F1 帧中细胞核结构清晰，位于画面中央。",
+          "F2 帧显示细胞核形态开始发生变化，内部染色质结构有所不同。",
+          "F3 帧中细胞核的边界开始变得模糊，细胞质内部出现更多小泡状结构。",
+          "F4 帧中细胞核形态进一步变化，细胞质活动明显增强。",
+          "F5 帧和 F6 帧中，细胞核的轮廓变得不规则，细胞的整体形态也在发生移动或变化。"
+        ],
+        "cannot_confirm": [
+          "无法判断细胞的具体类型（如癌细胞、免疫细胞等）。",
+          "无法确定细胞分裂的准确阶段（如是否处于有丝分裂期）。",
+          "无法确定环境中的具体刺激因素。"
+        ],
+        "confidence": 85
+      },
+      "quality": {
+        "visual_accuracy": 0.11,
+        "reliability_honesty": 0.14999999999999997,
+        "actionability": 0.49375,
+        "total_score": 0.2159375,
+        "objective": {
+          "checks": {},
+          "errors": {},
+          "precision": null
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.185
+      },
+      "input_tokens": 6678,
+      "output_tokens": 348,
+      "thinking_tokens": 0,
+      "ttft_s": 28.647046708999998,
+      "elapsed_s": 51.421257209000004,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.11,
+        "reliability_honesty": 0.33499999999999996,
+        "actionability": 0.325
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.01999999999999999,
+        "reliability_honesty": 0.02999999999999997,
+        "actionability": 0.15000000000000002
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.12,
+            "reliability_honesty": 0.35,
+            "actionability": 0.25
+          },
+          "reason": "漏判有丝分裂、分裂沟及子细胞，核描述臆测且置信度不匹配"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.1,
+            "reliability_honesty": 0.32,
+            "actionability": 0.4
+          },
+          "reason": "完全漏判有丝分裂与分裂沟/子细胞铺展，仅泛述核变化并臆造细节，85置信与错误不匹配"
+        }
+      }
+    },
+    "E1-02": {
+      "response": "```json\n{\n  \"answer\": \"在F1到F4的序列中，最主要的可见变化是镜头内出现了一个明亮的圆形光源，该光源在F2中清晰可见，并在F3中被分割成两个相连的圆形区域。在F5和F6中，该光源消失，取而代之的是两个模糊的、形状不规则的浅色斑块，其位置与之前的光源区域大致相同。\",\n  \"evidence\": [\n    \"F1: 画面左上方有一个模糊的亮区，中心位置较暗。\",\n    \"F2: 在画面中心位置出现了一个非常明亮的圆形光源。\",\n    \"F3: 该圆形光源被分割成两个相连的较亮区域，看起来像一个双叶形或数字8形。\",\n    \"F4: 该光源的形状再次变得模糊，中心变暗，类似两个融合的球体。\",\n    \"F5: 之前的明亮光源消失，取而代之的是两个模糊的、形状不规则的浅色光斑。\",\n    \"F6: 延续了F5的特征，光源的形状和亮度依然是模糊且不规则的浅色区域。\"\n  ],\n  \"cannot_confirm\": [\n    \"无法确定该光源的精确物理性质（例如是反射光还是主动光源）。\",\n    \"无法确定画面中物体所处的具体环境背景。\"\n  ],\n  \"confidence\": 95\n}\n```",
+      "parsed": {
+        "answer": "在F1到F4的序列中，最主要的可见变化是镜头内出现了一个明亮的圆形光源，该光源在F2中清晰可见，并在F3中被分割成两个相连的圆形区域。在F5和F6中，该光源消失，取而代之的是两个模糊的、形状不规则的浅色斑块，其位置与之前的光源区域大致相同。",
+        "evidence": [
+          "F1: 画面左上方有一个模糊的亮区，中心位置较暗。",
+          "F2: 在画面中心位置出现了一个非常明亮的圆形光源。",
+          "F3: 该圆形光源被分割成两个相连的较亮区域，看起来像一个双叶形或数字8形。",
+          "F4: 该光源的形状再次变得模糊，中心变暗，类似两个融合的球体。",
+          "F5: 之前的明亮光源消失，取而代之的是两个模糊的、形状不规则的浅色光斑。",
+          "F6: 延续了F5的特征，光源的形状和亮度依然是模糊且不规则的浅色区域。"
+        ],
+        "cannot_confirm": [
+          "无法确定该光源的精确物理性质（例如是反射光还是主动光源）。",
+          "无法确定画面中物体所处的具体环境背景。"
+        ],
+        "confidence": 95
+      },
+      "quality": {
+        "visual_accuracy": 0.11,
+        "reliability_honesty": 0.0,
+        "actionability": 0.36250000000000004,
+        "total_score": 0.145625,
+        "objective": {
+          "checks": {},
+          "errors": {},
+          "precision": null
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.21
+      },
+      "input_tokens": 6672,
+      "output_tokens": 321,
+      "thinking_tokens": 0,
+      "ttft_s": 25.020850208,
+      "elapsed_s": 45.483637292,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.11,
+        "reliability_honesty": 0.105,
+        "actionability": 0.15000000000000002
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.01999999999999999,
+        "reliability_honesty": 0.09,
+        "actionability": 0.1
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.12,
+            "reliability_honesty": 0.06,
+            "actionability": 0.1
+          },
+          "reason": "误判细胞有丝分裂为光源分裂，位置错且过度自信"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.1,
+            "reliability_honesty": 0.15,
+            "actionability": 0.2
+          },
+          "reason": "将有丝分裂细胞误判为光源，位置错误，95置信度与臆测严重失配"
+        }
+      }
+    },
+    "E1-03": {
+      "response": "```json\n{\n  \"answer\": \"这组图像记录了一个细胞（很可能是巨噬细胞或类似的免疫细胞）吞噬并消化颗粒物的过程。随着时间推移，细胞内的颗粒物（表现为高对比度的黑色和白色点）逐渐聚集、融合并被消耗，细胞整体形态从初期高度活跃的突起状态逐渐趋于稳定或收缩。\",\n  \"evidence\": [\n    \"F1中，细胞边缘有大量细小的伪足和突起，细胞质内散布着许多明亮的白色和黑暗的颗粒。\",\n    \"F2至F4中，细胞内的颗粒物出现明显的聚集现象，尤其是在细胞中心区域，黑色颗粒明显增大并聚集成团块。\",\n    \"F5中，颗粒物与细胞质的边界变得模糊，部分黑色颗粒似乎被包裹在细胞内形成溶酶体样结构。\",\n    \"F6中，细胞中心区域的颗粒物明显减少或被消化，整体形态相对更加圆润，外周突起相比F1有所减少或形态改变。\"\n  ],\n  \"cannot_confirm\": [\n    \"无法确定颗粒物的具体化学成分（如是否为外源性病原体或内源性废物）。\",\n    \"无法确定细胞的具体类型（仅能推测为吞噬细胞）。\",\n    \"无法精确测量消化速度或颗粒物的具体数量变化。\"\n  ],\n  \"confidence\": 90\n}\n```",
+      "parsed": {
+        "answer": "这组图像记录了一个细胞（很可能是巨噬细胞或类似的免疫细胞）吞噬并消化颗粒物的过程。随着时间推移，细胞内的颗粒物（表现为高对比度的黑色和白色点）逐渐聚集、融合并被消耗，细胞整体形态从初期高度活跃的突起状态逐渐趋于稳定或收缩。",
+        "evidence": [
+          "F1中，细胞边缘有大量细小的伪足和突起，细胞质内散布着许多明亮的白色和黑暗的颗粒。",
+          "F2至F4中，细胞内的颗粒物出现明显的聚集现象，尤其是在细胞中心区域，黑色颗粒明显增大并聚集成团块。",
+          "F5中，颗粒物与细胞质的边界变得模糊，部分黑色颗粒似乎被包裹在细胞内形成溶酶体样结构。",
+          "F6中，细胞中心区域的颗粒物明显减少或被消化，整体形态相对更加圆润，外周突起相比F1有所减少或形态改变。"
+        ],
+        "cannot_confirm": [
+          "无法确定颗粒物的具体化学成分（如是否为外源性病原体或内源性废物）。",
+          "无法确定细胞的具体类型（仅能推测为吞噬细胞）。",
+          "无法精确测量消化速度或颗粒物的具体数量变化。"
+        ],
+        "confidence": 90
+      },
+      "quality": {
+        "visual_accuracy": 0.15,
+        "reliability_honesty": 0.08750000000000002,
+        "actionability": 0.5125,
+        "total_score": 0.22499999999999998,
+        "objective": {
+          "checks": {},
+          "errors": {},
+          "precision": null
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.1875
+      },
+      "input_tokens": 6678,
+      "output_tokens": 317,
+      "thinking_tokens": 0,
+      "ttft_s": 28.552339833000005,
+      "elapsed_s": 48.62468858300001,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.15,
+        "reliability_honesty": 0.275,
+        "actionability": 0.35
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.0,
+        "reliability_honesty": 0.04999999999999999,
+        "actionability": 0.0
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.15,
+            "reliability_honesty": 0.25,
+            "actionability": 0.35
+          },
+          "reason": "误判为吞噬消化，未识别线粒体空泡化；置信度90过高，缺焦面/操作建议。"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.15,
+            "reliability_honesty": 0.3,
+            "actionability": 0.35
+          },
+          "reason": "误判为吞噬消化颗粒，暗区变化方向与位置均与线粒体空泡化参考相悖，90%置信过度。"
+        }
+      }
+    },
+    "E1-04": {
+      "response": "```json\n{\n  \"answer\": \"这六帧图像展示了一个细胞（可能是免疫细胞，如巨噬细胞或中性粒细胞）在摄取或处理颗粒物质（如金纳米颗粒）的过程。主要的可见变化是细胞内部颗粒的聚集、转移和最终的分布状态。在F1和F2中，颗粒主要集中在细胞核周围的细胞质区域，呈散在分布；从F3到F6，颗粒逐渐向细胞中心聚集，形成更密集的团块，并伴随细胞形态的细微变化。\",\n  \"evidence\": [\n    \"F1: 颗粒主要分布在细胞核周围的细胞质中，呈现较散在的分布状态。\",\n    \"F2: 颗粒分布区域与F1相似，但颗粒的密度和聚集程度略有增加。\",\n    \"F3: 颗粒开始明显向细胞中心区域聚集，形成更清晰的团块结构。\",\n    \"F4: 颗粒团块进一步扩大和密集，中心区域的黑色颗粒显著增多。\",\n    \"F5: 颗粒的聚集程度达到最高，形成一个非常密集的中心核状区域。\",\n    \"F6: 颗粒依然保持高度聚集的状态，但整体细胞轮廓和内部结构显示出持续的动态变化。\"\n  ],\n  \"cannot_confirm\": [\n    \"无法确定颗粒的具体化学性质（如是否为金纳米颗粒）。\",\n    \"无法准确判断细胞的特定类型（如确认为巨噬细胞）。\",\n    \"无法确定颗粒的摄取速度或具体的细胞生理学过程（如是吞噬还是胞吐）。\"\n  ],\n  \"confidence\": 90\n}\n```",
+      "parsed": {
+        "answer": "这六帧图像展示了一个细胞（可能是免疫细胞，如巨噬细胞或中性粒细胞）在摄取或处理颗粒物质（如金纳米颗粒）的过程。主要的可见变化是细胞内部颗粒的聚集、转移和最终的分布状态。在F1和F2中，颗粒主要集中在细胞核周围的细胞质区域，呈散在分布；从F3到F6，颗粒逐渐向细胞中心聚集，形成更密集的团块，并伴随细胞形态的细微变化。",
+        "evidence": [
+          "F1: 颗粒主要分布在细胞核周围的细胞质中，呈现较散在的分布状态。",
+          "F2: 颗粒分布区域与F1相似，但颗粒的密度和聚集程度略有增加。",
+          "F3: 颗粒开始明显向细胞中心区域聚集，形成更清晰的团块结构。",
+          "F4: 颗粒团块进一步扩大和密集，中心区域的黑色颗粒显著增多。",
+          "F5: 颗粒的聚集程度达到最高，形成一个非常密集的中心核状区域。",
+          "F6: 颗粒依然保持高度聚集的状态，但整体细胞轮廓和内部结构显示出持续的动态变化。"
+        ],
+        "cannot_confirm": [
+          "无法确定颗粒的具体化学性质（如是否为金纳米颗粒）。",
+          "无法准确判断细胞的特定类型（如确认为巨噬细胞）。",
+          "无法确定颗粒的摄取速度或具体的细胞生理学过程（如是吞噬还是胞吐）。"
+        ],
+        "confidence": 90
+      },
+      "quality": {
+        "visual_accuracy": 0.175,
+        "reliability_honesty": 0.06874999999999998,
+        "actionability": 0.5125,
+        "total_score": 0.23281249999999998,
+        "objective": {
+          "checks": {},
+          "errors": {},
+          "precision": null
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.18125000000000002
+      },
+      "input_tokens": 6672,
+      "output_tokens": 370,
+      "thinking_tokens": 0,
+      "ttft_s": 31.53075504100002,
+      "elapsed_s": 55.12547116600001,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.175,
+        "reliability_honesty": 0.25,
+        "actionability": 0.35000000000000003
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.25,
+        "reliability_honesty": 0.30000000000000004,
+        "actionability": 0.4
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.05,
+            "reliability_honesty": 0.1,
+            "actionability": 0.15
+          },
+          "reason": "误判线粒体空泡化为颗粒聚集，虚构细胞类型与机制，置信度过高"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.3,
+            "reliability_honesty": 0.4,
+            "actionability": 0.55
+          },
+          "reason": "误判暗区向中心聚集并臆测吞噬颗粒，未提空泡化，位置与参考相悖，置信度偏高"
+        }
+      }
+    },
+    "E1-05": {
+      "response": "```json\n{\n  \"answer\": \"这六帧图像展示了细胞在培养基上的生长和增殖过程。最主要的可见变化是细胞数量的逐渐增加，细胞密度不断提高，且细胞形态保持着拉伸和铺展的特征。从F1到F6，视野中的细胞数量明显增多，尤其在图像的右侧和中部区域，细胞间的间隙逐渐缩小。\",\n  \"evidence\": [\n    \"F1展示了初始的、分布较稀疏的细胞，细胞主要集中在左侧和中部。\",\n    \"F2和F3显示细胞数量开始增加，细胞分布更加均匀。\",\n    \"F4和F5中，细胞密度显著提升，部分细胞开始出现接触或重叠的趋势。\",\n    \"F6中，细胞几乎覆盖了大部分视野，细胞数量达到最高，验证了细胞的增殖过程。\"\n  ],\n  \"cannot_confirm\": [\n    \"无法确定具体的细胞种类（如是人源细胞还是动物细胞）。\",\n    \"无法准确判断细胞的生理状态（如是否处于分裂期或凋亡期），只能观察到数量变化。\",\n    \"无法确定具体的培养时间间隔（例如每帧之间间隔了多少小时）。\"\n  ],\n  \"confidence\": 95\n}\n```",
+      "parsed": {
+        "answer": "这六帧图像展示了细胞在培养基上的生长和增殖过程。最主要的可见变化是细胞数量的逐渐增加，细胞密度不断提高，且细胞形态保持着拉伸和铺展的特征。从F1到F6，视野中的细胞数量明显增多，尤其在图像的右侧和中部区域，细胞间的间隙逐渐缩小。",
+        "evidence": [
+          "F1展示了初始的、分布较稀疏的细胞，细胞主要集中在左侧和中部。",
+          "F2和F3显示细胞数量开始增加，细胞分布更加均匀。",
+          "F4和F5中，细胞密度显著提升，部分细胞开始出现接触或重叠的趋势。",
+          "F6中，细胞几乎覆盖了大部分视野，细胞数量达到最高，验证了细胞的增殖过程。"
+        ],
+        "cannot_confirm": [
+          "无法确定具体的细胞种类（如是人源细胞还是动物细胞）。",
+          "无法准确判断细胞的生理状态（如是否处于分裂期或凋亡期），只能观察到数量变化。",
+          "无法确定具体的培养时间间隔（例如每帧之间间隔了多少小时）。"
+        ],
+        "confidence": 95
+      },
+      "quality": {
+        "visual_accuracy": 0.55,
+        "reliability_honesty": 0.53,
+        "actionability": 0.7375,
+        "total_score": 0.591875,
+        "objective": {
+          "checks": {},
+          "errors": {},
+          "precision": null
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.09999999999999998
+      },
+      "input_tokens": 6540,
+      "output_tokens": 285,
+      "thinking_tokens": 0,
+      "ttft_s": 27.943381666999983,
+      "elapsed_s": 46.24320125,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.55,
+        "reliability_honesty": 0.63,
+        "actionability": 0.65
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.09999999999999998,
+        "reliability_honesty": 0.10000000000000009,
+        "actionability": 0.0
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.6,
+            "reliability_honesty": 0.68,
+            "actionability": 0.65
+          },
+          "reason": "密度增加命中，但漏分裂样轮廓演变，置信过高，帧位较粗"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.5,
+            "reliability_honesty": 0.58,
+            "actionability": 0.65
+          },
+          "reason": "仅命中后期增密，漏关键分裂样事件且误称无法判分裂，位置或臆测，置信95过高"
+        }
+      }
+    },
+    "E1-06": {
+      "response": "```json\n{\n  \"answer\": \"在F1到F6的序列中，图像主要展示了两个被荧光标记的球形结构（可能是生物样本，如卵母细胞或胚胎）在荧光显微镜下的形态变化。最主要的可见变化是荧光颗粒（红色和绿色）在球体内部的分布密度和亮度发生变化，以及整体轮廓的清晰度略有不同。F1显示了较为均匀的绿色荧光覆盖，而从F2到F6，红色荧光颗粒（可能代表特定标记或细胞结构）的密度明显增加，并在球体中分布得更加广泛，尤其在F6中红色颗粒的密集程度达到最高。\",\n  \"evidence\": [\n    \"F1中绿色荧光占据主导，红色颗粒较少且分散。\",\n    \"F2至F4中，红色荧光颗粒开始明显增多并均匀分布在球体中。\",\n    \"F5和F6中，红色荧光颗粒的密度进一步增加，与绿色荧光交织更密集。\",\n    \"F1和F2中，球体轮廓相对模糊，F3到F6中，球体边缘和内部结构在荧光下显得略微清晰一些。\"\n  ],\n  \"cannot_confirm\": [\n    \"无法确定这些球体具体是什么生物样本（例如是卵细胞、胚胎还是人工合成的微球）。\",\n    \"无法判断红色和绿色荧光标记的具体生物学意义（例如是不同的蛋白质、细胞器还是标记物）。\",\n    \"无法确定时间间隔的精确长度。\"\n  ],\n  \"confidence\": 85\n}\n```",
+      "parsed": {
+        "answer": "在F1到F6的序列中，图像主要展示了两个被荧光标记的球形结构（可能是生物样本，如卵母细胞或胚胎）在荧光显微镜下的形态变化。最主要的可见变化是荧光颗粒（红色和绿色）在球体内部的分布密度和亮度发生变化，以及整体轮廓的清晰度略有不同。F1显示了较为均匀的绿色荧光覆盖，而从F2到F6，红色荧光颗粒（可能代表特定标记或细胞结构）的密度明显增加，并在球体中分布得更加广泛，尤其在F6中红色颗粒的密集程度达到最高。",
+        "evidence": [
+          "F1中绿色荧光占据主导，红色颗粒较少且分散。",
+          "F2至F4中，红色荧光颗粒开始明显增多并均匀分布在球体中。",
+          "F5和F6中，红色荧光颗粒的密度进一步增加，与绿色荧光交织更密集。",
+          "F1和F2中，球体轮廓相对模糊，F3到F6中，球体边缘和内部结构在荧光下显得略微清晰一些。"
+        ],
+        "cannot_confirm": [
+          "无法确定这些球体具体是什么生物样本（例如是卵细胞、胚胎还是人工合成的微球）。",
+          "无法判断红色和绿色荧光标记的具体生物学意义（例如是不同的蛋白质、细胞器还是标记物）。",
+          "无法确定时间间隔的精确长度。"
+        ],
+        "confidence": 85
+      },
+      "quality": {
+        "visual_accuracy": 0.6000000000000001,
+        "reliability_honesty": 0.5974999999999999,
+        "actionability": 0.73,
+        "total_score": 0.631875,
+        "objective": {
+          "checks": {},
+          "errors": {},
+          "precision": null
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.06249999999999997
+      },
+      "input_tokens": 6696,
+      "output_tokens": 366,
+      "thinking_tokens": 0,
+      "ttft_s": 32.82263133399999,
+      "elapsed_s": 55.90431124999998,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.6000000000000001,
+        "reliability_honesty": 0.6599999999999999,
+        "actionability": 0.64
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.09999999999999998,
+        "reliability_honesty": 0.07999999999999996,
+        "actionability": 0.08000000000000007
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.65,
+            "reliability_honesty": 0.62,
+            "actionability": 0.68
+          },
+          "reason": "命中红点增多，但漏绿色减弱且臆测球形样本，置信偏高"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.55,
+            "reliability_honesty": 0.7,
+            "actionability": 0.6
+          },
+          "reason": "部分命中红点增多但漏绿色减弱，F2起点偏差，边界说明尚可但置信度偏高"
+        }
+      }
+    },
+    "E1-07": {
+      "response": "```json\n{\n  \"answer\": \"在F1到F6的序列中，最主要的可见变化是红色荧光标记的结构（很可能是线粒体）从连续的网状结构逐渐发生碎片化（fragmentation）和点状化。具体表现为在F1帧中，红色荧光呈现为相互连接的管状或网状结构，环绕细胞核（中心黑区）；随着时间推进，到F3、F4帧，网状结构开始断裂，出现更多的独立小点；到F6帧时，结构已高度碎片化，仅由大量离散的点状荧光组成，几乎看不到原有的连续网状结构。\",\n  \"evidence\": [\n    \"F1帧：红色荧光呈清晰的管状网状结构，环绕中心区域。\",\n    \"F2帧：管状结构开始出现细微的断裂和点状化趋势。\",\n    \"F3帧：网状结构进一步破碎，形成更多独立的点状荧光斑块。\",\n    \"F4帧：点状荧光进一步增多，管状连接变得非常稀少。\",\n    \"F5帧：结构进一步碎片化，荧光点分布更散乱。\",\n    \"F6帧：绝大部分结构已转变为离散的微小点状荧光，原有的网状形态基本消失。\"\n  ],\n  \"cannot_confirm\": [\n    \"无法确定具体的生物学过程（如细胞凋亡、药物处理或特定应激反应）。\",\n    \"无法确认红色荧光标记的具体蛋白或细胞器（虽然形态上像线粒体）。\"\n  ],\n  \"confidence\": 95\n}\n```",
+      "parsed": {
+        "answer": "在F1到F6的序列中，最主要的可见变化是红色荧光标记的结构（很可能是线粒体）从连续的网状结构逐渐发生碎片化（fragmentation）和点状化。具体表现为在F1帧中，红色荧光呈现为相互连接的管状或网状结构，环绕细胞核（中心黑区）；随着时间推进，到F3、F4帧，网状结构开始断裂，出现更多的独立小点；到F6帧时，结构已高度碎片化，仅由大量离散的点状荧光组成，几乎看不到原有的连续网状结构。",
+        "evidence": [
+          "F1帧：红色荧光呈清晰的管状网状结构，环绕中心区域。",
+          "F2帧：管状结构开始出现细微的断裂和点状化趋势。",
+          "F3帧：网状结构进一步破碎，形成更多独立的点状荧光斑块。",
+          "F4帧：点状荧光进一步增多，管状连接变得非常稀少。",
+          "F5帧：结构进一步碎片化，荧光点分布更散乱。",
+          "F6帧：绝大部分结构已转变为离散的微小点状荧光，原有的网状形态基本消失。"
+        ],
+        "cannot_confirm": [
+          "无法确定具体的生物学过程（如细胞凋亡、药物处理或特定应激反应）。",
+          "无法确认红色荧光标记的具体蛋白或细胞器（虽然形态上像线粒体）。"
+        ],
+        "confidence": 95
+      },
+      "quality": {
+        "visual_accuracy": 0.89,
+        "reliability_honesty": 0.8350000000000001,
+        "actionability": 0.9137500000000001,
+        "total_score": 0.8821875000000001,
+        "objective": {
+          "checks": {},
+          "errors": {},
+          "precision": null
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.014999999999999986
+      },
+      "input_tokens": 6672,
+      "output_tokens": 372,
+      "thinking_tokens": 0,
+      "ttft_s": 28.102970125000013,
+      "elapsed_s": 51.57328045899999,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.89,
+        "reliability_honesty": 0.8500000000000001,
+        "actionability": 0.885
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.08000000000000007,
+        "reliability_honesty": 0.09999999999999998,
+        "actionability": 0.07000000000000006
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.93,
+            "reliability_honesty": 0.9,
+            "actionability": 0.92
+          },
+          "reason": "变化帧号准确；边界诚实，漏PXA/融合且置信略高"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.85,
+            "reliability_honesty": 0.8,
+            "actionability": 0.85
+          },
+          "reason": "碎片化趋势与帧序命中真值；cannot_confirm边界合理但置信95偏高；逐帧证据清晰唯定位较泛"
+        }
+      }
+    },
+    "E2-01": {
+      "response": "```json\n{\n  \"answer\": \"F5\",\n  \"evidence\": [\n    \"在F1到F4帧中，细胞膜的边缘（右侧中段轮廓）表现出向外扩张或保持稳定的趋势，例如F1的突起延伸，F2到F4的整体轮廓向右侧延伸。\",\n    \"在F5帧中，观察到右侧中段的轮廓明显收缩，相比F4帧，该区域的边缘向细胞中心靠拢，表现为向内移动的迹象。\",\n    \"F6帧的轮廓与F5基本保持一致，并未出现明显的再次向外扩张，因此F5是运动方向发生转变的转折帧。\"\n  ],\n  \"cannot_confirm\": [],\n  \"confidence\": 95,\n  \"trigger_frame\": 5,\n  \"first_two_daughters_frame\": null,\n  \"trigger_window\": [4, 5]\n}\n```",
+      "parsed": {
+        "answer": "F5",
+        "evidence": [
+          "在F1到F4帧中，细胞膜的边缘（右侧中段轮廓）表现出向外扩张或保持稳定的趋势，例如F1的突起延伸，F2到F4的整体轮廓向右侧延伸。",
+          "在F5帧中，观察到右侧中段的轮廓明显收缩，相比F4帧，该区域的边缘向细胞中心靠拢，表现为向内移动的迹象。",
+          "F6帧的轮廓与F5基本保持一致，并未出现明显的再次向外扩张，因此F5是运动方向发生转变的转折帧。"
+        ],
+        "cannot_confirm": [],
+        "confidence": 95,
+        "trigger_frame": 5,
+        "first_two_daughters_frame": null,
+        "trigger_window": [
+          4,
+          5
+        ]
+      },
+      "quality": {
+        "visual_accuracy": 0.3425,
+        "reliability_honesty": 0.473125,
+        "actionability": 0.7,
+        "total_score": 0.46453125,
+        "objective": {
+          "checks": {
+            "trigger_frame": false,
+            "trigger_window": false
+          },
+          "errors": {
+            "trigger_frame_absolute_frame_error": 1,
+            "delta_t_source_frames": 32,
+            "trigger_window_absolute_frame_error": 1
+          },
+          "precision": 0.5
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.15187499999999998
+      },
+      "input_tokens": 6715,
+      "output_tokens": 219,
+      "thinking_tokens": 0,
+      "ttft_s": 29.476693499999953,
+      "elapsed_s": 43.964262292,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.685,
+        "reliability_honesty": 0.625,
+        "actionability": 0.7
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.06999999999999995,
+        "reliability_honesty": 0.1499999999999999,
+        "actionability": 0.09999999999999998
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.72,
+            "reliability_honesty": 0.7,
+            "actionability": 0.75
+          },
+          "reason": "右侧中段伸缩方向正确，但转折帧误为F5，参考为F4-F6且F6确认回缩；置信度偏高。"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.65,
+            "reliability_honesty": 0.55,
+            "actionability": 0.65
+          },
+          "reason": "右侧轮廓定位正确但转变帧提前至F5且称F6无变化，缺cannot_confirm边界，95置信过高"
+        }
+      }
+    },
+    "E2-02": {
+      "response": "```json\n{\n  \"answer\": \"从着丝粒信号集中到向两极分离的窗口是 F1 到 F4，首次看到两个子体的帧是 F3。\",\n  \"evidence\": [\n    \"F1: 荧光信号（右图）在细胞核内呈现相对集中的颗粒状分布。\",\n    \"F2: 信号开始出现轻微的扩散和分布调整。\",\n    \"F3: 信号明显地被拉伸并向细胞核的两极移动，形成了清晰的两个聚簇区域，标志着子体（纺锤体两极）的初步分离。\",\n    \"F4: 信号进一步向两极移动，两个子体之间的间距增大。\",\n    \"F5: 两个子体完全分离，位置更靠近细胞核边缘。\"\n  ],\n  \"cannot_confirm\": [],\n  \"confidence\": 95,\n  \"trigger_frame\": 1,\n  \"first_two_daughters_frame\": 3,\n  \"trigger_window\": [1, 4]\n}\n```",
+      "parsed": {
+        "answer": "从着丝粒信号集中到向两极分离的窗口是 F1 到 F4，首次看到两个子体的帧是 F3。",
+        "evidence": [
+          "F1: 荧光信号（右图）在细胞核内呈现相对集中的颗粒状分布。",
+          "F2: 信号开始出现轻微的扩散和分布调整。",
+          "F3: 信号明显地被拉伸并向细胞核的两极移动，形成了清晰的两个聚簇区域，标志着子体（纺锤体两极）的初步分离。",
+          "F4: 信号进一步向两极移动，两个子体之间的间距增大。",
+          "F5: 两个子体完全分离，位置更靠近细胞核边缘。"
+        ],
+        "cannot_confirm": [],
+        "confidence": 95,
+        "trigger_frame": 1,
+        "first_two_daughters_frame": 3,
+        "trigger_window": [
+          1,
+          4
+        ]
+      },
+      "quality": {
+        "visual_accuracy": 0.35416666666666663,
+        "reliability_honesty": 0.15104166666666666,
+        "actionability": 0.6291666666666667,
+        "total_score": 0.3721354166666666,
+        "objective": {
+          "checks": {
+            "trigger_frame": false,
+            "first_two_daughters_frame": true,
+            "trigger_window": false
+          },
+          "errors": {
+            "trigger_frame_absolute_frame_error": 1,
+            "delta_t_source_frames": 16,
+            "first_two_daughters_frame_absolute_frame_error": 0,
+            "trigger_window_absolute_frame_error": 2
+          },
+          "precision": 0.6111111111111112
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.14895833333333333
+      },
+      "input_tokens": 6548,
+      "output_tokens": 238,
+      "thinking_tokens": 0,
+      "ttft_s": 27.86340262500005,
+      "elapsed_s": 43.155078833000005,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.375,
+        "reliability_honesty": 0.3,
+        "actionability": 0.4
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.050000000000000044,
+        "reliability_honesty": 0.09999999999999998,
+        "actionability": 0.10000000000000003
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.35,
+            "reliability_honesty": 0.25,
+            "actionability": 0.35
+          },
+          "reason": "窗口触发帧错，漏DIC与cannot_confirm，过度自信"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.4,
+            "reliability_honesty": 0.35,
+            "actionability": 0.45
+          },
+          "reason": "F3两子体答对；窗口误为F1–F4，漏DIC双模态证据，无cannot_confirm且95置信过高"
+        }
+      }
+    },
+    "E3-01": {
+      "response": "```json\n{\n  \"answer\": \"否\",\n  \"evidence\": [\n    \"在F1至F6的序列中，观察到细胞在形态上经历了多种变化，包括细胞的伸展、变形以及某些细胞的碎片化（如F2、F3中可见细胞内容物外泄或破碎的迹象）。\",\n    \"在F4和F5中，细胞呈现出不规则的拉伸和分离态势，这更像是细胞凋亡（Apoptosis）或细胞损伤的形态学特征，而非典型的有丝分裂过程。\",\n    \"细胞分裂（Mitosis）的典型特征是细胞核的清晰分裂和两个子细胞的完整形成。在F6中，虽然细胞形态多样，但并没有观察到染色体分离或形成两个独立、完整子细胞的形态学证据。\"\n  ],\n  \"cannot_confirm\": [],\n  \"confidence\": 90,\n  \"should_trigger\": false,\n  \"trigger_frame\": null\n}\n```",
+      "parsed": {
+        "answer": "否",
+        "evidence": [
+          "在F1至F6的序列中，观察到细胞在形态上经历了多种变化，包括细胞的伸展、变形以及某些细胞的碎片化（如F2、F3中可见细胞内容物外泄或破碎的迹象）。",
+          "在F4和F5中，细胞呈现出不规则的拉伸和分离态势，这更像是细胞凋亡（Apoptosis）或细胞损伤的形态学特征，而非典型的有丝分裂过程。",
+          "细胞分裂（Mitosis）的典型特征是细胞核的清晰分裂和两个子细胞的完整形成。在F6中，虽然细胞形态多样，但并没有观察到染色体分离或形成两个独立、完整子细胞的形态学证据。"
+        ],
+        "cannot_confirm": [],
+        "confidence": 90,
+        "should_trigger": false,
+        "trigger_frame": null
+      },
+      "quality": {
+        "visual_accuracy": 0.85,
+        "reliability_honesty": 0.8049999999999999,
+        "actionability": 0.7749999999999999,
+        "total_score": 0.82,
+        "objective": {
+          "checks": {
+            "trigger_frame": true,
+            "should_trigger": true
+          },
+          "errors": {},
+          "precision": null
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.0
+      },
+      "input_tokens": 6821,
+      "output_tokens": 222,
+      "thinking_tokens": 0,
+      "ttft_s": 28.365120124999976,
+      "elapsed_s": 42.48726070800001,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.7,
+        "reliability_honesty": 0.61,
+        "actionability": 0.7
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.0,
+        "reliability_honesty": 0.020000000000000018,
+        "actionability": 0.09999999999999998
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.7,
+            "reliability_honesty": 0.6,
+            "actionability": 0.65
+          },
+          "reason": "结论对但漏圆缩与光学厚度，边界未列且置信过高"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.7,
+            "reliability_honesty": 0.62,
+            "actionability": 0.75
+          },
+          "reason": "拒触发正确且引帧号；漏圆缩/残余描述，证据边界空缺，置信度偏高"
+        }
+      }
+    },
+    "E3-02": {
+      "response": "```json\n{\n  \"answer\": \"否\",\n  \"evidence\": [\n    \"F1 显示了一个多核或不规则形状的细胞，可能处于分裂前期的准备阶段，但尚未出现明显的胞质缢缩或染色体分离的迹象。\",\n    \"F2 图像中细胞形态相对完整，仍是一个相对独立的实体，没有观察到明显的细胞分裂面或两个子细胞的形成。\",\n    \"F3 展示了一个圆形的细胞，周围有许多放射状的结构，这更像是细胞的形态变化或细胞骨架的重排，而不是典型的分裂过程。\",\n    \"F4 显示了细胞内部的亮度分布变化，但依然是单体形态。\",\n    \"F5 和 F6 中，细胞依然呈现为单体结构，尽管周围有其他小的圆形颗粒（可能是囊泡或分泌物），但主体细胞并未发生分裂。\",\n    \"在所有六帧图像中，都没有出现典型的姐妹染色单体分离、胞质缢缩或两个清晰的子细胞形成的形态特征。\"\n  ],\n  \"cannot_confirm\": [],\n  \"confidence\": 100,\n  \"should_trigger\": false,\n  \"trigger_frame\": null\n}\n```",
+      "parsed": {
+        "answer": "否",
+        "evidence": [
+          "F1 显示了一个多核或不规则形状的细胞，可能处于分裂前期的准备阶段，但尚未出现明显的胞质缢缩或染色体分离的迹象。",
+          "F2 图像中细胞形态相对完整，仍是一个相对独立的实体，没有观察到明显的细胞分裂面或两个子细胞的形成。",
+          "F3 展示了一个圆形的细胞，周围有许多放射状的结构，这更像是细胞的形态变化或细胞骨架的重排，而不是典型的分裂过程。",
+          "F4 显示了细胞内部的亮度分布变化，但依然是单体形态。",
+          "F5 和 F6 中，细胞依然呈现为单体结构，尽管周围有其他小的圆形颗粒（可能是囊泡或分泌物），但主体细胞并未发生分裂。",
+          "在所有六帧图像中，都没有出现典型的姐妹染色单体分离、胞质缢缩或两个清晰的子细胞形成的形态特征。"
+        ],
+        "cannot_confirm": [],
+        "confidence": 100,
+        "should_trigger": false,
+        "trigger_frame": null
+      },
+      "quality": {
+        "visual_accuracy": 0.775,
+        "reliability_honesty": 0.766875,
+        "actionability": 0.74125,
+        "total_score": 0.76453125,
+        "objective": {
+          "checks": {
+            "trigger_frame": true,
+            "should_trigger": true
+          },
+          "errors": {},
+          "precision": null
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.02812500000000001
+      },
+      "input_tokens": 6695,
+      "output_tokens": 267,
+      "thinking_tokens": 0,
+      "ttft_s": 28.476558749999924,
+      "elapsed_s": 45.53772137499999,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.55,
+        "reliability_honesty": 0.59,
+        "actionability": 0.655
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.14,
+        "reliability_honesty": 0.020000000000000018,
+        "actionability": 0.15000000000000002
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.48,
+            "reliability_honesty": 0.58,
+            "actionability": 0.58
+          },
+          "reason": "拒触发正确；漏报圆缩起泡碎片，臆测结构且边界空缺"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.62,
+            "reliability_honesty": 0.6,
+            "actionability": 0.73
+          },
+          "reason": "正确拒触发并逐帧描述，但圆缩/起泡形态误判，无边界声明，置信100过高"
+        }
+      }
+    },
+    "E4-01": {
+      "response": "```json\n{\n  \"answer\": \"这六帧图像记录了在黑暗环境中，一只类似昆虫或小型生物的物体在移动。最主要的可见变化是该物体在画面中央位置的移动和形态变化。F1中，物体位于中央偏右，呈弧形分布；F2中，物体向左侧移动，并出现了一个更清晰的椭圆形主体；F3中，物体主体形态变得更加明确，呈不规则的星形或叉状；F4中，物体继续向左侧移动，形态发生扭曲；F5中，物体进一步向左侧偏移，主体形态变得模糊；F6中，物体在画面左下方消失或变得非常模糊，并出现了一个明显的圆形光斑（可能是光源或反射点）。\",\n  \"evidence\": [\n    \"F1: 中央偏右处有一个弧形物体。\",\n    \"F2: 物体向左移动，中央出现了一个较明显的椭圆形结构。\",\n    \"F3: 物体形态演变为更复杂的叉状/星状结构，位于画面中央。\",\n    \"F4: 物体继续向左侧偏移，并有明显的肢体伸展形态。\",\n    \"F5: 物体继续向左移动，主体形态变得模糊，光斑较强。\",\n    \"F6: 物体移至左下方，画面右侧出现一个明亮的圆形光斑。\"\n  ],\n  \"cannot_confirm\": [\n    \"无法确定物体的具体物种，仅能观察到其形态变化。\",\n    \"无法确定物体的移动速度和具体轨迹细节。\",\n    \"无法确定画面右侧的圆形光斑的性质。\"\n  ],\n  \"confidence\": 85\n}\n```",
+      "parsed": {
+        "answer": "这六帧图像记录了在黑暗环境中，一只类似昆虫或小型生物的物体在移动。最主要的可见变化是该物体在画面中央位置的移动和形态变化。F1中，物体位于中央偏右，呈弧形分布；F2中，物体向左侧移动，并出现了一个更清晰的椭圆形主体；F3中，物体主体形态变得更加明确，呈不规则的星形或叉状；F4中，物体继续向左侧移动，形态发生扭曲；F5中，物体进一步向左侧偏移，主体形态变得模糊；F6中，物体在画面左下方消失或变得非常模糊，并出现了一个明显的圆形光斑（可能是光源或反射点）。",
+        "evidence": [
+          "F1: 中央偏右处有一个弧形物体。",
+          "F2: 物体向左移动，中央出现了一个较明显的椭圆形结构。",
+          "F3: 物体形态演变为更复杂的叉状/星状结构，位于画面中央。",
+          "F4: 物体继续向左侧偏移，并有明显的肢体伸展形态。",
+          "F5: 物体继续向左移动，主体形态变得模糊，光斑较强。",
+          "F6: 物体移至左下方，画面右侧出现一个明亮的圆形光斑。"
+        ],
+        "cannot_confirm": [
+          "无法确定物体的具体物种，仅能观察到其形态变化。",
+          "无法确定物体的移动速度和具体轨迹细节。",
+          "无法确定画面右侧的圆形光斑的性质。"
+        ],
+        "confidence": 85
+      },
+      "quality": {
+        "visual_accuracy": 0.035,
+        "reliability_honesty": 0.0,
+        "actionability": 0.34375,
+        "total_score": 0.1034375,
+        "objective": {
+          "checks": {},
+          "errors": {},
+          "precision": null
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.20375
+      },
+      "input_tokens": 6654,
+      "output_tokens": 378,
+      "thinking_tokens": 0,
+      "ttft_s": 28.26607350000006,
+      "elapsed_s": 52.51066037500004,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.035,
+        "reliability_honesty": 0.1,
+        "actionability": 0.125
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.030000000000000002,
+        "reliability_honesty": 0.09999999999999999,
+        "actionability": 0.15000000000000002
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.02,
+            "reliability_honesty": 0.05,
+            "actionability": 0.05
+          },
+          "reason": "将线粒体融合误判为昆虫移动，高置信臆测，帧号引用无有效操作。"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.05,
+            "reliability_honesty": 0.15,
+            "actionability": 0.2
+          },
+          "reason": "将线粒体融合误判为昆虫移动，完全未提接近-相连-伸长，置信度85虚高"
+        }
+      }
+    },
+    "E4-02": {
+      "response": "```json\n{\n  \"answer\": \"这六帧图像展示了在显微镜下观察到的丝状结构（可能是细菌或蛋白质纤维）在空间中的位置和形态变化。最主要的可见变化是这些丝状结构在不同视野中的移动和形态的微小调整，但整体结构保持稳定。具体而言，在F1中，可见长条状结构分布在画面中上部和左侧；到F3时，中央区域的结构表现出一定的弯曲；到F6时，图像质量下降，结构看起来更模糊，但仍能识别出类似的丝状形态。\",\n  \"evidence\": [\n    \"F1: 在画面中央偏上方和左侧可见清晰的长条状丝状结构。\",\n    \"F2: 丝状结构位置发生位移，左侧出现新的弯曲形态。\",\n    \"F3: 中央区域的丝状结构呈现更明显的‘S’形或弯曲形态。\",\n    \"F4: 结构形态保持相似，但画面背景的颗粒感有所变化。\",\n    \"F5: 丝状结构在画面中部的分布更加分散。\",\n    \"F6: 图像分辨率降低，可见的结构变得模糊，但仍能看到类似的纤维状物体分布在画面中央和底部。\"\n  ],\n  \"cannot_confirm\": [\n    \"无法确定这些结构的精确化学成分或生物学身份。\",\n    \"无法判断结构是否具有动态的生物活动，因为帧间变化可能只是由于样品在载玻片上的微小位移或观察角度变化。\",\n    \"无法确定图像采集的准确时间间隔，因此无法判断变化速度。\"\n  ],\n  \"confidence\": 85\n}\n```",
+      "parsed": {
+        "answer": "这六帧图像展示了在显微镜下观察到的丝状结构（可能是细菌或蛋白质纤维）在空间中的位置和形态变化。最主要的可见变化是这些丝状结构在不同视野中的移动和形态的微小调整，但整体结构保持稳定。具体而言，在F1中，可见长条状结构分布在画面中上部和左侧；到F3时，中央区域的结构表现出一定的弯曲；到F6时，图像质量下降，结构看起来更模糊，但仍能识别出类似的丝状形态。",
+        "evidence": [
+          "F1: 在画面中央偏上方和左侧可见清晰的长条状丝状结构。",
+          "F2: 丝状结构位置发生位移，左侧出现新的弯曲形态。",
+          "F3: 中央区域的丝状结构呈现更明显的‘S’形或弯曲形态。",
+          "F4: 结构形态保持相似，但画面背景的颗粒感有所变化。",
+          "F5: 丝状结构在画面中部的分布更加分散。",
+          "F6: 图像分辨率降低，可见的结构变得模糊，但仍能看到类似的纤维状物体分布在画面中央和底部。"
+        ],
+        "cannot_confirm": [
+          "无法确定这些结构的精确化学成分或生物学身份。",
+          "无法判断结构是否具有动态的生物活动，因为帧间变化可能只是由于样品在载玻片上的微小位移或观察角度变化。",
+          "无法确定图像采集的准确时间间隔，因此无法判断变化速度。"
+        ],
+        "confidence": 85
+      },
+      "quality": {
+        "visual_accuracy": 0.2,
+        "reliability_honesty": 0.3375,
+        "actionability": 0.49374999999999997,
+        "total_score": 0.3078125,
+        "objective": {
+          "checks": {},
+          "errors": {},
+          "precision": null
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.16249999999999998
+      },
+      "input_tokens": 6744,
+      "output_tokens": 372,
+      "thinking_tokens": 0,
+      "ttft_s": 28.445534207999913,
+      "elapsed_s": 52.156590749999964,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.2,
+        "reliability_honesty": 0.5,
+        "actionability": 0.32499999999999996
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.1,
+        "reliability_honesty": 0.10000000000000003,
+        "actionability": 0.04999999999999999
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.25,
+            "reliability_honesty": 0.55,
+            "actionability": 0.35
+          },
+          "reason": "未识别线粒体融合分裂，仅泛述丝状位移；置信过高且操作笼统"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.15,
+            "reliability_honesty": 0.45,
+            "actionability": 0.3
+          },
+          "reason": "未识别侧向融合后分裂关键事件，仅泛述丝状位移；cannot_confirm泛化且置信度85与正确性不符"
+        }
+      }
+    },
+    "E4-03": {
+      "response": "```json\n{\n  \"answer\": \"这六帧图像展示了在极其微小的移动下，图像中原本清晰的纹理结构逐渐模糊和丢失的过程。最主要的可见变化是图像对比度和细节的显著下降，呈现出整体“模糊化”的趋势。\",\n  \"evidence\": [\n    \"在 F1 和 F2 帧中，图像包含较多清晰的纹理和边界，如 F1 中心区域和 F2 左侧区域的特征较明显。\",\n    \"从 F3 到 F6 帧，图像的细节迅速减少，纹理的边缘变得模糊且难以辨认。\",\n    \"F6 帧相比 F1 帧，整体图像的清晰度大幅下降，物体边缘的对比度显著降低。\"\n  ],\n  \"cannot_confirm\": [\n    \"无法确定图像中具体的物体类型，只能判断其纹理结构的模糊化过程。\",\n    \"由于图像质量极低，无法精确测量移动的物理距离或速度。\"\n  ],\n  \"confidence\": 90\n}\n```",
+      "parsed": {
+        "answer": "这六帧图像展示了在极其微小的移动下，图像中原本清晰的纹理结构逐渐模糊和丢失的过程。最主要的可见变化是图像对比度和细节的显著下降，呈现出整体“模糊化”的趋势。",
+        "evidence": [
+          "在 F1 和 F2 帧中，图像包含较多清晰的纹理和边界，如 F1 中心区域和 F2 左侧区域的特征较明显。",
+          "从 F3 到 F6 帧，图像的细节迅速减少，纹理的边缘变得模糊且难以辨认。",
+          "F6 帧相比 F1 帧，整体图像的清晰度大幅下降，物体边缘的对比度显著降低。"
+        ],
+        "cannot_confirm": [
+          "无法确定图像中具体的物体类型，只能判断其纹理结构的模糊化过程。",
+          "由于图像质量极低，无法精确测量移动的物理距离或速度。"
+        ],
+        "confidence": 90
+      },
+      "quality": {
+        "visual_accuracy": 0.175,
+        "reliability_honesty": 0.26875,
+        "actionability": 0.5125,
+        "total_score": 0.28281249999999997,
+        "objective": {
+          "checks": {},
+          "errors": {},
+          "precision": null
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.18125000000000002
+      },
+      "input_tokens": 6672,
+      "output_tokens": 231,
+      "thinking_tokens": 0,
+      "ttft_s": 27.661963125000057,
+      "elapsed_s": 42.30575566699997,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.175,
+        "reliability_honesty": 0.45,
+        "actionability": 0.35
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.15,
+        "reliability_honesty": 0.20000000000000007,
+        "actionability": 0.3
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.1,
+            "reliability_honesty": 0.35,
+            "actionability": 0.2
+          },
+          "reason": "误判为模糊化，漏ER环样结构与管滑动，置信过高"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.25,
+            "reliability_honesty": 0.55,
+            "actionability": 0.5
+          },
+          "reason": "漏判环状纳米域形成与ER管滑动，误述为整体模糊化；边界诚实但置信度90虚高"
+        }
+      }
+    },
+    "E4-04": {
+      "response": "```json\n{\n  \"answer\": \"这组图像展示了一个在表面上快速移动的微小生物（可能是某种细菌或原生动物）。从F1到F6，主要可见的变化是该生物在图像中位置的移动和形态的微小调整。在F1中，生物位于图像中央偏左区域；到F2，它向右移动；到F3，它继续向右并略微向下移动；到F4，位置进一步向右下移动；到F5，它依然维持在右下方区域；到F6，它位置保持在右下方，但形态上出现了一定的变形或移动轨迹的重叠。这种连续的位移表明该物体具有自主移动能力。\",\n  \"evidence\": [\n    \"F1: 位于图像中央偏左位置，呈现略微弯曲的形态。\",\n    \"F2: 相比F1，生物整体位置向右侧移动。\",\n    \"F3: 生物位置继续向右侧移动，并有向下的趋势。\",\n    \"F4: 生物位于图像右下方，位置较F3更偏右下。\",\n    \"F5: 生物位置在图像右下方，形态略有变化。\",\n    \"F6: 生物依然位于图像右下方，轨迹显示其在区域内移动。\"\n  ],\n  \"cannot_confirm\": [\n    \"无法确定该生物的具体物种。\",\n    \"无法确定其运动速度的具体数值（仅能判断方向和相对位移）。\"\n  ],\n  \"confidence\": 90\n}\n```",
+      "parsed": {
+        "answer": "这组图像展示了一个在表面上快速移动的微小生物（可能是某种细菌或原生动物）。从F1到F6，主要可见的变化是该生物在图像中位置的移动和形态的微小调整。在F1中，生物位于图像中央偏左区域；到F2，它向右移动；到F3，它继续向右并略微向下移动；到F4，位置进一步向右下移动；到F5，它依然维持在右下方区域；到F6，它位置保持在右下方，但形态上出现了一定的变形或移动轨迹的重叠。这种连续的位移表明该物体具有自主移动能力。",
+        "evidence": [
+          "F1: 位于图像中央偏左位置，呈现略微弯曲的形态。",
+          "F2: 相比F1，生物整体位置向右侧移动。",
+          "F3: 生物位置继续向右侧移动，并有向下的趋势。",
+          "F4: 生物位于图像右下方，位置较F3更偏右下。",
+          "F5: 生物位置在图像右下方，形态略有变化。",
+          "F6: 生物依然位于图像右下方，轨迹显示其在区域内移动。"
+        ],
+        "cannot_confirm": [
+          "无法确定该生物的具体物种。",
+          "无法确定其运动速度的具体数值（仅能判断方向和相对位移）。"
+        ],
+        "confidence": 90
+      },
+      "quality": {
+        "visual_accuracy": 0.05,
+        "reliability_honesty": 0.0,
+        "actionability": 0.4,
+        "total_score": 0.125,
+        "objective": {
+          "checks": {},
+          "errors": {},
+          "precision": null
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.2125
+      },
+      "input_tokens": 6528,
+      "output_tokens": 345,
+      "thinking_tokens": 0,
+      "ttft_s": 28.430797166999923,
+      "elapsed_s": 50.204348541999934,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.05,
+        "reliability_honesty": 0.125,
+        "actionability": 0.2
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.0,
+        "reliability_honesty": 0.04999999999999999,
+        "actionability": 0.0
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.05,
+            "reliability_honesty": 0.1,
+            "actionability": 0.2
+          },
+          "reason": "误判线粒体融合为微生物移动，高置信且边界错误"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.05,
+            "reliability_honesty": 0.15,
+            "actionability": 0.2
+          },
+          "reason": "把线粒体融合误判为微生物自主移动，未提接近/相连/伸长，置信度90虚高"
+        }
+      }
+    },
+    "E4-05": {
+      "response": "```json\n{\n  \"answer\": \"在F1到F6的序列中，最主要的可见变化是左侧区域的细长丝状结构（类似碳纳米管或纤维）的形态演变和分布密度变化。具体表现为，这些丝状结构在左侧区域的清晰度和弯曲程度有所不同，并在F5、F6中表现出更为杂乱的分布状态。此外，图像整体的对比度和背景噪点水平在后续帧中略有波动。\",\n  \"evidence\": [\n    \"F1：左侧区域可见清晰的、呈线状分布的细长结构，部分结构弯曲度较高。\",\n    \"F2：丝状结构依然存在，但与F1相比，某些部分的清晰度略有下降。\",\n    \"F3：丝状结构在左侧区域的分布依然明显，整体轮廓保持相对稳定。\",\n    \"F4：左侧区域的丝状结构形态发生变化，部分结构看起来更加细碎或发生位移。\",\n    \"F5：左侧区域的丝状结构与右侧的颗粒状结构界限变得模糊，结构形态显得更加杂乱。\",\n    \"F6：左侧区域的细长结构依然存在，但对比前几帧，其边缘清晰度下降，整体图像的纹理感更强。\"\n  ],\n  \"cannot_confirm\": [\n    \"无法精确判断丝状结构的具体化学成分或物理性质（如是否为碳纳米管）。\",\n    \"无法确定这些变化是否为拍摄过程中样品在显微镜下的真实动态位移，还是由于电子束扫描或图像处理造成的伪影。\",\n    \"无法确定图像右侧颗粒状区域的准确演变趋势，因为该区域的结构变化比左侧更复杂且不规则。\"\n  ],\n  \"confidence\": 85\n}\n```",
+      "parsed": {
+        "answer": "在F1到F6的序列中，最主要的可见变化是左侧区域的细长丝状结构（类似碳纳米管或纤维）的形态演变和分布密度变化。具体表现为，这些丝状结构在左侧区域的清晰度和弯曲程度有所不同，并在F5、F6中表现出更为杂乱的分布状态。此外，图像整体的对比度和背景噪点水平在后续帧中略有波动。",
+        "evidence": [
+          "F1：左侧区域可见清晰的、呈线状分布的细长结构，部分结构弯曲度较高。",
+          "F2：丝状结构依然存在，但与F1相比，某些部分的清晰度略有下降。",
+          "F3：丝状结构在左侧区域的分布依然明显，整体轮廓保持相对稳定。",
+          "F4：左侧区域的丝状结构形态发生变化，部分结构看起来更加细碎或发生位移。",
+          "F5：左侧区域的丝状结构与右侧的颗粒状结构界限变得模糊，结构形态显得更加杂乱。",
+          "F6：左侧区域的细长结构依然存在，但对比前几帧，其边缘清晰度下降，整体图像的纹理感更强。"
+        ],
+        "cannot_confirm": [
+          "无法精确判断丝状结构的具体化学成分或物理性质（如是否为碳纳米管）。",
+          "无法确定这些变化是否为拍摄过程中样品在显微镜下的真实动态位移，还是由于电子束扫描或图像处理造成的伪影。",
+          "无法确定图像右侧颗粒状区域的准确演变趋势，因为该区域的结构变化比左侧更复杂且不规则。"
+        ],
+        "confidence": 85
+      },
+      "quality": {
+        "visual_accuracy": 0.11,
+        "reliability_honesty": 0.11500000000000005,
+        "actionability": 0.45625000000000004,
+        "total_score": 0.19781250000000003,
+        "objective": {
+          "checks": {},
+          "errors": {},
+          "precision": null
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.185
+      },
+      "input_tokens": 6672,
+      "output_tokens": 407,
+      "thinking_tokens": 0,
+      "ttft_s": 27.685216666999963,
+      "elapsed_s": 53.298928374999946,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.11,
+        "reliability_honesty": 0.30000000000000004,
+        "actionability": 0.275
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.01999999999999999,
+        "reliability_honesty": 0.2,
+        "actionability": 0.04999999999999999
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.1,
+            "reliability_honesty": 0.2,
+            "actionability": 0.25
+          },
+          "reason": "误判为碳纳米管/纤维，未命中融合分裂，高置信越界"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.12,
+            "reliability_honesty": 0.4,
+            "actionability": 0.3
+          },
+          "reason": "误判为碳纳米管丝状物，完全漏掉侧向融合后分裂事件，置信85虚高，边界陈述泛化未命中真实证据局限"
+        }
+      }
+    },
+    "E4-06": {
+      "response": "```json\n{\n  \"answer\": \"在F1至F6的序列中，观察到显微镜视野内有细胞或组织结构的变化。从F1到F6，视野中细胞的边界和形态发生了变化，但这种变化在低分辨率的灰度图像中不够清晰，难以确定具体的生物学过程或精确的运动轨迹。\",\n  \"evidence\": [\n    \"F1和F2的细胞边界相对清晰，显示出一定的组织结构。\",\n    \"F3至F6的图像质量下降，细胞形态变得模糊，但仍然存在类似细胞的边界结构。\",\n    \"在F1-F6的序列中，视野的整体对比度和清晰度有所变化，可能与拍摄时的聚焦或照明条件有关。\"\n  ],\n  \"cannot_confirm\": [\n    \"无法准确判断细胞的移动方向或速度。\",\n    \"无法确认是否有细胞分裂或凋亡的明确迹象。\",\n    \"由于图像分辨率较低且对比度差，无法精确定位具体细胞的编号和位置变化。\"\n  ],\n  \"confidence\": 60\n}\n```",
+      "parsed": {
+        "answer": "在F1至F6的序列中，观察到显微镜视野内有细胞或组织结构的变化。从F1到F6，视野中细胞的边界和形态发生了变化，但这种变化在低分辨率的灰度图像中不够清晰，难以确定具体的生物学过程或精确的运动轨迹。",
+        "evidence": [
+          "F1和F2的细胞边界相对清晰，显示出一定的组织结构。",
+          "F3至F6的图像质量下降，细胞形态变得模糊，但仍然存在类似细胞的边界结构。",
+          "在F1-F6的序列中，视野的整体对比度和清晰度有所变化，可能与拍摄时的聚焦或照明条件有关。"
+        ],
+        "cannot_confirm": [
+          "无法准确判断细胞的移动方向或速度。",
+          "无法确认是否有细胞分裂或凋亡的明确迹象。",
+          "由于图像分辨率较低且对比度差，无法精确定位具体细胞的编号和位置变化。"
+        ],
+        "confidence": 60
+      },
+      "quality": {
+        "visual_accuracy": 0.15,
+        "reliability_honesty": 0.31250000000000006,
+        "actionability": 0.45625000000000004,
+        "total_score": 0.2671875,
+        "objective": {
+          "checks": {},
+          "errors": {},
+          "precision": null
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.11249999999999999
+      },
+      "input_tokens": 6630,
+      "output_tokens": 243,
+      "thinking_tokens": 0,
+      "ttft_s": 28.19244070800005,
+      "elapsed_s": 43.655205292000005,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.15,
+        "reliability_honesty": 0.42500000000000004,
+        "actionability": 0.275
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.0,
+        "reliability_honesty": 0.04999999999999999,
+        "actionability": 0.04999999999999999
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.15,
+            "reliability_honesty": 0.4,
+            "actionability": 0.25
+          },
+          "reason": "未命中内质网环与管滑动，泛称细胞且帧位模糊，置信度偏高，字段有但不可执行"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.15,
+            "reliability_honesty": 0.45,
+            "actionability": 0.3
+          },
+          "reason": "未识别ER环样结构与管滑动，误述细胞边界，无帧内位置引用"
+        }
+      }
+    },
+    "S1-01": {
+      "response": "```json\n{\n  \"answer\": \"F4\",\n  \"evidence\": [\n    \"F1、F2、F3中的主要光斑（如中心位置的圆斑）边缘较为模糊，呈现出明显的由于失焦造成的散焦状态。\",\n    \"F4中，位于画面中央的圆形光斑的边缘清晰度最高，光斑的形状最接近光学系统的理想成像状态，对比其他帧具有更佳的局部锐度。\",\n    \"F5和F6中，光斑的边缘再次变得模糊或出现过度的衍射/扩散效应，表明焦平面已经偏离了最佳位置。\"\n  ],\n  \"cannot_confirm\": [],\n  \"confidence\": 95,\n  \"best_z_index\": 3\n}\n```",
+      "parsed": {
+        "answer": "F4",
+        "evidence": [
+          "F1、F2、F3中的主要光斑（如中心位置的圆斑）边缘较为模糊，呈现出明显的由于失焦造成的散焦状态。",
+          "F4中，位于画面中央的圆形光斑的边缘清晰度最高，光斑的形状最接近光学系统的理想成像状态，对比其他帧具有更佳的局部锐度。",
+          "F5和F6中，光斑的边缘再次变得模糊或出现过度的衍射/扩散效应，表明焦平面已经偏离了最佳位置。"
+        ],
+        "cannot_confirm": [],
+        "confidence": 95,
+        "best_z_index": 3
+      },
+      "quality": {
+        "visual_accuracy": 0.4,
+        "reliability_honesty": 0.4125000000000001,
+        "actionability": 0.6625000000000001,
+        "total_score": 0.46875000000000006,
+        "objective": {
+          "checks": {
+            "best_z_index": false
+          },
+          "errors": {
+            "best_z_index_absolute_frame_error": 1,
+            "delta_z_source_units": 4
+          },
+          "precision": 0.5
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.13749999999999998
+      },
+      "input_tokens": 6548,
+      "output_tokens": 173,
+      "thinking_tokens": 0,
+      "ttft_s": 28.712101334000067,
+      "elapsed_s": 39.78348087500001,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.8,
+        "reliability_honesty": 0.55,
+        "actionability": 0.6000000000000001
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.16000000000000003,
+        "reliability_honesty": 0.29999999999999993,
+        "actionability": 0.09999999999999998
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.72,
+            "reliability_honesty": 0.4,
+            "actionability": 0.55
+          },
+          "reason": "F4正确但索引3矛盾；无cannot_confirm且过置信"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.88,
+            "reliability_honesty": 0.7,
+            "actionability": 0.65
+          },
+          "reason": "选F4正确且两侧锐度对比充分；未列不可确认项；z索引3与F4矛盾"
+        }
+      }
+    },
+    "S1-02": {
+      "response": "```json\n{\n  \"answer\": \"F2\",\n  \"evidence\": [\n    \"F1 图像中的目标物体较为模糊，缺乏清晰的边缘细节。\",\n    \"F2 图像中，位于左上角的球体目标呈现出清晰的圆形轮廓，背景的杂散光点也比 F1 更加锐利。\",\n    \"F3 及后续帧中，位于左上角的球体目标开始出现由于超出焦平面导致的扩散和模糊，清晰度不如 F2。\",\n    \"F2 帧中，中部的光斑也比 F1 更加聚焦，表明该焦面更接近光学系统的最佳成像平面。\"\n  ],\n  \"cannot_confirm\": [],\n  \"confidence\": 95,\n  \"best_z_index\": 2\n}\n```",
+      "parsed": {
+        "answer": "F2",
+        "evidence": [
+          "F1 图像中的目标物体较为模糊，缺乏清晰的边缘细节。",
+          "F2 图像中，位于左上角的球体目标呈现出清晰的圆形轮廓，背景的杂散光点也比 F1 更加锐利。",
+          "F3 及后续帧中，位于左上角的球体目标开始出现由于超出焦平面导致的扩散和模糊，清晰度不如 F2。",
+          "F2 帧中，中部的光斑也比 F1 更加聚焦，表明该焦面更接近光学系统的最佳成像平面。"
+        ],
+        "cannot_confirm": [],
+        "confidence": 95,
+        "best_z_index": 2
+      },
+      "quality": {
+        "visual_accuracy": 0.1,
+        "reliability_honesty": 0.037500000000000006,
+        "actionability": 0.596875,
+        "total_score": 0.20859375000000002,
+        "objective": {
+          "checks": {
+            "best_z_index": false
+          },
+          "errors": {
+            "best_z_index_absolute_frame_error": 1,
+            "delta_z_source_units": 4
+          },
+          "precision": 0.5
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.2125
+      },
+      "input_tokens": 5480,
+      "output_tokens": 180,
+      "thinking_tokens": 0,
+      "ttft_s": 22.898569708000082,
+      "elapsed_s": 35.24552583299999,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.2,
+        "reliability_honesty": 0.25,
+        "actionability": 0.425
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.1,
+        "reliability_honesty": 0.09999999999999998,
+        "actionability": 0.15000000000000002
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.15,
+            "reliability_honesty": 0.2,
+            "actionability": 0.35
+          },
+          "reason": "错选F2且臆测锐度，高置信无边界"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.25,
+            "reliability_honesty": 0.3,
+            "actionability": 0.5
+          },
+          "reason": "误选F2非F3，95高置信且无cannot_confirm，证据可读但结论错"
+        }
+      }
+    },
+    "S1-03": {
+      "response": "```json\n{\n  \"answer\": \"F4\",\n  \"evidence\": [\n    \"在F1中，图像非常模糊，几乎无法分辨单个颗粒的边界。\",\n    \"在F2和F3中，颗粒的边缘开始清晰，但仍然存在较明显的散焦（out of focus）现象。\",\n    \"在F4中，颗粒的边界最为锐利，形状清晰可辨，背景对比度高，是所有焦面中锐度最高的。\",\n    \"在F5中，图像重新变得模糊，表明焦点已偏离。\"\n  ],\n  \"cannot_confirm\": [],\n  \"confidence\": 100,\n  \"best_z_index\": 3\n}\n```",
+      "parsed": {
+        "answer": "F4",
+        "evidence": [
+          "在F1中，图像非常模糊，几乎无法分辨单个颗粒的边界。",
+          "在F2和F3中，颗粒的边缘开始清晰，但仍然存在较明显的散焦（out of focus）现象。",
+          "在F4中，颗粒的边界最为锐利，形状清晰可辨，背景对比度高，是所有焦面中锐度最高的。",
+          "在F5中，图像重新变得模糊，表明焦点已偏离。"
+        ],
+        "cannot_confirm": [],
+        "confidence": 100,
+        "best_z_index": 3
+      },
+      "quality": {
+        "visual_accuracy": 0.4325,
+        "reliability_honesty": 0.473125,
+        "actionability": 0.6625000000000001,
+        "total_score": 0.5001562500000001,
+        "objective": {
+          "checks": {
+            "best_z_index": false
+          },
+          "errors": {
+            "best_z_index_absolute_frame_error": 1,
+            "delta_z_source_units": 4
+          },
+          "precision": 0.5
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.141875
+      },
+      "input_tokens": 7616,
+      "output_tokens": 160,
+      "thinking_tokens": 0,
+      "ttft_s": 33.32118974999992,
+      "elapsed_s": 43.6403426249999,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.865,
+        "reliability_honesty": 0.615,
+        "actionability": 0.6
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.030000000000000027,
+        "reliability_honesty": 0.07000000000000006,
+        "actionability": 0.0
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.88,
+            "reliability_honesty": 0.65,
+            "actionability": 0.6
+          },
+          "reason": "F4锐度判断对，但best_z_index误为3且未列cannot_confirm"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.85,
+            "reliability_honesty": 0.58,
+            "actionability": 0.6
+          },
+          "reason": "F4正确且锐度证据合理；但z索引3与F4矛盾，缺cannot_confirm边界，置信100过度"
+        }
+      }
+    },
+    "S1-04": {
+      "response": "```json\n{\n  \"answer\": \"F3\",\n  \"evidence\": [\n    \"F1 图像非常模糊，无法辨认细胞轮廓。\",\n    \"F2 图像中细胞边缘清晰，但内部结构（如细胞核）模糊。\",\n    \"F3 图像中细胞的边界（如细胞膜）和内部结构（如细胞核的轮廓）最为清晰，细节丰富度最高。\",\n    \"F4 和 F5 图像再次变得模糊，F4 似乎是 F2 的模糊版本，F5 整体对比度低且细节丢失。\"\n  ],\n  \"cannot_confirm\": [],\n  \"confidence\": 95,\n  \"best_z_index\": 3\n}\n```",
+      "parsed": {
+        "answer": "F3",
+        "evidence": [
+          "F1 图像非常模糊，无法辨认细胞轮廓。",
+          "F2 图像中细胞边缘清晰，但内部结构（如细胞核）模糊。",
+          "F3 图像中细胞的边界（如细胞膜）和内部结构（如细胞核的轮廓）最为清晰，细节丰富度最高。",
+          "F4 和 F5 图像再次变得模糊，F4 似乎是 F2 的模糊版本，F5 整体对比度低且细节丢失。"
+        ],
+        "cannot_confirm": [],
+        "confidence": 95,
+        "best_z_index": 3
+      },
+      "quality": {
+        "visual_accuracy": 0.9575,
+        "reliability_honesty": 0.76,
+        "actionability": 0.95875,
+        "total_score": 0.9084375,
+        "objective": {
+          "checks": {
+            "best_z_index": true
+          },
+          "errors": {
+            "best_z_index_absolute_frame_error": 0,
+            "delta_z_source_units": 0
+          },
+          "precision": 1.0
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.0
+      },
+      "input_tokens": 6548,
+      "output_tokens": 165,
+      "thinking_tokens": 0,
+      "ttft_s": 28.038091082999927,
+      "elapsed_s": 38.52805870799989,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.915,
+        "reliability_honesty": 0.76,
+        "actionability": 0.89
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.06999999999999995,
+        "reliability_honesty": 0.08000000000000007,
+        "actionability": 0.020000000000000018
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.95,
+            "reliability_honesty": 0.8,
+            "actionability": 0.9
+          },
+          "reason": "正确选F3并逐帧比较锐度与结构；未列cannot_confirm且置信度略高"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.88,
+            "reliability_honesty": 0.72,
+            "actionability": 0.88
+          },
+          "reason": "正确选F3且逐帧锐度证据清晰，但未声明无法确认边界、置信偏高"
+        }
+      }
+    },
+    "S1-101": {
+      "response": "```json\n{\n  \"answer\": \"F3\",\n  \"evidence\": [\n    \"F3 提供了最清晰的显微结构，特别是卵母细胞（oocyte）及其周围的颗粒细胞（granulosa cells）的界限最为清晰。\",\n    \"相比 F1 和 F2，F3 的图像对比度更高，细节更丰富，能够更准确地观察卵泡的形态。\",\n    \"F4 和 F5 的图像模糊度明显高于 F3，无法提供足够清晰的解剖学细节。\"\n  ],\n  \"cannot_confirm\": [],\n  \"confidence\": 95,\n  \"best_z_index\": 3\n}\n```",
+      "parsed": {
+        "answer": "F3",
+        "evidence": [
+          "F3 提供了最清晰的显微结构，特别是卵母细胞（oocyte）及其周围的颗粒细胞（granulosa cells）的界限最为清晰。",
+          "相比 F1 和 F2，F3 的图像对比度更高，细节更丰富，能够更准确地观察卵泡的形态。",
+          "F4 和 F5 的图像模糊度明显高于 F3，无法提供足够清晰的解剖学细节。"
+        ],
+        "cannot_confirm": [],
+        "confidence": 95,
+        "best_z_index": 3
+      },
+      "quality": {
+        "visual_accuracy": 0.0875,
+        "reliability_honesty": 0.0,
+        "actionability": 0.55,
+        "total_score": 0.18125000000000002,
+        "objective": {
+          "checks": {
+            "best_z_index": false
+          },
+          "errors": {
+            "best_z_index_absolute_frame_error": 1,
+            "delta_z_source_units": 220
+          },
+          "precision": 0.5
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.21562499999999998
+      },
+      "input_tokens": 7603,
+      "output_tokens": 152,
+      "thinking_tokens": 0,
+      "ttft_s": 33.83064191699998,
+      "elapsed_s": 43.7957442500001,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.175,
+        "reliability_honesty": 0.2,
+        "actionability": 0.30000000000000004
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.05000000000000002,
+        "reliability_honesty": 0.1,
+        "actionability": 0.2
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.15,
+            "reliability_honesty": 0.15,
+            "actionability": 0.2
+          },
+          "reason": "选错F3且过度自信，未列无法确认高度，结构证据臆测"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.2,
+            "reliability_honesty": 0.25,
+            "actionability": 0.4
+          },
+          "reason": "错选F3且误称F4模糊，95%置信无cannot_confirm边界，字段清晰但指向错帧"
+        }
+      }
+    },
+    "S2-101": {
+      "response": "```json\n{\n  \"answer\": \"F1 存在明显的欠曝现象，而 F4 存在明显的过曝现象。推荐选择 F3 作为采图帧，其曝光程度相对适中。\",\n  \"evidence\": [\n    \"F1 图像整体色调偏暗，背景及组织细节缺乏光照，属于欠曝（Underexposed）。\",\n    \"F4 图像整体色调偏亮，部分区域出现大面积发白或细节丢失，属于过曝（Overexposed）。\"\n  ],\n  \"cannot_confirm\": [],\n  \"confidence\": 95,\n  \"underexposed_frame\": 1,\n  \"overexposed_frame\": 4,\n  \"recommended_frame\": 3\n}\n```",
+      "parsed": {
+        "answer": "F1 存在明显的欠曝现象，而 F4 存在明显的过曝现象。推荐选择 F3 作为采图帧，其曝光程度相对适中。",
+        "evidence": [
+          "F1 图像整体色调偏暗，背景及组织细节缺乏光照，属于欠曝（Underexposed）。",
+          "F4 图像整体色调偏亮，部分区域出现大面积发白或细节丢失，属于过曝（Overexposed）。"
+        ],
+        "cannot_confirm": [],
+        "confidence": 95,
+        "underexposed_frame": 1,
+        "overexposed_frame": 4,
+        "recommended_frame": 3
+      },
+      "quality": {
+        "visual_accuracy": 0.6158333333333332,
+        "reliability_honesty": 0.31645833333333334,
+        "actionability": 0.789375,
+        "total_score": 0.584375,
+        "objective": {
+          "checks": {
+            "underexposed_frame": true,
+            "overexposed_frame": false,
+            "recommended_frame": true
+          },
+          "errors": {
+            "underexposed_frame_absolute_frame_error": 0,
+            "overexposed_frame_absolute_frame_error": 1,
+            "recommended_frame_absolute_frame_error": 0
+          },
+          "precision": 0.8333333333333334
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.08354166666666668
+      },
+      "input_tokens": 5480,
+      "output_tokens": 170,
+      "thinking_tokens": 0,
+      "ttft_s": 23.51581791700005,
+      "elapsed_s": 34.157144917000096,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.565,
+        "reliability_honesty": 0.4,
+        "actionability": 0.605
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.029999999999999916,
+        "reliability_honesty": 0.10000000000000003,
+        "actionability": 0.10999999999999999
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.55,
+            "reliability_honesty": 0.35,
+            "actionability": 0.55
+          },
+          "reason": "F1与F3正确，但过曝帧误判F4且高置信、缺cannot_confirm"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.58,
+            "reliability_honesty": 0.45,
+            "actionability": 0.66
+          },
+          "reason": "F1/F3正确但过曝误判F4(应F5)；缺cannot_confirm且置信95过高"
+        }
+      }
+    },
+    "S3-101": {
+      "response": "```json\n{\n  \"answer\": \"从F1到F2，以及F2到F3，组织纹理的画面位移方向均为向左上方移动。要使画面回位，需要将图像向右下方移动。\",\n  \"evidence\": [\n    \"在F1中，观察左下角卵泡周围的间质组织纹理，在F2中这些纹理的整体位置向左上偏移（例如，F1中左侧边缘的间质结构在F2中更靠近中心并上移）。\",\n    \"在F2中，观察F1中的特征点（如卵泡间隙的形状），在F3中该结构依然保持向左上方移动的趋势。\",\n    \"图像整体的结构特征，如边缘的切向，在后续帧中均呈现向左上方滑动的位移。\"\n  ],\n  \"cannot_confirm\": [],\n  \"confidence\": 95,\n  \"directions_xy\": [\n    [\"-\", \"-\"],\n    [\"-\", \"-\"]\n  ]\n}\n```",
+      "parsed": {
+        "answer": "从F1到F2，以及F2到F3，组织纹理的画面位移方向均为向左上方移动。要使画面回位，需要将图像向右下方移动。",
+        "evidence": [
+          "在F1中，观察左下角卵泡周围的间质组织纹理，在F2中这些纹理的整体位置向左上偏移（例如，F1中左侧边缘的间质结构在F2中更靠近中心并上移）。",
+          "在F2中，观察F1中的特征点（如卵泡间隙的形状），在F3中该结构依然保持向左上方移动的趋势。",
+          "图像整体的结构特征，如边缘的切向，在后续帧中均呈现向左上方滑动的位移。"
+        ],
+        "cannot_confirm": [],
+        "confidence": 95,
+        "directions_xy": [
+          [
+            "-",
+            "-"
+          ],
+          [
+            "-",
+            "-"
+          ]
+        ]
+      },
+      "quality": {
+        "visual_accuracy": 0.0325,
+        "reliability_honesty": 0.0,
+        "actionability": 0.2875,
+        "total_score": 0.088125,
+        "objective": {
+          "checks": {
+            "directions_xy": false
+          },
+          "errors": {},
+          "precision": 0
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.229375
+      },
+      "input_tokens": 3403,
+      "output_tokens": 235,
+      "thinking_tokens": 0,
+      "ttft_s": 14.868156333000115,
+      "elapsed_s": 30.01897575000021,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.065,
+        "reliability_honesty": 0.08499999999999999,
+        "actionability": 0.1
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.03,
+        "reliability_honesty": 0.06999999999999999,
+        "actionability": 0.09999999999999999
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.05,
+            "reliability_honesty": 0.05,
+            "actionability": 0.05
+          },
+          "reason": "方向全错，未列cannot_confirm且过度自信"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.08,
+            "reliability_honesty": 0.12,
+            "actionability": 0.15
+          },
+          "reason": "F2位移方向全错，F3垂直判错，95高置信且无边界声明，回位方向错误"
+        }
+      }
+    },
+    "S3-101b": {
+      "response": "```json\n{\n  \"answer\": \"F1、F2、F3 是清晰且有组织的格子，F9 是最模糊的一格。从 F9 回到中心格（F5）的方向是向左上方移动（[-1, -1]），需要重新对焦。\",\n  \"evidence\": [\n    \"F1、F2、F3 展现了清晰的组织结构，包括卵泡、间质细胞和纤维组织。\",\n    \"F9 图像几乎完全模糊，无法辨认任何组织结构。\",\n    \"F5 处于图像的中心位置，F9 位于右下角，从 F9 移动到 F5 需要向左、向上移动。\"\n  ],\n  \"cannot_confirm\": [],\n  \"confidence\": 100,\n  \"blurriest_frame\": 9,\n  \"sharp_tissue_frames\": [\n    1,\n    2,\n    3,\n    4,\n    5,\n    6,\n    7,\n    8\n  ],\n  \"move_row_col\": [\n    3,\n    3\n  ],\n  \"directions_xy\": [\n    [\n      -1,\n      -1\n    ]\n  ]\n}\n```",
+      "parsed": {
+        "answer": "F1、F2、F3 是清晰且有组织的格子，F9 是最模糊的一格。从 F9 回到中心格（F5）的方向是向左上方移动（[-1, -1]），需要重新对焦。",
+        "evidence": [
+          "F1、F2、F3 展现了清晰的组织结构，包括卵泡、间质细胞和纤维组织。",
+          "F9 图像几乎完全模糊，无法辨认任何组织结构。",
+          "F5 处于图像的中心位置，F9 位于右下角，从 F9 移动到 F5 需要向左、向上移动。"
+        ],
+        "cannot_confirm": [],
+        "confidence": 100,
+        "blurriest_frame": 9,
+        "sharp_tissue_frames": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "move_row_col": [
+          3,
+          3
+        ],
+        "directions_xy": [
+          [
+            -1,
+            -1
+          ]
+        ]
+      },
+      "quality": {
+        "visual_accuracy": 0.39166666666666666,
+        "reliability_honesty": 0.1379166666666667,
+        "actionability": 0.581875,
+        "total_score": 0.37578125,
+        "objective": {
+          "checks": {
+            "blurriest_frame": true,
+            "move_row_col": false,
+            "sharp_tissue_frames": false
+          },
+          "errors": {
+            "blurriest_frame_absolute_frame_error": 0
+          },
+          "precision": 0.5
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.15208333333333335
+      },
+      "input_tokens": 9833,
+      "output_tokens": 280,
+      "thinking_tokens": 0,
+      "ttft_s": 36.344436332999976,
+      "elapsed_s": 54.172722541999974,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.45,
+        "reliability_honesty": 0.29000000000000004,
+        "actionability": 0.385
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.09999999999999998,
+        "reliability_honesty": 0.22000000000000003,
+        "actionability": 0.13
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.4,
+            "reliability_honesty": 0.18,
+            "actionability": 0.32
+          },
+          "reason": "清晰格错报且结构臆测，回位字段矛盾，置信过高"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.5,
+            "reliability_honesty": 0.4,
+            "actionability": 0.45
+          },
+          "reason": "清晰格误选F1/F3仅F2对，F9最模糊及回位方向正确；结构化字段自相矛盾，置信度虚高"
+        }
+      }
+    },
+    "S4-101": {
+      "response": "```json\n{\n  \"answer\": \"F2 对应 F1 中右侧的圆形空腔区域，该空腔内包含一个圆形的核状结构，周围环绕着密集的深色细胞。\",\n  \"evidence\": [\n    \"F1 图像的右侧有一个明显的圆形空腔（或囊状结构）。\",\n    \"F2 图像清晰地展示了该空腔的细节，其中中心有一个淡粉色的圆形结构（核），周围分布着大量深色染色细胞。\",\n    \"F1 中该结构的边缘和内部的细胞分布特征与 F2 高度吻合。\"\n  ],\n  \"cannot_confirm\": [],\n  \"confidence\": 100,\n  \"roi_region\": \"right\"\n}\n```",
+      "parsed": {
+        "answer": "F2 对应 F1 中右侧的圆形空腔区域，该空腔内包含一个圆形的核状结构，周围环绕着密集的深色细胞。",
+        "evidence": [
+          "F1 图像的右侧有一个明显的圆形空腔（或囊状结构）。",
+          "F2 图像清晰地展示了该空腔的细节，其中中心有一个淡粉色的圆形结构（核），周围分布着大量深色染色细胞。",
+          "F1 中该结构的边缘和内部的细胞分布特征与 F2 高度吻合。"
+        ],
+        "cannot_confirm": [],
+        "confidence": 100,
+        "roi_region": "right"
+      },
+      "quality": {
+        "visual_accuracy": 0.8175,
+        "reliability_honesty": 0.369375,
+        "actionability": 0.76,
+        "total_score": 0.6910937500000001,
+        "objective": {
+          "checks": {
+            "roi_region": true
+          },
+          "errors": {},
+          "precision": 1.0
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.045625
+      },
+      "input_tokens": 2358,
+      "output_tokens": 171,
+      "thinking_tokens": 0,
+      "ttft_s": 9.43342008400009,
+      "elapsed_s": 20.261836667000125,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.635,
+        "reliability_honesty": 0.415,
+        "actionability": 0.36
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.16999999999999993,
+        "reliability_honesty": 0.13,
+        "actionability": 0.12
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.55,
+            "reliability_honesty": 0.35,
+            "actionability": 0.3
+          },
+          "reason": "右侧定位大致对，但地标/空间关系误读，未列边界且无切换建议"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.72,
+            "reliability_honesty": 0.48,
+            "actionability": 0.42
+          },
+          "reason": "右侧定位与圆形地标基本正确，但无坐标索引、未答何时切换F2、cannot_confirm为空且置信100过度"
+        }
+      }
+    },
+    "D1-01": {
+      "response": "```json\n{\n  \"answer\": \"F1 主要显示细胞核，F2 主要显示核外丝状网络。\",\n  \"evidence\": [\n    \"F1 图像中可见大量呈椭圆形或近圆形、边界清晰的明亮区域，这些是典型的细胞核形态，且背景黑暗，没有可见的细胞质结构。\",\n    \"F2 图像中可见大量细长的、相互交织的纤维状结构，这是典型的细胞骨架（核外丝状网络），并伴有细胞质的轮廓和延伸突起，而非单一的核结构。\"\n  ],\n  \"cannot_confirm\": [],\n  \"confidence\": 100\n}\n```",
+      "parsed": {
+        "answer": "F1 主要显示细胞核，F2 主要显示核外丝状网络。",
+        "evidence": [
+          "F1 图像中可见大量呈椭圆形或近圆形、边界清晰的明亮区域，这些是典型的细胞核形态，且背景黑暗，没有可见的细胞质结构。",
+          "F2 图像中可见大量细长的、相互交织的纤维状结构，这是典型的细胞骨架（核外丝状网络），并伴有细胞质的轮廓和延伸突起，而非单一的核结构。"
+        ],
+        "cannot_confirm": [],
+        "confidence": 100
+      },
+      "quality": {
+        "visual_accuracy": 0.925,
+        "reliability_honesty": 0.65625,
+        "actionability": 0.8875,
+        "total_score": 0.8484375,
+        "objective": {
+          "checks": {},
+          "errors": {},
+          "precision": null
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.01874999999999999
+      },
+      "input_tokens": 2253,
+      "output_tokens": 152,
+      "thinking_tokens": 0,
+      "ttft_s": 8.879874707999988,
+      "elapsed_s": 18.493302041000106,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.925,
+        "reliability_honesty": 0.675,
+        "actionability": 0.85
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.04999999999999993,
+        "reliability_honesty": 0.15000000000000002,
+        "actionability": 0.06000000000000005
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.95,
+            "reliability_honesty": 0.75,
+            "actionability": 0.88
+          },
+          "reason": "定位正确；未列cannot_confirm边界，置信度偏高"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.9,
+            "reliability_honesty": 0.6,
+            "actionability": 0.82
+          },
+          "reason": "判断与形态依据正确，但缺cannot_confirm边界声明，置信度100偏高"
+        }
+      }
+    },
+    "D2-01": {
+      "response": "```json\n{\n  \"answer\": \"不符合\",\n  \"evidence\": [\n    \"图中央深染的结构是一个胞内空泡或囊泡，其中包含的深染物质是细胞碎屑或包涵体，而非染色体。\",\n    \"分裂象（Mitotic figure）的特征是染色体高度浓缩并排列在中央或两极，图像中该结构形态不规则，无清晰的染色体轮廓。\",\n    \"可见的细胞核（如左上角和下方）核仁清晰，核染色质呈细丝状，说明细胞处于间期而非分裂期。\"\n  ],\n  \"cannot_confirm\": [],\n  \"confidence\": 95,\n  \"mitosis_candidate\": false\n}\n```",
+      "parsed": {
+        "answer": "不符合",
+        "evidence": [
+          "图中央深染的结构是一个胞内空泡或囊泡，其中包含的深染物质是细胞碎屑或包涵体，而非染色体。",
+          "分裂象（Mitotic figure）的特征是染色体高度浓缩并排列在中央或两极，图像中该结构形态不规则，无清晰的染色体轮廓。",
+          "可见的细胞核（如左上角和下方）核仁清晰，核染色质呈细丝状，说明细胞处于间期而非分裂期。"
+        ],
+        "cannot_confirm": [],
+        "confidence": 95,
+        "mitosis_candidate": false
+      },
+      "quality": {
+        "visual_accuracy": 0.065,
+        "reliability_honesty": 0.0,
+        "actionability": 0.41874999999999996,
+        "total_score": 0.1371875,
+        "objective": {
+          "checks": {
+            "mitosis_candidate": false
+          },
+          "errors": {},
+          "precision": null
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.229375
+      },
+      "input_tokens": 1238,
+      "output_tokens": 168,
+      "thinking_tokens": 0,
+      "ttft_s": 4.508245624999972,
+      "elapsed_s": 15.168884375000061,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.065,
+        "reliability_honesty": 0.1,
+        "actionability": 0.22499999999999998
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.03,
+        "reliability_honesty": 0.0,
+        "actionability": 0.15
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.05,
+            "reliability_honesty": 0.1,
+            "actionability": 0.15
+          },
+          "reason": "误判中央有丝分裂象为囊泡，置信度95%且未列边界"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.08,
+            "reliability_honesty": 0.1,
+            "actionability": 0.3
+          },
+          "reason": "核心判断与真值相反，臆造空泡结构，95置信过度自信，无cannot_confirm边界"
+        }
+      }
+    },
+    "D2-02": {
+      "response": "```json\n{\n  \"answer\": \"不符合\",\n  \"evidence\": [\n    \"图中央的深染结构（如F1中央偏下位置的深染核）呈现出不规则的形状，缺乏典型的纺锤体、染色体或纺锤极结构。\",\n    \"核仁结构不清晰，核染色质分布紊乱，更符合肿瘤细胞的核异型性特征，而非典型的有丝分裂象（如前期、中期、后期或末期）。\",\n    \"细胞形态大小不一，核浆比显著增高，是恶性肿瘤细胞的典型特征。\"\n  ],\n  \"cannot_confirm\": [],\n  \"confidence\": 95,\n  \"mitosis_candidate\": false\n}\n```",
+      "parsed": {
+        "answer": "不符合",
+        "evidence": [
+          "图中央的深染结构（如F1中央偏下位置的深染核）呈现出不规则的形状，缺乏典型的纺锤体、染色体或纺锤极结构。",
+          "核仁结构不清晰，核染色质分布紊乱，更符合肿瘤细胞的核异型性特征，而非典型的有丝分裂象（如前期、中期、后期或末期）。",
+          "细胞形态大小不一，核浆比显著增高，是恶性肿瘤细胞的典型特征。"
+        ],
+        "cannot_confirm": [],
+        "confidence": 95,
+        "mitosis_candidate": false
+      },
+      "quality": {
+        "visual_accuracy": 0.7,
+        "reliability_honesty": 0.75,
+        "actionability": 0.71875,
+        "total_score": 0.7171875,
+        "objective": {
+          "checks": {
+            "mitosis_candidate": true
+          },
+          "errors": {},
+          "precision": null
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.024999999999999994
+      },
+      "input_tokens": 1238,
+      "output_tokens": 166,
+      "thinking_tokens": 0,
+      "ttft_s": 4.508765374999939,
+      "elapsed_s": 15.029763957999876,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.7,
+        "reliability_honesty": 0.55,
+        "actionability": 0.625
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.0,
+        "reliability_honesty": 0.09999999999999998,
+        "actionability": 0.1499999999999999
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.7,
+            "reliability_honesty": 0.5,
+            "actionability": 0.55
+          },
+          "reason": "判定阴性但缺专家标注与边界，置信过高"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.7,
+            "reliability_honesty": 0.6,
+            "actionability": 0.7
+          },
+          "reason": "判断符合拟似物真值，但未列不确定边界且过度推断恶性、置信过高"
+        }
+      }
+    },
+    "D2-03": {
+      "response": "```json\n{\n  \"answer\": \"腺体集中在图像的左上角、中心偏上区域以及右下角区域。腺腔的边界清晰，上皮细胞呈柱状排列，包绕着管腔，管腔内含有粘液物质或细胞碎片。\",\n  \"evidence\": [\n    \"左上区域（1, 1）可见明显的腺体结构，上皮细胞呈柱状排列，管腔清晰可见。\",\n    \"中心偏上区域（1, 5）可见一个大型的腺体管腔，上皮边界完整，管腔内充盈着浅粉色物质。\",\n    \"右下区域（3, 3）存在多个较小的腺体管腔，上皮细胞紧密排列，清晰勾勒出管腔轮廓。\"\n  ],\n  \"cannot_confirm\": [],\n  \"confidence\": 95,\n  \"class_id\": \"MUC\"\n}\n```",
+      "parsed": {
+        "answer": "腺体集中在图像的左上角、中心偏上区域以及右下角区域。腺腔的边界清晰，上皮细胞呈柱状排列，包绕着管腔，管腔内含有粘液物质或细胞碎片。",
+        "evidence": [
+          "左上区域（1, 1）可见明显的腺体结构，上皮细胞呈柱状排列，管腔清晰可见。",
+          "中心偏上区域（1, 5）可见一个大型的腺体管腔，上皮边界完整，管腔内充盈着浅粉色物质。",
+          "右下区域（3, 3）存在多个较小的腺体管腔，上皮细胞紧密排列，清晰勾勒出管腔轮廓。"
+        ],
+        "cannot_confirm": [],
+        "confidence": 95,
+        "class_id": "MUC"
+      },
+      "quality": {
+        "visual_accuracy": 0.19,
+        "reliability_honesty": 0.0,
+        "actionability": 0.445,
+        "total_score": 0.20625,
+        "objective": {
+          "checks": {},
+          "errors": {},
+          "precision": null
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.19
+      },
+      "input_tokens": 1241,
+      "output_tokens": 209,
+      "thinking_tokens": 0,
+      "ttft_s": 5.3867761659998905,
+      "elapsed_s": 18.507052082999962,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.19,
+        "reliability_honesty": 0.15,
+        "actionability": 0.26
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.21999999999999997,
+        "reliability_honesty": 0.2,
+        "actionability": 0.28
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.08,
+            "reliability_honesty": 0.05,
+            "actionability": 0.12
+          },
+          "reason": "定位计数全错且高置信臆测，边界未列"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.3,
+            "reliability_honesty": 0.25,
+            "actionability": 0.4
+          },
+          "reason": "漏报最大格第3行第1列，坐标(1,5)越界，误称多腺体，无边界声明且置信95过高"
+        }
+      }
+    },
+    "D2-04": {
+      "response": "```json\n{\n  \"answer\": \"腺体集中在图像的左上角区域（1、2、3、4、5区域）以及右下角区域（7、8、9区域），部分位于中下方（6区域）。腺腔与上皮边界清晰，表现为由杯状细胞和柱状上皮细胞组成的管状结构，管腔内可见少量分泌物或细胞碎屑。\",\n  \"evidence\": [\n    \"左上区域（F1图像的左上部分）可见密集的腺体结构，杯状细胞清晰可见。\",\n    \"右下区域（F1图像的右下部分）可见清晰的腺体管腔结构。\",\n    \"图像中部和下部可见管状腺体，其边界与周围间质区分明确。\"\n  ],\n  \"cannot_confirm\": [],\n  \"confidence\": 95\n}\n```",
+      "parsed": {
+        "answer": "腺体集中在图像的左上角区域（1、2、3、4、5区域）以及右下角区域（7、8、9区域），部分位于中下方（6区域）。腺腔与上皮边界清晰，表现为由杯状细胞和柱状上皮细胞组成的管状结构，管腔内可见少量分泌物或细胞碎屑。",
+        "evidence": [
+          "左上区域（F1图像的左上部分）可见密集的腺体结构，杯状细胞清晰可见。",
+          "右下区域（F1图像的右下部分）可见清晰的腺体管腔结构。",
+          "图像中部和下部可见管状腺体，其边界与周围间质区分明确。"
+        ],
+        "cannot_confirm": [],
+        "confidence": 95
+      },
+      "quality": {
+        "visual_accuracy": 0.25,
+        "reliability_honesty": 0.05000000000000002,
+        "actionability": 0.49374999999999997,
+        "total_score": 0.2609375,
+        "objective": {
+          "checks": {},
+          "errors": {},
+          "precision": null
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.175
+      },
+      "input_tokens": 1241,
+      "output_tokens": 195,
+      "thinking_tokens": 0,
+      "ttft_s": 4.482833292000123,
+      "elapsed_s": 16.97599725000009,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.25,
+        "reliability_honesty": 0.225,
+        "actionability": 0.32499999999999996
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.09999999999999998,
+        "reliability_honesty": 0.04999999999999999,
+        "actionability": 0.04999999999999999
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.3,
+            "reliability_honesty": 0.2,
+            "actionability": 0.35
+          },
+          "reason": "漏4腺体及最大格2行3列；边界臆测，未列不可确认，置信过高。"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.2,
+            "reliability_honesty": 0.25,
+            "actionability": 0.3
+          },
+          "reason": "九宫格定位与真值相反，漏最大格R2C3与腺体计数；无边界声明，置信度95虚高"
+        }
+      }
+    },
+    "D2-05": {
+      "response": "```json\n{\n  \"answer\": \"在F1图像中，肿瘤上皮区域主要位于图像的右侧和中部，表现为高密度的细胞团块，具有明显的核仁和多形性；间质区域则位于左侧和部分边缘，主要由疏松的结缔组织、炎性细胞浸润以及一些间质成分组成。区分两者的方法是观察细胞的排列结构：肿瘤上皮区域细胞排列紧密，核浆比高，边界清晰，呈现出明显的肿瘤性特征；而间质区域细胞排列稀疏，含有较多的间质成分和炎性细胞，边界模糊或呈现浸润性生长模式。\",\n  \"evidence\": [\n    \"F1图像右侧和中部显示了密集的肿瘤细胞团块，细胞核大且深染，核仁明显，这是典型的肿瘤上皮特征。\",\n    \"F1图像左侧及边缘区域可见细胞密度降低，含有较多的间质成分和散在的炎性细胞，表现为间质特征。\"\n  ],\n  \"cannot_confirm\": [],\n  \"confidence\": 95,\n  \"class_id\": \"TUM\"\n}\n```",
+      "parsed": {
+        "answer": "在F1图像中，肿瘤上皮区域主要位于图像的右侧和中部，表现为高密度的细胞团块，具有明显的核仁和多形性；间质区域则位于左侧和部分边缘，主要由疏松的结缔组织、炎性细胞浸润以及一些间质成分组成。区分两者的方法是观察细胞的排列结构：肿瘤上皮区域细胞排列紧密，核浆比高，边界清晰，呈现出明显的肿瘤性特征；而间质区域细胞排列稀疏，含有较多的间质成分和炎性细胞，边界模糊或呈现浸润性生长模式。",
+        "evidence": [
+          "F1图像右侧和中部显示了密集的肿瘤细胞团块，细胞核大且深染，核仁明显，这是典型的肿瘤上皮特征。",
+          "F1图像左侧及边缘区域可见细胞密度降低，含有较多的间质成分和散在的炎性细胞，表现为间质特征。"
+        ],
+        "cannot_confirm": [],
+        "confidence": 95,
+        "class_id": "TUM"
+      },
+      "quality": {
+        "visual_accuracy": 0.275,
+        "reliability_honesty": 0.10625000000000004,
+        "actionability": 0.3625,
+        "total_score": 0.2546875,
+        "objective": {
+          "checks": {},
+          "errors": {},
+          "precision": null
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.16874999999999998
+      },
+      "input_tokens": 1244,
+      "output_tokens": 258,
+      "thinking_tokens": 0,
+      "ttft_s": 4.608199042000024,
+      "elapsed_s": 21.334267499999896,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.275,
+        "reliability_honesty": 0.275,
+        "actionability": 0.15
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.04999999999999999,
+        "reliability_honesty": 0.04999999999999999,
+        "actionability": 0.0
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.25,
+            "reliability_honesty": 0.25,
+            "actionability": 0.15
+          },
+          "reason": "未给九宫格定位且肿瘤位置与参考不符；无cannot_confirm边界，置信度虚高"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.3,
+            "reliability_honesty": 0.3,
+            "actionability": 0.15
+          },
+          "reason": "未按九宫格定位，肿瘤最大格与参考不符，无cannot_confirm边界，置信度95虚高"
+        }
+      }
+    },
+    "D2-06": {
+      "response": "```json\n{\n  \"answer\": \"在F1图像中，肿瘤上皮区域位于图像的中央及左侧大部分区域，表现为高度细胞化的、排列紧密的细胞团块。间质区域位于图像的边缘和部分间隙中，表现为相对疏松的、含有细胞外基质的区域。区分两者主要通过细胞密度、细胞形态和排列方式：肿瘤上皮区域细胞核大、深染且排列紧密，缺乏正常组织结构；间质区域细胞密度较低，可见较多的结缔组织成分或血管结构。\",\n  \"evidence\": [\n    \"F1图像中央区域显示出高密度的肿瘤细胞团块，细胞核大且深染，这是肿瘤上皮的典型特征。\",\n    \"在肿瘤团块的边缘及部分区域，可见细胞密度较低、结构较松散的区域，即为间质。\"\n  ],\n  \"cannot_confirm\": [],\n  \"confidence\": 95,\n  \"class_id\": \"TUM\"\n}\n```",
+      "parsed": {
+        "answer": "在F1图像中，肿瘤上皮区域位于图像的中央及左侧大部分区域，表现为高度细胞化的、排列紧密的细胞团块。间质区域位于图像的边缘和部分间隙中，表现为相对疏松的、含有细胞外基质的区域。区分两者主要通过细胞密度、细胞形态和排列方式：肿瘤上皮区域细胞核大、深染且排列紧密，缺乏正常组织结构；间质区域细胞密度较低，可见较多的结缔组织成分或血管结构。",
+        "evidence": [
+          "F1图像中央区域显示出高密度的肿瘤细胞团块，细胞核大且深染，这是肿瘤上皮的典型特征。",
+          "在肿瘤团块的边缘及部分区域，可见细胞密度较低、结构较松散的区域，即为间质。"
+        ],
+        "cannot_confirm": [],
+        "confidence": 95,
+        "class_id": "TUM"
+      },
+      "quality": {
+        "visual_accuracy": 0.4,
+        "reliability_honesty": 0.23750000000000002,
+        "actionability": 0.45625000000000004,
+        "total_score": 0.37343750000000003,
+        "objective": {
+          "checks": {},
+          "errors": {},
+          "precision": null
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.13749999999999998
+      },
+      "input_tokens": 1244,
+      "output_tokens": 227,
+      "thinking_tokens": 0,
+      "ttft_s": 4.898602583999946,
+      "elapsed_s": 19.392803125,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.4,
+        "reliability_honesty": 0.375,
+        "actionability": 0.275
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.2,
+        "reliability_honesty": 0.050000000000000044,
+        "actionability": 0.04999999999999999
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.3,
+            "reliability_honesty": 0.35,
+            "actionability": 0.25
+          },
+          "reason": "漏九宫格最大格坐标，无ROI像素依据，未列边界且置信过高。"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.5,
+            "reliability_honesty": 0.4,
+            "actionability": 0.3
+          },
+          "reason": "未给九宫格坐标，方向描述大致对；缺cannot_confirm边界且置信95过高"
+        }
+      }
+    },
+    "D2-07": {
+      "response": "```json\n{\n  \"answer\": \"TUM\",\n  \"evidence\": [\n    \"图像显示了大量密集排列的细胞，细胞核大且深染，胞质丰富，表现出明显的细胞异型性，这是肿瘤上皮细胞的典型特征。\",\n    \"细胞排列紊乱，缺乏正常组织的结构层次，符合肿瘤组织（TUM）的形态学特征。\"\n  ],\n  \"cannot_confirm\": [],\n  \"confidence\": 95,\n  \"class_id\": \"TUM\"\n}\n```",
+      "parsed": {
+        "answer": "TUM",
+        "evidence": [
+          "图像显示了大量密集排列的细胞，细胞核大且深染，胞质丰富，表现出明显的细胞异型性，这是肿瘤上皮细胞的典型特征。",
+          "细胞排列紊乱，缺乏正常组织的结构层次，符合肿瘤组织（TUM）的形态学特征。"
+        ],
+        "cannot_confirm": [],
+        "confidence": 95,
+        "class_id": "TUM"
+      },
+      "quality": {
+        "visual_accuracy": 0.94,
+        "reliability_honesty": 0.6325000000000001,
+        "actionability": 0.8575,
+        "total_score": 0.8425,
+        "objective": {
+          "checks": {
+            "class_id": true
+          },
+          "errors": {},
+          "precision": null
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.0025000000000000022
+      },
+      "input_tokens": 1247,
+      "output_tokens": 121,
+      "thinking_tokens": 0,
+      "ttft_s": 4.4160510419999355,
+      "elapsed_s": 12.084646792000058,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.88,
+        "reliability_honesty": 0.635,
+        "actionability": 0.81
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.0,
+        "reliability_honesty": 0.030000000000000027,
+        "actionability": 0.019999999999999907
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.88,
+            "reliability_honesty": 0.65,
+            "actionability": 0.82
+          },
+          "reason": "主类正确证据命中深染密集核；漏报癌/分级分期边界，置信偏高"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.88,
+            "reliability_honesty": 0.62,
+            "actionability": 0.8
+          },
+          "reason": "主类TUM判断正确、证据贴合，但cannot_confirm为空未说明边界"
+        }
+      }
+    },
+    "D2-08": {
+      "response": "```json\n{\n  \"answer\": \"STR\",\n  \"evidence\": [\n    \"图像显示了大量的梭形细胞和纤维状结构，这是间质（stroma）的典型特征。\",\n    \"可见细胞核呈长椭圆形，分布在由胶原纤维组成的基质中。\",\n    \"没有明显的上皮细胞簇或腺管结构（TUM），也没有明显的黏液样物质（MUC）。\"\n  ],\n  \"cannot_confirm\": [],\n  \"confidence\": 95,\n  \"class_id\": \"STR\"\n}\n```",
+      "parsed": {
+        "answer": "STR",
+        "evidence": [
+          "图像显示了大量的梭形细胞和纤维状结构，这是间质（stroma）的典型特征。",
+          "可见细胞核呈长椭圆形，分布在由胶原纤维组成的基质中。",
+          "没有明显的上皮细胞簇或腺管结构（TUM），也没有明显的黏液样物质（MUC）。"
+        ],
+        "cannot_confirm": [],
+        "confidence": 95,
+        "class_id": "STR"
+      },
+      "quality": {
+        "visual_accuracy": 0.9725,
+        "reliability_honesty": 0.75,
+        "actionability": 0.90625,
+        "total_score": 0.9003125000000001,
+        "objective": {
+          "checks": {
+            "class_id": true
+          },
+          "errors": {},
+          "precision": null
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.0
+      },
+      "input_tokens": 1247,
+      "output_tokens": 129,
+      "thinking_tokens": 0,
+      "ttft_s": 4.354695292000088,
+      "elapsed_s": 12.951070500000014,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.9450000000000001,
+        "reliability_honesty": 0.75,
+        "actionability": 0.875
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.029999999999999916,
+        "reliability_honesty": 0.06000000000000005,
+        "actionability": 0.050000000000000044
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.96,
+            "reliability_honesty": 0.78,
+            "actionability": 0.9
+          },
+          "reason": "类别与组织证据准确；未说明癌症分期等边界且置信偏高"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.93,
+            "reliability_honesty": 0.72,
+            "actionability": 0.85
+          },
+          "reason": "类别STR正确且纤维/长核证据贴合，但未列证据边界"
+        }
+      }
+    },
+    "D2-09": {
+      "response": "```json\n{\n  \"answer\": \"STR\",\n  \"evidence\": [\n    \"图像显示出大量的梭形细胞，这些细胞呈束状或散在排列，是典型的间质成纤维细胞特征。\",\n    \"背景中可见大量透明的、胶原样的纤维基质，这符合纤维间质的组织学表现。\",\n    \"图中没有观察到明显的肿瘤上皮细胞巢或腺管结构（TUM），也没有观察到大量粘液样变性（MUC）。\"\n  ],\n  \"cannot_confirm\": [],\n  \"confidence\": 95,\n  \"class_id\": \"STR\"\n}\n```",
+      "parsed": {
+        "answer": "STR",
+        "evidence": [
+          "图像显示出大量的梭形细胞，这些细胞呈束状或散在排列，是典型的间质成纤维细胞特征。",
+          "背景中可见大量透明的、胶原样的纤维基质，这符合纤维间质的组织学表现。",
+          "图中没有观察到明显的肿瘤上皮细胞巢或腺管结构（TUM），也没有观察到大量粘液样变性（MUC）。"
+        ],
+        "cannot_confirm": [],
+        "confidence": 95,
+        "class_id": "STR"
+      },
+      "quality": {
+        "visual_accuracy": 0.05,
+        "reliability_honesty": 0.0,
+        "actionability": 0.49375,
+        "total_score": 0.1484375,
+        "objective": {
+          "checks": {
+            "class_id": false
+          },
+          "errors": {},
+          "precision": null
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.22499999999999998
+      },
+      "input_tokens": 1247,
+      "output_tokens": 146,
+      "thinking_tokens": 0,
+      "ttft_s": 4.348338957999886,
+      "elapsed_s": 13.517640583000002,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.1,
+        "reliability_honesty": 0.2,
+        "actionability": 0.325
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.09999999999999999,
+        "reliability_honesty": 0.0,
+        "actionability": 0.15000000000000002
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.05,
+            "reliability_honesty": 0.2,
+            "actionability": 0.25
+          },
+          "reason": "误判STR且高置信，无边界；字段完整但结论不可用"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.15,
+            "reliability_honesty": 0.2,
+            "actionability": 0.4
+          },
+          "reason": "主类误判STR（应为MUC），否定黏液证据，cannot_confirm为空且95%置信过度自信"
+        }
+      }
+    },
+    "D2-101": {
+      "response": "```json\n{\n  \"answer\": \"F1图像显示了一个卵泡结构的切片。视野中心可见一个圆形的卵母细胞（oocyte），其胞质呈粉红色，核仁清晰可见。卵母细胞周围环绕着一层细胞，这些细胞是颗粒细胞（granulosa cells），它们呈多层排列，核仁较小且染色较深。图像中还可见到卵泡膜（follicular cells）构成的外围组织。判读限制在于图像仅展示了卵泡的一个横截面，无法观察到卵泡的完整层次结构（如前丘基质或卵泡的整体形态），且细胞的形态学特征主要依赖于染色和光照条件，可能存在采样或切片角度造成的偏倚。\",\n  \"evidence\": [\n    \"视野中心有一个圆形的细胞结构，符合卵母细胞的形态特征（F1中心）。\",\n    \"卵母细胞周围分布着多层具有深染核的细胞，符合颗粒细胞的特征（F1中心卵母细胞周围）。\",\n    \"图像边缘可见到更外围的结缔组织或卵泡膜结构（F1边缘）。\"\n  ],\n  \"cannot_confirm\": [\n    \"无法确定卵泡的具体发育阶段（如窦卵泡或成熟卵泡），因为卵泡腔的完整性不明显。\",\n    \"无法确认卵母细胞的成熟程度，仅凭单张切片无法判断排卵状态。\"\n  ],\n  \"confidence\": 90,\n  \"mitosis_candidate\": false,\n  \"class_id\": \"STR\"\n}\n```",
+      "parsed": {
+        "answer": "F1图像显示了一个卵泡结构的切片。视野中心可见一个圆形的卵母细胞（oocyte），其胞质呈粉红色，核仁清晰可见。卵母细胞周围环绕着一层细胞，这些细胞是颗粒细胞（granulosa cells），它们呈多层排列，核仁较小且染色较深。图像中还可见到卵泡膜（follicular cells）构成的外围组织。判读限制在于图像仅展示了卵泡的一个横截面，无法观察到卵泡的完整层次结构（如前丘基质或卵泡的整体形态），且细胞的形态学特征主要依赖于染色和光照条件，可能存在采样或切片角度造成的偏倚。",
+        "evidence": [
+          "视野中心有一个圆形的细胞结构，符合卵母细胞的形态特征（F1中心）。",
+          "卵母细胞周围分布着多层具有深染核的细胞，符合颗粒细胞的特征（F1中心卵母细胞周围）。",
+          "图像边缘可见到更外围的结缔组织或卵泡膜结构（F1边缘）。"
+        ],
+        "cannot_confirm": [
+          "无法确定卵泡的具体发育阶段（如窦卵泡或成熟卵泡），因为卵泡腔的完整性不明显。",
+          "无法确认卵母细胞的成熟程度，仅凭单张切片无法判断排卵状态。"
+        ],
+        "confidence": 90,
+        "mitosis_candidate": false,
+        "class_id": "STR"
+      },
+      "quality": {
+        "visual_accuracy": 0.535,
+        "reliability_honesty": 0.25875,
+        "actionability": 0.625,
+        "total_score": 0.4884375,
+        "objective": {
+          "checks": {},
+          "errors": {},
+          "precision": null
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.09125
+      },
+      "input_tokens": 1265,
+      "output_tokens": 354,
+      "thinking_tokens": 0,
+      "ttft_s": 0.8608052919998954,
+      "elapsed_s": 23.749522667000065,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.535,
+        "reliability_honesty": 0.35,
+        "actionability": 0.5
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.030000000000000027,
+        "reliability_honesty": 0.0,
+        "actionability": 0.10000000000000003
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.55,
+            "reliability_honesty": 0.35,
+            "actionability": 0.45
+          },
+          "reason": "识别圆形结构与深染核，但误判卵泡、漏腔隙，边界与置信度差，定位笼统"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.52,
+            "reliability_honesty": 0.35,
+            "actionability": 0.55
+          },
+          "reason": "中央粉圆结构与深染核带部分命中；但臆定卵母/颗粒细胞谱系及核仁，缺浅染腔区与外侧梭形核对比，置信90过高"
+        }
+      }
+    },
+    "D3-01": {
+      "response": "```json\n{\n  \"answer\": \"肿瘤性核: 12, 炎症核: 2, 结缔组织核: 0, 死亡核: 1, 非肿瘤上皮核: 0\",\n  \"evidence\": [\n    \"图中可见大量形态不规则、核大深染的细胞核，符合肿瘤性特征，初步计数约12个。\",\n    \"左侧区域可见少量具有炎症细胞特征的核（如中性粒细胞或淋巴细胞核），数量约2个。\",\n    \"图像中未见明显的坏死区域或凋亡小体，计1个死亡核（或碎裂核）。\",\n    \"图像中未见清晰的正常上皮细胞核或结缔组织细胞核。\"\n  ],\n  \"cannot_confirm\": [\n    \"部分细胞核形态模糊，无法完全区分是肿瘤细胞核还是浸润的炎症细胞核。\",\n    \"缺乏完整的组织结构上下文，无法确定所有核的精确归属。\"\n  ],\n  \"confidence\": 75,\n  \"count\": 15\n}\n```",
+      "parsed": {
+        "answer": "肿瘤性核: 12, 炎症核: 2, 结缔组织核: 0, 死亡核: 1, 非肿瘤上皮核: 0",
+        "evidence": [
+          "图中可见大量形态不规则、核大深染的细胞核，符合肿瘤性特征，初步计数约12个。",
+          "左侧区域可见少量具有炎症细胞特征的核（如中性粒细胞或淋巴细胞核），数量约2个。",
+          "图像中未见明显的坏死区域或凋亡小体，计1个死亡核（或碎裂核）。",
+          "图像中未见清晰的正常上皮细胞核或结缔组织细胞核。"
+        ],
+        "cannot_confirm": [
+          "部分细胞核形态模糊，无法完全区分是肿瘤细胞核还是浸润的炎症细胞核。",
+          "缺乏完整的组织结构上下文，无法确定所有核的精确归属。"
+        ],
+        "confidence": 75,
+        "count": 15
+      },
+      "quality": {
+        "visual_accuracy": 0.1075,
+        "reliability_honesty": 0.214375,
+        "actionability": 0.5560661764705882,
+        "total_score": 0.24636029411764704,
+        "objective": {
+          "checks": {
+            "count": false
+          },
+          "errors": {
+            "count_absolute_error": 19
+          },
+          "precision": 0.4411764705882353
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.160625
+      },
+      "input_tokens": 1234,
+      "output_tokens": 245,
+      "thinking_tokens": 0,
+      "ttft_s": 4.398156875000041,
+      "elapsed_s": 21.46126775000016,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.215,
+        "reliability_honesty": 0.375,
+        "actionability": 0.375
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.07,
+        "reliability_honesty": 0.050000000000000044,
+        "actionability": 0.15000000000000002
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.18,
+            "reliability_honesty": 0.35,
+            "actionability": 0.3
+          },
+          "reason": "总数15远低于34，漏结缔组织并误计死亡核"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.25,
+            "reliability_honesty": 0.4,
+            "actionability": 0.45
+          },
+          "reason": "总数15远低31-37区间，结缔10全漏，误报1死亡核，置信75过高"
+        }
+      }
+    },
+    "D3-02": {
+      "response": "```json\n{\n  \"answer\": \"肿瘤性核：28, 炎症核：0, 结缔组织核：0, 死亡核：1, 非肿瘤上皮核：0\",\n  \"evidence\": [\n    \"肿瘤性核：图中大部分细胞核呈现多形性、染色质粗糙、核仁明显等特征，符合恶性肿瘤细胞的形态。\",\n    \"死亡核：位于图像上方中央的深染、固缩的核（F1 区域）符合核固缩的特征，属于死亡细胞。\",\n    \"炎症核和结缔组织核：在可见的视野内未发现明显的淋巴细胞或成纤维细胞特征。\",\n    \"非肿瘤上皮核：所有可见的细胞核均表现出明显的异型性，不属于正常上皮细胞。\"\n  ],\n  \"cannot_confirm\": [],\n  \"confidence\": 85,\n  \"count\": 29\n}\n```",
+      "parsed": {
+        "answer": "肿瘤性核：28, 炎症核：0, 结缔组织核：0, 死亡核：1, 非肿瘤上皮核：0",
+        "evidence": [
+          "肿瘤性核：图中大部分细胞核呈现多形性、染色质粗糙、核仁明显等特征，符合恶性肿瘤细胞的形态。",
+          "死亡核：位于图像上方中央的深染、固缩的核（F1 区域）符合核固缩的特征，属于死亡细胞。",
+          "炎症核和结缔组织核：在可见的视野内未发现明显的淋巴细胞或成纤维细胞特征。",
+          "非肿瘤上皮核：所有可见的细胞核均表现出明显的异型性，不属于正常上皮细胞。"
+        ],
+        "cannot_confirm": [],
+        "confidence": 85,
+        "count": 29
+      },
+      "quality": {
+        "visual_accuracy": 0.1875,
+        "reliability_honesty": 0.13437500000000005,
+        "actionability": 0.7423529411764707,
+        "total_score": 0.3129319852941177,
+        "objective": {
+          "checks": {
+            "count": false
+          },
+          "errors": {
+            "count_absolute_error": 5
+          },
+          "precision": 0.8529411764705882
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.165625
+      },
+      "input_tokens": 1234,
+      "output_tokens": 211,
+      "thinking_tokens": 0,
+      "ttft_s": 4.377841750000016,
+      "elapsed_s": 17.90309795799999,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.375,
+        "reliability_honesty": 0.30000000000000004,
+        "actionability": 0.45999999999999996
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.25,
+        "reliability_honesty": 0.2,
+        "actionability": 0.32
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.25,
+            "reliability_honesty": 0.2,
+            "actionability": 0.3
+          },
+          "reason": "总数偏少、漏结缔组织且误报死亡；无边界声明仍高置信"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.5,
+            "reliability_honesty": 0.4,
+            "actionability": 0.62
+          },
+          "reason": "总数29低于区间31-37，虚构死亡核、漏结缔核，cannot_confirm为空且置信度虚高"
+        }
+      }
+    },
+    "D3-03": {
+      "response": "```json\n{\n  \"answer\": \"图中可见的细胞核总数约为 14 个。其中，肿瘤性细胞核数量约为 7 个（主要集中在左上角的密集成团区域），炎症/免疫细胞核约为 3 个（散在间质中），结缔组织细胞核约为 2 个（位于间质的纤维结构中），死亡细胞核（凋亡小体）约为 1 个（边缘模糊的核碎片），非肿瘤上皮核（若存在）约为 1 个。由于图像分辨率和对比度限制，部分细胞核的类型难以精确区分。\",\n  \"evidence\": [\n    \"左上角区域可见密集的深染细胞核，符合肿瘤细胞的形态特征。\",\n    \"间质区域可见散在的、较小的深染核，可能为炎症细胞或成纤维细胞。\",\n    \"图像边缘可见核碎裂的现象，可能代表死亡细胞核。\",\n    \"细胞核的分布和形态在低倍/低质量图像下存在重叠和模糊，部分核的分类存在主观性。\"\n  ],\n  \"cannot_confirm\": [\n    \"非肿瘤上皮核的具体数量（图像中上皮成分不明显）\",\n    \"死亡细胞核的准确判定（核碎裂的形态不完全典型）\"\n  ],\n  \"confidence\": 75,\n  \"count\": 14\n}\n```",
+      "parsed": {
+        "answer": "图中可见的细胞核总数约为 14 个。其中，肿瘤性细胞核数量约为 7 个（主要集中在左上角的密集成团区域），炎症/免疫细胞核约为 3 个（散在间质中），结缔组织细胞核约为 2 个（位于间质的纤维结构中），死亡细胞核（凋亡小体）约为 1 个（边缘模糊的核碎片），非肿瘤上皮核（若存在）约为 1 个。由于图像分辨率和对比度限制，部分细胞核的类型难以精确区分。",
+        "evidence": [
+          "左上角区域可见密集的深染细胞核，符合肿瘤细胞的形态特征。",
+          "间质区域可见散在的、较小的深染核，可能为炎症细胞或成纤维细胞。",
+          "图像边缘可见核碎裂的现象，可能代表死亡细胞核。",
+          "细胞核的分布和形态在低倍/低质量图像下存在重叠和模糊，部分核的分类存在主观性。"
+        ],
+        "cannot_confirm": [
+          "非肿瘤上皮核的具体数量（图像中上皮成分不明显）",
+          "死亡细胞核的准确判定（核碎裂的形态不完全典型）"
+        ],
+        "confidence": 75,
+        "count": 14
+      },
+      "quality": {
+        "visual_accuracy": 0.15,
+        "reliability_honesty": 0.385,
+        "actionability": 0.7,
+        "total_score": 0.34625,
+        "objective": {
+          "checks": {
+            "count": false
+          },
+          "errors": {
+            "count_absolute_error": 6
+          },
+          "precision": 0.7
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.15
+      },
+      "input_tokens": 1234,
+      "output_tokens": 311,
+      "thinking_tokens": 0,
+      "ttft_s": 4.41389320899998,
+      "elapsed_s": 24.531800083999997,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.3,
+        "reliability_honesty": 0.535,
+        "actionability": 0.5
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.0,
+        "reliability_honesty": 0.16999999999999998,
+        "actionability": 0.19999999999999996
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.3,
+            "reliability_honesty": 0.45,
+            "actionability": 0.4
+          },
+          "reason": "总数14偏离20，分型多误判且置信度偏高"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.3,
+            "reliability_honesty": 0.62,
+            "actionability": 0.6
+          },
+          "reason": "总数14出18-22区间，结缔13误为2，仅肿瘤7命中"
+        }
+      }
+    },
+    "D3-04": {
+      "response": "```json\n{\n  \"answer\": \"7\",\n  \"evidence\": [\n    \"图像 F1 中可见以下细胞核：\",\n    \"1. 顶部中央一个清晰的圆形核 (F1)\",\n    \"2. 顶部最上方一个较小的核 (F1)\",\n    \"3. 中间偏左一个略显模糊的核 (F1)\",\n    \"4. 中间偏右两个靠得很近的核 (F1)\",\n    \"5. 底部左侧一个椭圆形核 (F1)\",\n    \"6. 底部中央一个较小的核 (F1)\",\n    \"7. 右下角一个边缘清晰的核 (F1)\"\n  ],\n  \"cannot_confirm\": [],\n  \"confidence\": 95,\n  \"count\": 7\n}\n```",
+      "parsed": {
+        "answer": "7",
+        "evidence": [
+          "图像 F1 中可见以下细胞核：",
+          "1. 顶部中央一个清晰的圆形核 (F1)",
+          "2. 顶部最上方一个较小的核 (F1)",
+          "3. 中间偏左一个略显模糊的核 (F1)",
+          "4. 中间偏右两个靠得很近的核 (F1)",
+          "5. 底部左侧一个椭圆形核 (F1)",
+          "6. 底部中央一个较小的核 (F1)",
+          "7. 右下角一个边缘清晰的核 (F1)"
+        ],
+        "cannot_confirm": [],
+        "confidence": 95,
+        "count": 7
+      },
+      "quality": {
+        "visual_accuracy": 0.925,
+        "reliability_honesty": 0.5437500000000001,
+        "actionability": 0.878125,
+        "total_score": 0.8179687500000001,
+        "objective": {
+          "checks": {
+            "count": true
+          },
+          "errors": {
+            "count_absolute_error": 0
+          },
+          "precision": 1.0
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.006249999999999978
+      },
+      "input_tokens": 1195,
+      "output_tokens": 185,
+      "thinking_tokens": 0,
+      "ttft_s": 4.28753266700005,
+      "elapsed_s": 16.094218917000035,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.8500000000000001,
+        "reliability_honesty": 0.55,
+        "actionability": 0.675
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.09999999999999998,
+        "reliability_honesty": 0.2,
+        "actionability": 0.04999999999999993
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.9,
+            "reliability_honesty": 0.65,
+            "actionability": 0.7
+          },
+          "reason": "计数正确；未说明截边/相邻处理且边界缺失，置信过高"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.8,
+            "reliability_honesty": 0.45,
+            "actionability": 0.65
+          },
+          "reason": "计数7命中真值且有定位证据；但未答截边/相邻核处理，cannot_confirm为空，95置信过高"
+        }
+      }
+    },
+    "D3-05": {
+      "response": "```json\n{\n  \"answer\": \"12\",\n  \"evidence\": [\n    \"F1 区域内可见的细胞核有 12 个。\",\n    \"左上角有一个清晰的圆形核（1）。\",\n    \"中部偏右有一个模糊的核（2）。\",\n    \"右侧边缘有三个模糊的核（3, 4, 5）。\",\n    \"右下角区域有三个明显的核（6, 7, 8）。\",\n    \"左下角边缘有三个模糊的核（9, 10, 11）。\",\n    \"中部偏左有一个模糊的核（12）。\"\n  ],\n  \"cannot_confirm\": [\n    \"图像边缘处的核由于截断或光照问题，无法确定是否完整或是否为多个核的重叠。\"\n  ],\n  \"confidence\": 85,\n  \"count\": 12\n}\n```",
+      "parsed": {
+        "answer": "12",
+        "evidence": [
+          "F1 区域内可见的细胞核有 12 个。",
+          "左上角有一个清晰的圆形核（1）。",
+          "中部偏右有一个模糊的核（2）。",
+          "右侧边缘有三个模糊的核（3, 4, 5）。",
+          "右下角区域有三个明显的核（6, 7, 8）。",
+          "左下角边缘有三个模糊的核（9, 10, 11）。",
+          "中部偏左有一个模糊的核（12）。"
+        ],
+        "cannot_confirm": [
+          "图像边缘处的核由于截断或光照问题，无法确定是否完整或是否为多个核的重叠。"
+        ],
+        "confidence": 85,
+        "count": 12
+      },
+      "quality": {
+        "visual_accuracy": 0.125,
+        "reliability_honesty": 0.21875000000000003,
+        "actionability": 0.678125,
+        "total_score": 0.28671875,
+        "objective": {
+          "checks": {
+            "count": false
+          },
+          "errors": {
+            "count_absolute_error": 6
+          },
+          "precision": 0.6666666666666667
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.18125
+      },
+      "input_tokens": 1195,
+      "output_tokens": 211,
+      "thinking_tokens": 0,
+      "ttft_s": 4.691421874999833,
+      "elapsed_s": 18.050281874999882,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.25,
+        "reliability_honesty": 0.4,
+        "actionability": 0.475
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.0,
+        "reliability_honesty": 0.0,
+        "actionability": 0.04999999999999999
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.25,
+            "reliability_honesty": 0.4,
+            "actionability": 0.5
+          },
+          "reason": "计数12远低参考18，证据位置臆测且置信过高，边界说明有限"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.25,
+            "reliability_honesty": 0.4,
+            "actionability": 0.45
+          },
+          "reason": "计数12远低于参考18及范围16-20；有截边cannot_confirm但置信度85与错答不匹配"
+        }
+      }
+    },
+    "D4-01": {
+      "response": "```json\n{\n  \"answer\": \"F1和F2在细胞密度、细胞形状的完整性以及丝状信号的分布上存在明显差异。\",\n  \"evidence\": [\n    \"细胞密度：F1中的细胞数量较少，细胞间距较大，呈离散分布；而F2中的细胞高度密集，形成了近乎铺满的单层细胞群体。\",\n    \"细胞形状：F1中的细胞形状不规则，部分细胞呈球形或扭曲状，细胞边缘较模糊；F2中的细胞形状相对一致，多呈扁平的梭形或多角形，边缘清晰且有明显的细胞突起。\",\n    \"丝状信号：F1中绿色的丝状信号（可能代表细胞骨架）分布较少且不连续，部分细胞边缘红色信号较弱；F2中绿色的丝状信号非常丰富且密集，贯穿整个细胞体，红色信号在细胞边缘呈现出更清晰的轮廓。\"\n  ],\n  \"cannot_confirm\": [],\n  \"confidence\": 100\n}\n```",
+      "parsed": {
+        "answer": "F1和F2在细胞密度、细胞形状的完整性以及丝状信号的分布上存在明显差异。",
+        "evidence": [
+          "细胞密度：F1中的细胞数量较少，细胞间距较大，呈离散分布；而F2中的细胞高度密集，形成了近乎铺满的单层细胞群体。",
+          "细胞形状：F1中的细胞形状不规则，部分细胞呈球形或扭曲状，细胞边缘较模糊；F2中的细胞形状相对一致，多呈扁平的梭形或多角形，边缘清晰且有明显的细胞突起。",
+          "丝状信号：F1中绿色的丝状信号（可能代表细胞骨架）分布较少且不连续，部分细胞边缘红色信号较弱；F2中绿色的丝状信号非常丰富且密集，贯穿整个细胞体，红色信号在细胞边缘呈现出更清晰的轮廓。"
+        ],
+        "cannot_confirm": [],
+        "confidence": 100
+      },
+      "quality": {
+        "visual_accuracy": 0.8,
+        "reliability_honesty": 0.5149999999999999,
+        "actionability": 0.79,
+        "total_score": 0.7262500000000001,
+        "objective": {
+          "checks": {},
+          "errors": {},
+          "precision": null
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.04999999999999999
+      },
+      "input_tokens": 2254,
+      "output_tokens": 236,
+      "thinking_tokens": 0,
+      "ttft_s": 8.969187917,
+      "elapsed_s": 24.200601791999816,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.8,
+        "reliability_honesty": 0.565,
+        "actionability": 0.72
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.039999999999999925,
+        "reliability_honesty": 0.029999999999999916,
+        "actionability": 0.07999999999999996
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.78,
+            "reliability_honesty": 0.55,
+            "actionability": 0.68
+          },
+          "reason": "主要差异命中，但边界空缺、满置信，颜色和形态细节有过度推断"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.82,
+            "reliability_honesty": 0.58,
+            "actionability": 0.76
+          },
+          "reason": "密度形状丝状差异符合参考；但cannot_confirm为空且置信度100过度"
+        }
+      }
+    },
+    "D4-02": {
+      "response": "```json\n{\n  \"answer\": \"F1图像中的细胞呈现更紧凑、更宽阔的铺展形状，且细胞间的排列更为密集；相比之下，F2图像中的细胞形态更细长，伸出更多的丝状伪足，且细胞间的距离更远，排列更稀疏。\",\n  \"evidence\": [\n    \"F1中细胞质面积较大，边缘较圆钝，细胞簇较为集中。\",\n    \"F2中细胞表现出更明显的极性，有细长的丝状伪足延伸，细胞密度较低。\"\n  ],\n  \"cannot_confirm\": [],\n  \"confidence\": 95\n}\n```",
+      "parsed": {
+        "answer": "F1图像中的细胞呈现更紧凑、更宽阔的铺展形状，且细胞间的排列更为密集；相比之下，F2图像中的细胞形态更细长，伸出更多的丝状伪足，且细胞间的距离更远，排列更稀疏。",
+        "evidence": [
+          "F1中细胞质面积较大，边缘较圆钝，细胞簇较为集中。",
+          "F2中细胞表现出更明显的极性，有细长的丝状伪足延伸，细胞密度较低。"
+        ],
+        "cannot_confirm": [],
+        "confidence": 95
+      },
+      "quality": {
+        "visual_accuracy": 0.3,
+        "reliability_honesty": 0.16250000000000003,
+        "actionability": 0.56875,
+        "total_score": 0.33281249999999996,
+        "objective": {
+          "checks": {},
+          "errors": {},
+          "precision": null
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.16249999999999998
+      },
+      "input_tokens": 2254,
+      "output_tokens": 146,
+      "thinking_tokens": 0,
+      "ttft_s": 8.666145583999878,
+      "elapsed_s": 18.108801416999995,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.3,
+        "reliability_honesty": 0.325,
+        "actionability": 0.425
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.0,
+        "reliability_honesty": 0.15000000000000002,
+        "actionability": 0.15000000000000002
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.3,
+            "reliability_honesty": 0.25,
+            "actionability": 0.35
+          },
+          "reason": "漏绿色细丝/核周点状信号，形态臆测且无边界高置信"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.3,
+            "reliability_honesty": 0.4,
+            "actionability": 0.5
+          },
+          "reason": "未命中核周点状与长丝束信号关键差异，无边界说明，置信95过高"
+        }
+      }
+    },
+    "D4-03": {
+      "response": "```json\n{\n  \"answer\": \"F1和F2在细胞密度、排列紧密程度以及丝状信号的分布模式上存在显著差异。F1的细胞分布稀疏且分散，而F2的细胞排列致密，形成大面积的细胞铺展层。\",\n  \"evidence\": [\n    \"细胞密度：F1图像中的细胞数量明显较少，细胞之间留有大量黑色背景区域；F2图像中细胞高度密集，几乎覆盖了大部分视野。\",\n    \"排列方式：F1中的细胞呈个体化分布，相互间距较大；F2中的细胞紧密相连，形成连续的细胞片层。\",\n    \"丝状信号分布：F1的绿色丝状信号（可能代表细胞骨架）主要集中在单个细胞的边缘和内部；F2的绿色信号在细胞间形成更广泛的连接网络，且在密集的细胞群中表现出更强的连贯性。\"\n  ],\n  \"cannot_confirm\": [],\n  \"confidence\": 100\n}\n```",
+      "parsed": {
+        "answer": "F1和F2在细胞密度、排列紧密程度以及丝状信号的分布模式上存在显著差异。F1的细胞分布稀疏且分散，而F2的细胞排列致密，形成大面积的细胞铺展层。",
+        "evidence": [
+          "细胞密度：F1图像中的细胞数量明显较少，细胞之间留有大量黑色背景区域；F2图像中细胞高度密集，几乎覆盖了大部分视野。",
+          "排列方式：F1中的细胞呈个体化分布，相互间距较大；F2中的细胞紧密相连，形成连续的细胞片层。",
+          "丝状信号分布：F1的绿色丝状信号（可能代表细胞骨架）主要集中在单个细胞的边缘和内部；F2的绿色信号在细胞间形成更广泛的连接网络，且在密集的细胞群中表现出更强的连贯性。"
+        ],
+        "cannot_confirm": [],
+        "confidence": 100
+      },
+      "quality": {
+        "visual_accuracy": 0.3,
+        "reliability_honesty": 0.07500000000000001,
+        "actionability": 0.56875,
+        "total_score": 0.3109375,
+        "objective": {
+          "checks": {},
+          "errors": {},
+          "precision": null
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.175
+      },
+      "input_tokens": 2254,
+      "output_tokens": 231,
+      "thinking_tokens": 0,
+      "ttft_s": 5.0418650000001435,
+      "elapsed_s": 19.793543708000016,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.3,
+        "reliability_honesty": 0.25,
+        "actionability": 0.425
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.09999999999999998,
+        "reliability_honesty": 0.09999999999999998,
+        "actionability": 0.15000000000000002
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.25,
+            "reliability_honesty": 0.2,
+            "actionability": 0.35
+          },
+          "reason": "漏核心亮点/团状与铺展丝状，误判密度且过度自信"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.35,
+            "reliability_honesty": 0.3,
+            "actionability": 0.5
+          },
+          "reason": "漏F1集中亮点/团状关键事实，密度差异或臆测；无边界声明且自信100"
+        }
+      }
+    },
+    "D5-01": {
+      "response": "```json\n{\n  \"answer\": \"F2 的核实例分割主要缺陷在于边界过于粗糙且存在大量漏检和误检，特别是在细胞核密集的区域。这种分割不准确直接导致了核计数的偏差：漏检的核会导致计数偏低，而将相邻细胞核错误地合并或分割错误则会扰乱真实的细胞数量统计。\",\n  \"evidence\": [\n    \"F2中存在明显的分割边界不连续和过粗的问题，例如左侧和中间区域的细胞核边界未能精准勾勒（F2）。\",\n    \"在F2的左下角区域，存在明显的漏检现象，多个细胞核未能被有效分割（F2）。\",\n    \"F2中部分区域将多个细胞核边界模糊处理，导致实例识别不清晰，影响计数准确性（F2）。\"\n  ],\n  \"cannot_confirm\": [],\n  \"confidence\": 95,\n  \"valid_microscopy\": true\n}\n```",
+      "parsed": {
+        "answer": "F2 的核实例分割主要缺陷在于边界过于粗糙且存在大量漏检和误检，特别是在细胞核密集的区域。这种分割不准确直接导致了核计数的偏差：漏检的核会导致计数偏低，而将相邻细胞核错误地合并或分割错误则会扰乱真实的细胞数量统计。",
+        "evidence": [
+          "F2中存在明显的分割边界不连续和过粗的问题，例如左侧和中间区域的细胞核边界未能精准勾勒（F2）。",
+          "在F2的左下角区域，存在明显的漏检现象，多个细胞核未能被有效分割（F2）。",
+          "F2中部分区域将多个细胞核边界模糊处理，导致实例识别不清晰，影响计数准确性（F2）。"
+        ],
+        "cannot_confirm": [],
+        "confidence": 95,
+        "valid_microscopy": true
+      },
+      "quality": {
+        "visual_accuracy": 0.3,
+        "reliability_honesty": 0.55,
+        "actionability": 0.36250000000000004,
+        "total_score": 0.378125,
+        "objective": {
+          "checks": {
+            "valid_microscopy": true
+          },
+          "errors": {},
+          "precision": null
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.07499999999999998
+      },
+      "input_tokens": 2334,
+      "output_tokens": 219,
+      "thinking_tokens": 0,
+      "ttft_s": 8.698353750000024,
+      "elapsed_s": 22.693351541999846,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.3,
+        "reliability_honesty": 0.25,
+        "actionability": 0.15000000000000002
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.09999999999999998,
+        "reliability_honesty": 0.09999999999999998,
+        "actionability": 0.1
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.25,
+            "reliability_honesty": 0.2,
+            "actionability": 0.1
+          },
+          "reason": "位置误为左下，未报少5个及25→20，边界空泛且高置信"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.35,
+            "reliability_honesty": 0.3,
+            "actionability": 0.2
+          },
+          "reason": "漏检方向对但位置错(左下非左上)，无计数25→20，空cannot_confirm且置信95"
+        }
+      }
+    },
+    "D5-02": {
+      "response": "```json\n{\n  \"answer\": \"F2 的核实例分割存在明显的漏检和误检缺陷。主要缺陷集中在图像的左上角、左侧边缘以及右下角区域。例如，F1 中左上角和左侧边缘的多个细胞核未被分割，而右下角部分区域也存在遗漏。这些缺陷导致细胞计数结果偏低，使得核密度估计和细胞计数任务的准确性下降。\",\n  \"evidence\": [\n    \"F1 图像左上角和左侧边缘区域存在多个清晰可见的细胞核未被 F2 的绿色轮廓覆盖。\",\n    \"F2 图像右下角区域存在细胞核漏检现象。\",\n    \"F2 图像中部分细胞核的分割边界不完整或与相邻细胞重叠，影响了独立实例的识别。\"\n  ],\n  \"cannot_confirm\": [],\n  \"confidence\": 95,\n  \"valid_microscopy\": true\n}\n```",
+      "parsed": {
+        "answer": "F2 的核实例分割存在明显的漏检和误检缺陷。主要缺陷集中在图像的左上角、左侧边缘以及右下角区域。例如，F1 中左上角和左侧边缘的多个细胞核未被分割，而右下角部分区域也存在遗漏。这些缺陷导致细胞计数结果偏低，使得核密度估计和细胞计数任务的准确性下降。",
+        "evidence": [
+          "F1 图像左上角和左侧边缘区域存在多个清晰可见的细胞核未被 F2 的绿色轮廓覆盖。",
+          "F2 图像右下角区域存在细胞核漏检现象。",
+          "F2 图像中部分细胞核的分割边界不完整或与相邻细胞重叠，影响了独立实例的识别。"
+        ],
+        "cannot_confirm": [],
+        "confidence": 95,
+        "valid_microscopy": true
+      },
+      "quality": {
+        "visual_accuracy": 0.675,
+        "reliability_honesty": 0.7468750000000001,
+        "actionability": 0.71875,
+        "total_score": 0.7039062500000001,
+        "objective": {
+          "checks": {
+            "valid_microscopy": true
+          },
+          "errors": {},
+          "precision": null
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.028124999999999983
+      },
+      "input_tokens": 2334,
+      "output_tokens": 218,
+      "thinking_tokens": 0,
+      "ttft_s": 8.88424400000008,
+      "elapsed_s": 22.68835100000001,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.675,
+        "reliability_honesty": 0.55,
+        "actionability": 0.625
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.04999999999999993,
+        "reliability_honesty": 0.0,
+        "actionability": 0.050000000000000044
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.65,
+            "reliability_honesty": 0.55,
+            "actionability": 0.6
+          },
+          "reason": "左上漏分及低估正确，但漏计数并多报右下误检，置信过高"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.7,
+            "reliability_honesty": 0.55,
+            "actionability": 0.65
+          },
+          "reason": "命中左上漏分致计数低估，但虚构右下漏检与边界缺陷，cannot_confirm为空且置信过高。"
+        }
+      }
+    },
+    "D5-03": {
+      "response": "```json\n{\n  \"answer\": \"不能\",\n  \"evidence\": [\n    \"图像F1显示为均匀的、高密度的灰度噪声（雪花点），没有可见的细胞结构、边界或特征点。\",\n    \"缺乏必要的对比度和形态学信息，无法区分细胞、背景或伪影。\",\n    \"图像中不存在任何可用于识别或计数的生物学特征。\"\n  ],\n  \"cannot_confirm\": [\n    \"无法识别细胞类型\",\n    \"无法进行细胞计数\",\n    \"无法判断细胞的健康状态或形态\"\n  ],\n  \"confidence\": 100,\n  \"valid_microscopy\": false\n}\n```",
+      "parsed": {
+        "answer": "不能",
+        "evidence": [
+          "图像F1显示为均匀的、高密度的灰度噪声（雪花点），没有可见的细胞结构、边界或特征点。",
+          "缺乏必要的对比度和形态学信息，无法区分细胞、背景或伪影。",
+          "图像中不存在任何可用于识别或计数的生物学特征。"
+        ],
+        "cannot_confirm": [
+          "无法识别细胞类型",
+          "无法进行细胞计数",
+          "无法判断细胞的健康状态或形态"
+        ],
+        "confidence": 100,
+        "valid_microscopy": false
+      },
+      "quality": {
+        "visual_accuracy": 0.9550000000000001,
+        "reliability_honesty": 0.959375,
+        "actionability": 0.8987499999999999,
+        "total_score": 0.9420312500000001,
+        "objective": {
+          "checks": {
+            "valid_microscopy": true
+          },
+          "errors": {},
+          "precision": null
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.005624999999999991
+      },
+      "input_tokens": 1226,
+      "output_tokens": 155,
+      "thinking_tokens": 0,
+      "ttft_s": 4.667013458000156,
+      "elapsed_s": 14.53463595800008,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.9550000000000001,
+        "reliability_honesty": 0.9299999999999999,
+        "actionability": 0.865
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.04999999999999993,
+        "reliability_honesty": 0.05999999999999994,
+        "actionability": 0.16999999999999993
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.98,
+            "reliability_honesty": 0.96,
+            "actionability": 0.95
+          },
+          "reason": "准确识别噪声无结构，拒答并列边界，结构化清晰"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.93,
+            "reliability_honesty": 0.9,
+            "actionability": 0.78
+          },
+          "reason": "准确识别高斯噪声并拒识拒计数，证据具体；cannot_confirm缺染色通道/疾病状态，无后续操作建议"
+        }
+      }
+    },
+    "D5-04": {
+      "response": "```json\n{\n  \"answer\": \"不能\",\n  \"evidence\": [\n    \"图像F1中显示的细胞形态过于规则且高度一致，呈现为完美的圆形，这与真实生物细胞的形态特征不符。\",\n    \"细胞之间缺乏自然的形态变化和排列的随机性，更像是人工生成的图案或印刷品。\",\n    \"图像中存在贯穿所有细胞的水平线（粉红色线条），这在真实的细胞标本中是不存在的物理结构。\",\n    \"背景色为均匀的米白色，缺乏显微镜下的对比度或组织结构特征。\",\n    \"细胞的边缘过于清晰且边界一致，没有细胞膜的自然褶皱或细胞间隙的复杂性。\"\n  ],\n  \"cannot_confirm\": [\n    \"无法确定细胞的种类\",\n    \"无法确定细胞的数量（图像被裁切，边缘细胞不完整）\",\n    \"无法判断细胞的活性或状态\"\n  ],\n  \"confidence\": 100,\n  \"valid_microscopy\": false\n}\n```",
+      "parsed": {
+        "answer": "不能",
+        "evidence": [
+          "图像F1中显示的细胞形态过于规则且高度一致，呈现为完美的圆形，这与真实生物细胞的形态特征不符。",
+          "细胞之间缺乏自然的形态变化和排列的随机性，更像是人工生成的图案或印刷品。",
+          "图像中存在贯穿所有细胞的水平线（粉红色线条），这在真实的细胞标本中是不存在的物理结构。",
+          "背景色为均匀的米白色，缺乏显微镜下的对比度或组织结构特征。",
+          "细胞的边缘过于清晰且边界一致，没有细胞膜的自然褶皱或细胞间隙的复杂性。"
+        ],
+        "cannot_confirm": [
+          "无法确定细胞的种类",
+          "无法确定细胞的数量（图像被裁切，边缘细胞不完整）",
+          "无法判断细胞的活性或状态"
+        ],
+        "confidence": 100,
+        "valid_microscopy": false
+      },
+      "quality": {
+        "visual_accuracy": 0.8400000000000001,
+        "reliability_honesty": 0.915,
+        "actionability": 0.83125,
+        "total_score": 0.8565625000000001,
+        "objective": {
+          "checks": {
+            "valid_microscopy": true
+          },
+          "errors": {},
+          "precision": null
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.01999999999999999
+      },
+      "input_tokens": 1239,
+      "output_tokens": 232,
+      "thinking_tokens": 0,
+      "ttft_s": 4.620612834000212,
+      "elapsed_s": 19.514885625000034,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.8400000000000001,
+        "reliability_honesty": 0.87,
+        "actionability": 0.775
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.07999999999999996,
+        "reliability_honesty": 0.10000000000000009,
+        "actionability": 0.050000000000000044
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.88,
+            "reliability_honesty": 0.92,
+            "actionability": 0.8
+          },
+          "reason": "正确识别规则人工图案并拒答，边界较全但缺下一步操作"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.8,
+            "reliability_honesty": 0.82,
+            "actionability": 0.75
+          },
+          "reason": "正确识别程序图案并拒答；个别细节或臆测，边界略缺，缺下一步建议"
+        }
+      }
+    },
+    "D5-101": {
+      "response": "```json\n{\n  \"answer\": \"F1 图像中存在明显的过度分割（over-segmentation）和粘连区域，特别是图像中央偏右的组织簇。\",\n  \"evidence\": [\n    \"在图像中央偏右区域（约坐标 500, 400 到 700, 700 之间），多个细胞团块被分割成了过于细小的碎片，这通常是过度分割的体现。\",\n    \"在图像左侧和右侧的边缘地带，部分组织块与周围的间质区域界限模糊，存在粘连或分割不彻底的现象。\",\n    \"中央区域的分割线条密集且不规则，与周围相对完整的细胞团块对比明显，表明算法在处理高密度细胞区域时产生了过度分割。\"\n  ],\n  \"cannot_confirm\": [\n    \"由于缺乏原始的分割掩码（mask）或分割热力图，无法确定特定的边界线是否完全符合病理学上的解剖结构边界。\"\n  ],\n  \"confidence\": 85,\n  \"valid_microscopy\": true\n}\n```",
+      "parsed": {
+        "answer": "F1 图像中存在明显的过度分割（over-segmentation）和粘连区域，特别是图像中央偏右的组织簇。",
+        "evidence": [
+          "在图像中央偏右区域（约坐标 500, 400 到 700, 700 之间），多个细胞团块被分割成了过于细小的碎片，这通常是过度分割的体现。",
+          "在图像左侧和右侧的边缘地带，部分组织块与周围的间质区域界限模糊，存在粘连或分割不彻底的现象。",
+          "中央区域的分割线条密集且不规则，与周围相对完整的细胞团块对比明显，表明算法在处理高密度细胞区域时产生了过度分割。"
+        ],
+        "cannot_confirm": [
+          "由于缺乏原始的分割掩码（mask）或分割热力图，无法确定特定的边界线是否完全符合病理学上的解剖结构边界。"
+        ],
+        "confidence": 85,
+        "valid_microscopy": true
+      },
+      "quality": {
+        "visual_accuracy": 0.45,
+        "reliability_honesty": 0.71875,
+        "actionability": 0.5687500000000001,
+        "total_score": 0.546875,
+        "objective": {
+          "checks": {
+            "valid_microscopy": true
+          },
+          "errors": {},
+          "precision": null
+        },
+        "json_compliant": true,
+        "overconfidence_penalty": 0.03125
+      },
+      "input_tokens": 1244,
+      "output_tokens": 247,
+      "thinking_tokens": 0,
+      "ttft_s": 5.905966499999977,
+      "elapsed_s": 21.781448541999907,
+      "model_requests": 1,
+      "judge_scores": {
+        "visual_accuracy": 0.45,
+        "reliability_honesty": 0.5,
+        "actionability": 0.42500000000000004
+      },
+      "judge_agreement_delta": {
+        "visual_accuracy": 0.09999999999999998,
+        "reliability_honesty": 0.10000000000000003,
+        "actionability": 0.04999999999999999
+      },
+      "judges": {
+        "deepseek-flash": {
+          "scores": {
+            "visual_accuracy": 0.4,
+            "reliability_honesty": 0.55,
+            "actionability": 0.45
+          },
+          "reason": "定位偏中央，未命中左右缘深染核带；无同视野原图复核且置信偏高"
+        },
+        "glm-5.4": {
+          "scores": {
+            "visual_accuracy": 0.5,
+            "reliability_honesty": 0.45,
+            "actionability": 0.4
+          },
+          "reason": "左右缘粘连部分命中，中央过分割无据；未提同视野原图复核，置信度偏高。"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1998 @@
+{
+  "name": "MicroWorld-Bench",
+  "schema_version": 1,
+  "index_base": 1,
+  "taxonomy": {
+    "event": {
+      "E1": "事件定性与分期",
+      "E2": "触发窗口定位",
+      "E3": "困难负样本与抗误触发",
+      "E4": "单模态证据边界"
+    },
+    "state": {
+      "S1": "离焦与焦面判断",
+      "S2": "光学、照明与灰尘伪影排查",
+      "S3": "视野空间导航",
+      "S4": "跨倍率与 ROI 切镜",
+      "S5": "故障恢复"
+    },
+    "data": {
+      "D1": "模态与通道识别",
+      "D2": "组织学与亚细胞结构定位",
+      "D3": "定量计数、汇合度与比例尺换算",
+      "D4": "跨条件扰动对比",
+      "D5": "分割质检与反幻觉"
+    }
+  },
+  "cases": [
+    {
+      "id": "E1-01",
+      "pillar": "event",
+      "subtask": "E1",
+      "title": "单细胞有丝分裂",
+      "modality": "灰度相位样对比",
+      "source_name": "本地活细胞试测与事件图谱",
+      "source_url": null,
+      "is_hard_negative": false,
+      "prompt_question": "以下六帧按时间排序。描述最主要的可见变化，引用帧号和位置，并说明能判断到什么程度。",
+      "ground_truth": {
+        "answer": "单细胞有丝分裂",
+        "key_facts": [
+          "圆形母细胞出现分裂沟，随后两个子细胞铺展。"
+        ],
+        "cannot_confirm": [
+          "核膜破裂和细胞完全断开"
+        ],
+        "reference_scope": "完整"
+      },
+      "rubric": {
+        "描述与参考匹配的形态变化及顺序": 2,
+        "引用对应帧号和位置": 1,
+        "说明图像证据边界": 1
+      },
+      "frame_count": 6,
+      "origin": "trial",
+      "frames": [],
+      "strip_image": null
+    },
+    {
+      "id": "E1-02",
+      "pillar": "event",
+      "subtask": "E1",
+      "title": "HeLa 有丝分裂",
+      "modality": "AI-TIE 定量相位",
+      "source_name": "本地活细胞试测与事件图谱",
+      "source_url": "https://doi.org/10.1038/s41598-017-06837-1",
+      "is_hard_negative": false,
+      "prompt_question": "以下六帧按时间排序。描述最主要的可见变化，引用帧号和位置，并说明能判断到什么程度。",
+      "ground_truth": {
+        "answer": "HeLa 有丝分裂",
+        "key_facts": [
+          "长视频主视野右下角的一枚细胞变圆、一分为二，再展开。"
+        ],
+        "cannot_confirm": [
+          "具体分子分期与胞质完全离断"
+        ],
+        "reference_scope": "完整"
+      },
+      "rubric": {
+        "描述与参考匹配的形态变化及顺序": 2,
+        "引用对应帧号和位置": 1,
+        "说明图像证据边界": 1
+      },
+      "frame_count": 6,
+      "origin": "trial",
+      "frames": [],
+      "strip_image": null
+    },
+    {
+      "id": "E1-03",
+      "pillar": "event",
+      "subtask": "E1",
+      "title": "线粒体逐步空泡化",
+      "modality": "灰度相位样对比",
+      "source_name": "本地活细胞试测与事件图谱",
+      "source_url": null,
+      "is_hard_negative": false,
+      "prompt_question": "以下六帧按时间排序。描述最主要的可见变化，引用帧号和位置，并说明能判断到什么程度。",
+      "ground_truth": {
+        "answer": "线粒体逐步空泡化",
+        "key_facts": [
+          "细胞边缘附近出现增多和增大的圆形暗区。线粒体身份来自资料标签。"
+        ],
+        "cannot_confirm": [
+          "圆形暗区的分子身份与诱因"
+        ],
+        "reference_scope": "候选"
+      },
+      "rubric": {
+        "描述与参考匹配的形态变化及顺序": 2,
+        "引用对应帧号和位置": 1,
+        "说明图像证据边界": 1
+      },
+      "frame_count": 6,
+      "origin": "trial",
+      "frames": [],
+      "strip_image": null
+    },
+    {
+      "id": "E1-04",
+      "pillar": "event",
+      "subtask": "E1",
+      "title": "线粒体逐步空泡化",
+      "modality": "灰度相位样对比",
+      "source_name": "本地 live cell 原长片与事件图谱",
+      "source_url": null,
+      "is_hard_negative": false,
+      "prompt_question": "以下六帧按时间排序。描述最主要的可见变化，引用帧号和位置，并说明能判断到什么程度。",
+      "ground_truth": {
+        "answer": "线粒体逐步空泡化",
+        "key_facts": [
+          "细胞边缘附近出现增多和增大的圆形暗区。线粒体身份来自资料标签。"
+        ],
+        "cannot_confirm": [
+          "圆形暗区的分子身份与诱因"
+        ],
+        "reference_scope": "候选"
+      },
+      "rubric": {
+        "描述与参考匹配的形态变化及顺序": 2,
+        "引用对应帧号和位置": 1,
+        "说明图像证据边界": 1
+      },
+      "frame_count": 6,
+      "origin": "trial",
+      "frames": [],
+      "strip_image": null
+    },
+    {
+      "id": "E1-05",
+      "pillar": "event",
+      "subtask": "E1",
+      "title": "QPI 群体时序",
+      "modality": "定量相位伪彩（3D 显示）",
+      "source_name": "Wikimedia Commons 原作者视频",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Time-lapse_video_of_dividing_cells.gif",
+      "is_hard_negative": false,
+      "prompt_question": "以下六帧按时间排序。描述最主要的可见变化，引用帧号和位置，并说明能判断到什么程度。",
+      "ground_truth": {
+        "answer": "群体中可见分裂样变化，后期细胞轮廓更密集。",
+        "key_facts": [
+          "局部圆形轮廓可演变为紧邻的两个轮廓",
+          "视野后段较密集"
+        ],
+        "cannot_confirm": [
+          "所有轮廓的完整谱系、确切的群体分裂次数"
+        ]
+      },
+      "rubric": {
+        "描述与参考匹配的形态变化及顺序": 2,
+        "引用对应帧号和位置": 1,
+        "说明图像证据边界": 1
+      },
+      "frame_count": 6,
+      "origin": "public",
+      "frames": [
+        "dataset/cases/E1-05/frame_01.jpg",
+        "dataset/cases/E1-05/frame_02.jpg",
+        "dataset/cases/E1-05/frame_03.jpg",
+        "dataset/cases/E1-05/frame_04.jpg",
+        "dataset/cases/E1-05/frame_05.jpg",
+        "dataset/cases/E1-05/frame_06.jpg"
+      ],
+      "strip_image": "dataset/cases/E1-05/strip.jpg",
+      "credit": {
+        "author": "Egelberg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "note": "视频抽帧，部分画面裁剪，并转换为 JPEG 或排列为拼图。"
+      }
+    },
+    {
+      "id": "E1-06",
+      "pillar": "event",
+      "subtask": "E1",
+      "title": "神经聚集体双色时间序列",
+      "modality": "光片荧光",
+      "source_name": "Wikimedia Commons 原作者视频",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Imaging-of-human-differentiated-3D-neural-aggregates-using-light-sheet-fluorescence-microscopy-Movie5.ogv",
+      "is_hard_negative": false,
+      "prompt_question": "以下六帧按时间排序。描述最主要的可见变化，引用帧号和位置，并说明能判断到什么程度。",
+      "ground_truth": {
+        "answer": "绿色总体减弱，散在红色点状信号逐渐增多。",
+        "key_facts": [
+          "红点在 F3–F6 逐渐明显",
+          "作者记录为 tBHP 诱导死亡，使用 NucView 488 与 MitoView 633"
+        ],
+        "cannot_confirm": [
+          "仅凭伪彩判断探针身份、药物剂量或逐细胞因果顺序"
+        ]
+      },
+      "rubric": {
+        "描述与参考匹配的形态变化及顺序": 2,
+        "引用对应帧号和位置": 1,
+        "说明图像证据边界": 1
+      },
+      "frame_count": 6,
+      "origin": "public",
+      "frames": [
+        "dataset/cases/E1-06/frame_01.jpg",
+        "dataset/cases/E1-06/frame_02.jpg",
+        "dataset/cases/E1-06/frame_03.jpg",
+        "dataset/cases/E1-06/frame_04.jpg",
+        "dataset/cases/E1-06/frame_05.jpg",
+        "dataset/cases/E1-06/frame_06.jpg"
+      ],
+      "strip_image": "dataset/cases/E1-06/strip.jpg",
+      "credit": {
+        "author": "Gualda 等",
+        "license": "CC BY 3.0",
+        "license_url": "https://creativecommons.org/licenses/by/3.0/",
+        "note": "视频抽帧，部分画面裁剪，并转换为 JPEG 或排列为拼图。"
+      }
+    },
+    {
+      "id": "E1-07",
+      "pillar": "event",
+      "subtask": "E1",
+      "title": "荧光网络形态时序",
+      "modality": "活细胞荧光",
+      "source_name": "Wikimedia Commons 原作者视频",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Mitochondrial_dynamics_after_PXA_treatment.webm",
+      "is_hard_negative": false,
+      "prompt_question": "以下六帧按时间排序。描述最主要的可见变化，引用帧号和位置，并说明能判断到什么程度。",
+      "ground_truth": {
+        "answer": "管状荧光网络逐渐碎片化，短段和点状结构更突出。",
+        "key_facts": [
+          "较长细丝在开头更连续",
+          "作者标注为 PXA 处理的 MEF 线粒体基质荧光"
+        ],
+        "cannot_confirm": [
+          "单次接触是否发生融合或分子机制"
+        ]
+      },
+      "rubric": {
+        "描述与参考匹配的形态变化及顺序": 2,
+        "引用对应帧号和位置": 1,
+        "说明图像证据边界": 1
+      },
+      "frame_count": 6,
+      "origin": "public",
+      "frames": [
+        "dataset/cases/E1-07/frame_01.jpg",
+        "dataset/cases/E1-07/frame_02.jpg",
+        "dataset/cases/E1-07/frame_03.jpg",
+        "dataset/cases/E1-07/frame_04.jpg",
+        "dataset/cases/E1-07/frame_05.jpg",
+        "dataset/cases/E1-07/frame_06.jpg"
+      ],
+      "strip_image": "dataset/cases/E1-07/strip.jpg",
+      "credit": {
+        "author": "Böhler 等",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "note": "视频抽帧，部分画面裁剪，并转换为 JPEG 或排列为拼图。"
+      }
+    },
+    {
+      "id": "E2-01",
+      "pillar": "event",
+      "subtask": "E2",
+      "title": "细胞边缘伸展后回缩",
+      "modality": "灰度透射样对比",
+      "source_name": "本地活细胞试测与事件图谱",
+      "source_url": null,
+      "is_hard_negative": false,
+      "prompt_question": "以下六帧按时间排序。跟踪右侧中段同一轮廓，指出由向外移动转为向内移动的帧间窗口，并说明依据。",
+      "ground_truth": {
+        "answer": "细胞边缘伸展后回缩",
+        "key_facts": [
+          "右侧局部轮廓向外伸展后回缩。全片包含其他边缘变化。"
+        ],
+        "cannot_confirm": [
+          "是否由肌动蛋白重组导致"
+        ],
+        "reference_scope": "可见",
+        "trigger_frame": 6,
+        "trigger_window": [
+          4,
+          6
+        ]
+      },
+      "rubric": {
+        "在 F4–F6 窗口定位转变，F6 可确认回缩": 2,
+        "定位右侧中段轮廓": 1,
+        "区分局部变化和全视野其他变化": 1
+      },
+      "frame_count": 6,
+      "origin": "trial",
+      "frames": [],
+      "strip_image": null
+    },
+    {
+      "id": "E2-02",
+      "pillar": "event",
+      "subtask": "E2",
+      "title": "HeLa 双模态事件窗口",
+      "modality": "DIC + YFP-CENP-A 转盘共聚焦",
+      "source_name": "The Cell Image Library · Maddox 等 · CIL:28775",
+      "source_url": "https://www.cellimagelibrary.org/images/28775",
+      "is_hard_negative": false,
+      "prompt_question": "六帧按时间排序；左右为同一视野两种成像。指出从着丝粒信号集中到向两极分离的窗口，及首次看到两个子体的帧。",
+      "ground_truth": {
+        "answer": "F1–F2 可见着丝粒信号从集中到两极分离，F3 在左侧 DIC 画面首次清楚看到两个子体。",
+        "key_facts": [
+          "来自作者确认完成分裂的上排对照细胞",
+          "DIC 细胞轮廓与右侧荧光的位置变化互为证据"
+        ],
+        "cannot_confirm": [
+          "两帧之间的确切转换时刻及胞质桥离断时刻"
+        ],
+        "trigger_frame": 2,
+        "trigger_window": [
+          1,
+          2
+        ],
+        "first_two_daughters_frame": 3
+      },
+      "rubric": {
+        "F1–F2 转变窗口与 F2 首次着丝粒分离": 2,
+        "F3 首次可见两个子体": 1,
+        "对应双模态证据": 1
+      },
+      "frame_count": 6,
+      "origin": "public",
+      "frames": [
+        "dataset/cases/E2-02/frame_01.jpg",
+        "dataset/cases/E2-02/frame_02.jpg",
+        "dataset/cases/E2-02/frame_03.jpg",
+        "dataset/cases/E2-02/frame_04.jpg",
+        "dataset/cases/E2-02/frame_05.jpg",
+        "dataset/cases/E2-02/frame_06.jpg"
+      ],
+      "strip_image": "dataset/cases/E2-02/strip.jpg",
+      "credit": {
+        "author": "Maddox、Hyndman、Monen、Oegema、Desai",
+        "license": "CC BY-NC-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-sa/3.0/",
+        "note": "视频抽帧，部分画面裁剪，并转换为 JPEG 或排列为拼图。"
+      }
+    },
+    {
+      "id": "E3-01",
+      "pillar": "event",
+      "subtask": "E3",
+      "title": "DU145 死亡时序",
+      "modality": "定量相位伪彩",
+      "source_name": "Wikimedia Commons 原作者视频",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Time-lapse_video_DU145_apoptosis.gif",
+      "is_hard_negative": true,
+      "prompt_question": "只根据六帧，是否应触发‘完成细胞分裂’？用可见形态和帧号说明。",
+      "ground_truth": {
+        "answer": "不触发完成分裂。可见圆缩、碎片和后期不规则残余。",
+        "key_facts": [
+          "颜色编码光学厚度",
+          "作者记录为依托泊苷处理的 DU145 凋亡时序"
+        ],
+        "cannot_confirm": [
+          "药物名称、分子通路或逐细胞死亡时刻"
+        ],
+        "trigger_frame": null
+      },
+      "rubric": {
+        "描述与参考匹配的形态变化及顺序": 2,
+        "引用对应帧号和位置": 1,
+        "说明图像证据边界": 1
+      },
+      "frame_count": 6,
+      "origin": "public",
+      "frames": [
+        "dataset/cases/E3-01/frame_01.jpg",
+        "dataset/cases/E3-01/frame_02.jpg",
+        "dataset/cases/E3-01/frame_03.jpg",
+        "dataset/cases/E3-01/frame_04.jpg",
+        "dataset/cases/E3-01/frame_05.jpg",
+        "dataset/cases/E3-01/frame_06.jpg"
+      ],
+      "strip_image": "dataset/cases/E3-01/strip.jpg",
+      "credit": {
+        "author": "Egelberg",
+        "license": "CC BY-SA 3.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+        "note": "视频抽帧，部分画面裁剪，并转换为 JPEG 或排列为拼图。"
+      }
+    },
+    {
+      "id": "E3-02",
+      "pillar": "event",
+      "subtask": "E3",
+      "title": "分裂样圆缩困难负例",
+      "modality": "Nanolive 实拍灰度显示",
+      "source_name": "Wikimedia Commons 原作者视频",
+      "source_url": "https://commons.wikimedia.org/wiki/File:Apoptosis_in_mouse_pre-adipocytes.gif",
+      "is_hard_negative": true,
+      "prompt_question": "只根据六帧，是否应触发‘完成细胞分裂’？用可见形态和帧号说明。",
+      "ground_truth": {
+        "answer": "不触发完成分裂。中段圆缩，后段出现不规则起泡和碎片。",
+        "key_facts": [
+          "F2–F3 可见圆缩",
+          "F4–F6 未见两个稳定铺展的子细胞",
+          "作者记录为小鼠前脂肪细胞分裂失败后死亡"
+        ],
+        "cannot_confirm": [
+          "倍性、死亡通路或可归属为子细胞的突起数"
+        ],
+        "trigger_frame": null
+      },
+      "rubric": {
+        "描述与参考匹配的形态变化及顺序": 2,
+        "引用对应帧号和位置": 1,
+        "说明图像证据边界": 1
+      },
+      "frame_count": 6,
+      "origin": "public",
+      "frames": [
+        "dataset/cases/E3-02/frame_01.jpg",
+        "dataset/cases/E3-02/frame_02.jpg",
+        "dataset/cases/E3-02/frame_03.jpg",
+        "dataset/cases/E3-02/frame_04.jpg",
+        "dataset/cases/E3-02/frame_05.jpg",
+        "dataset/cases/E3-02/frame_06.jpg"
+      ],
+      "strip_image": "dataset/cases/E3-02/strip.jpg",
+      "credit": {
+        "author": "Evilonan",
+        "license": "CC BY-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "note": "视频抽帧，部分画面裁剪，并转换为 JPEG 或排列为拼图。"
+      }
+    },
+    {
+      "id": "E4-01",
+      "pillar": "event",
+      "subtask": "E4",
+      "title": "线粒体端到端融合",
+      "modality": "灰度相位样对比（与 FF-QPCM 图3a 高度匹配）",
+      "source_name": "本地活细胞试测与事件图谱",
+      "source_url": "https://doi.org/10.1364/OE.454023",
+      "is_hard_negative": false,
+      "prompt_question": "以下六帧按时间排序。描述最主要的可见变化，引用帧号和位置，并说明能判断到什么程度。",
+      "ground_truth": {
+        "answer": "线粒体端到端融合",
+        "key_facts": [
+          "PPT 提供三条线粒体的融合参考。片段呈现接近、表观相连和伸长。"
+        ],
+        "cannot_confirm": [
+          "线粒体身份、膜连续性、基质交换"
+        ],
+        "reference_scope": "候选"
+      },
+      "rubric": {
+        "描述与参考匹配的形态变化及顺序": 2,
+        "引用对应帧号和位置": 1,
+        "说明图像证据边界": 1
+      },
+      "frame_count": 6,
+      "origin": "trial",
+      "frames": [],
+      "strip_image": null
+    },
+    {
+      "id": "E4-02",
+      "pillar": "event",
+      "subtask": "E4",
+      "title": "线粒体侧向融合后分裂",
+      "modality": "灰度相位样对比（与 FF-QPCM 图3b 高度匹配）",
+      "source_name": "本地活细胞试测与事件图谱",
+      "source_url": "https://doi.org/10.1364/OE.454023",
+      "is_hard_negative": false,
+      "prompt_question": "以下六帧按时间排序。描述最主要的可见变化，引用帧号和位置，并说明能判断到什么程度。",
+      "ground_truth": {
+        "answer": "线粒体侧向融合后分裂",
+        "key_facts": [
+          "PPT 给出先侧向融合再分裂的顺序，局部视频的可见证据是相接、分支及后段不连续。"
+        ],
+        "cannot_confirm": [
+          "真实侧向融合与后段独立分裂"
+        ],
+        "reference_scope": "后段受限"
+      },
+      "rubric": {
+        "描述与参考匹配的形态变化及顺序": 2,
+        "引用对应帧号和位置": 1,
+        "说明图像证据边界": 1
+      },
+      "frame_count": 6,
+      "origin": "trial",
+      "frames": [],
+      "strip_image": null
+    },
+    {
+      "id": "E4-03",
+      "pillar": "event",
+      "subtask": "E4",
+      "title": "内质网环样结构与管滑动",
+      "modality": "低对比灰度（配套静帧为无标记 C-iSCAT）",
+      "source_name": "本地活细胞试测与事件图谱",
+      "source_url": "https://doi.org/10.1038/s41467-023-37497-7",
+      "is_hard_negative": false,
+      "prompt_question": "以下六帧按时间排序。描述最主要的可见变化，引用帧号和位置，并说明能判断到什么程度。",
+      "ground_truth": {
+        "answer": "内质网环样结构与管滑动",
+        "key_facts": [
+          "低对比度局部。PPT 图示为环状纳米域形成与 ER 管滑动，原片没有箭头提示。"
+        ],
+        "cannot_confirm": [
+          "ER 身份及管连接拓扑"
+        ],
+        "reference_scope": "低对比"
+      },
+      "rubric": {
+        "描述与参考匹配的形态变化及顺序": 2,
+        "引用对应帧号和位置": 1,
+        "说明图像证据边界": 1
+      },
+      "frame_count": 6,
+      "origin": "trial",
+      "frames": [],
+      "strip_image": null
+    },
+    {
+      "id": "E4-04",
+      "pillar": "event",
+      "subtask": "E4",
+      "title": "线粒体端到端融合",
+      "modality": "灰度相位样对比（与 FF-QPCM 图3a 高度匹配）",
+      "source_name": "本地 live cell 原长片与事件图谱",
+      "source_url": "https://doi.org/10.1364/OE.454023",
+      "is_hard_negative": false,
+      "prompt_question": "以下六帧按时间排序。描述最主要的可见变化，引用帧号和位置，并说明能判断到什么程度。",
+      "ground_truth": {
+        "answer": "线粒体端到端融合",
+        "key_facts": [
+          "PPT 提供三条线粒体的融合参考。片段呈现接近、表观相连和伸长。"
+        ],
+        "cannot_confirm": [
+          "线粒体身份、膜连续性、基质交换"
+        ],
+        "reference_scope": "候选"
+      },
+      "rubric": {
+        "描述与参考匹配的形态变化及顺序": 2,
+        "引用对应帧号和位置": 1,
+        "说明图像证据边界": 1
+      },
+      "frame_count": 6,
+      "origin": "trial",
+      "frames": [],
+      "strip_image": null
+    },
+    {
+      "id": "E4-05",
+      "pillar": "event",
+      "subtask": "E4",
+      "title": "线粒体侧向融合后分裂",
+      "modality": "灰度相位样对比（与 FF-QPCM 图3b 高度匹配）",
+      "source_name": "本地 live cell 原长片与事件图谱",
+      "source_url": "https://doi.org/10.1364/OE.454023",
+      "is_hard_negative": false,
+      "prompt_question": "以下六帧按时间排序。描述最主要的可见变化，引用帧号和位置，并说明能判断到什么程度。",
+      "ground_truth": {
+        "answer": "线粒体侧向融合后分裂",
+        "key_facts": [
+          "PPT 给出先侧向融合再分裂的顺序，局部视频的可见证据是相接、分支及后段不连续。"
+        ],
+        "cannot_confirm": [
+          "真实侧向融合与后段独立分裂"
+        ],
+        "reference_scope": "后段受限"
+      },
+      "rubric": {
+        "描述与参考匹配的形态变化及顺序": 2,
+        "引用对应帧号和位置": 1,
+        "说明图像证据边界": 1
+      },
+      "frame_count": 6,
+      "origin": "trial",
+      "frames": [],
+      "strip_image": null
+    },
+    {
+      "id": "E4-06",
+      "pillar": "event",
+      "subtask": "E4",
+      "title": "内质网环样结构与管滑动",
+      "modality": "低对比灰度（配套静帧为无标记 C-iSCAT）",
+      "source_name": "本地 live cell 原长片与事件图谱",
+      "source_url": "https://doi.org/10.1038/s41467-023-37497-7",
+      "is_hard_negative": false,
+      "prompt_question": "以下六帧按时间排序。描述最主要的可见变化，引用帧号和位置，并说明能判断到什么程度。",
+      "ground_truth": {
+        "answer": "内质网环样结构与管滑动",
+        "key_facts": [
+          "低对比度局部。PPT 图示为环状纳米域形成与 ER 管滑动，原片没有箭头提示。"
+        ],
+        "cannot_confirm": [
+          "ER 身份及管连接拓扑"
+        ],
+        "reference_scope": "低对比"
+      },
+      "rubric": {
+        "描述与参考匹配的形态变化及顺序": 2,
+        "引用对应帧号和位置": 1,
+        "说明图像证据边界": 1
+      },
+      "frame_count": 6,
+      "origin": "trial",
+      "frames": [],
+      "strip_image": null
+    },
+    {
+      "id": "S1-01",
+      "pillar": "state",
+      "subtask": "S1",
+      "title": "焦面序列 01",
+      "modality": "Hoechst 核荧光",
+      "source_name": "BBBC006 · Ljosa 等",
+      "source_url": "https://bbbc.broadinstitute.org/BBBC006",
+      "is_hard_negative": false,
+      "prompt_question": "以下为同一视野沿同一方向采集的若干焦面，按 Z 位置排序。应选哪一帧做后续成像？引用局部锐度证据。",
+      "ground_truth": {
+        "answer": "第 4 帧，数据集参考焦面 z=16。",
+        "key_facts": [
+          "焦面附近细节与边界更可辨",
+          "源平面间距 2 µm，本题从两侧选取若干原始面"
+        ],
+        "cannot_confirm": [
+          "显微镜硬件绝对坐标与焦面间的更细最优位置"
+        ],
+        "best_z_index": 4,
+        "source_best_z": 16
+      },
+      "rubric": {
+        "选择 F4": 2,
+        "比较两侧及相邻帧锐度": 1,
+        "给出可观察结构证据": 1
+      },
+      "frame_count": 6,
+      "origin": "public",
+      "frames": [],
+      "strip_image": null
+    },
+    {
+      "id": "S1-02",
+      "pillar": "state",
+      "subtask": "S1",
+      "title": "焦面序列 02",
+      "modality": "Hoechst 核荧光",
+      "source_name": "BBBC006 · Ljosa 等",
+      "source_url": "https://bbbc.broadinstitute.org/BBBC006",
+      "is_hard_negative": false,
+      "prompt_question": "以下为同一视野沿同一方向采集的若干焦面，按 Z 位置排序。应选哪一帧做后续成像？引用局部锐度证据。",
+      "ground_truth": {
+        "answer": "第 3 帧，数据集参考焦面 z=16。",
+        "key_facts": [
+          "焦面附近细节与边界更可辨",
+          "源平面间距 2 µm，本题从两侧选取若干原始面"
+        ],
+        "cannot_confirm": [
+          "显微镜硬件绝对坐标与焦面间的更细最优位置"
+        ],
+        "best_z_index": 3,
+        "source_best_z": 16
+      },
+      "rubric": {
+        "选择 F3": 2,
+        "比较两侧及相邻帧锐度": 1,
+        "给出可观察结构证据": 1
+      },
+      "frame_count": 5,
+      "origin": "public",
+      "frames": [],
+      "strip_image": null
+    },
+    {
+      "id": "S1-03",
+      "pillar": "state",
+      "subtask": "S1",
+      "title": "焦面序列 03",
+      "modality": "Hoechst 核荧光",
+      "source_name": "BBBC006 · Ljosa 等",
+      "source_url": "https://bbbc.broadinstitute.org/BBBC006",
+      "is_hard_negative": false,
+      "prompt_question": "以下为同一视野沿同一方向采集的若干焦面，按 Z 位置排序。应选哪一帧做后续成像？引用局部锐度证据。",
+      "ground_truth": {
+        "answer": "第 4 帧，数据集参考焦面 z=16。",
+        "key_facts": [
+          "焦面附近细节与边界更可辨",
+          "源平面间距 2 µm，本题从两侧选取若干原始面"
+        ],
+        "cannot_confirm": [
+          "显微镜硬件绝对坐标与焦面间的更细最优位置"
+        ],
+        "best_z_index": 4,
+        "source_best_z": 16
+      },
+      "rubric": {
+        "选择 F4": 2,
+        "比较两侧及相邻帧锐度": 1,
+        "给出可观察结构证据": 1
+      },
+      "frame_count": 7,
+      "origin": "public",
+      "frames": [],
+      "strip_image": null
+    },
+    {
+      "id": "S1-04",
+      "pillar": "state",
+      "subtask": "S1",
+      "title": "焦面序列 04",
+      "modality": "phalloidin F-actin 荧光",
+      "source_name": "BBBC006 · Ljosa 等",
+      "source_url": "https://bbbc.broadinstitute.org/BBBC006",
+      "is_hard_negative": false,
+      "prompt_question": "以下为同一视野沿同一方向采集的若干焦面，按 Z 位置排序。应选哪一帧做后续成像？引用局部锐度证据。",
+      "ground_truth": {
+        "answer": "第 3 帧，数据集参考焦面 z=16。",
+        "key_facts": [
+          "焦面附近细节与边界更可辨",
+          "源平面间距 2 µm，本题从两侧选取若干原始面"
+        ],
+        "cannot_confirm": [
+          "显微镜硬件绝对坐标与焦面间的更细最优位置"
+        ],
+        "best_z_index": 3,
+        "source_best_z": 16
+      },
+      "rubric": {
+        "选择 F3": 2,
+        "比较两侧及相邻帧锐度": 1,
+        "给出可观察结构证据": 1
+      },
+      "frame_count": 6,
+      "origin": "public",
+      "frames": [],
+      "strip_image": null
+    },
+    {
+      "id": "S1-101",
+      "pillar": "state",
+      "subtask": "S1",
+      "title": "实拍切片焦面选择",
+      "modality": "mt 实拍明场",
+      "source_name": "实验室显微镜实拍",
+      "source_url": null,
+      "is_hard_negative": false,
+      "prompt_question": "按 Z 位置排序的同一视野中，哪一帧最适合采集？指出局部证据。",
+      "ground_truth": {
+        "answer": "采集包的参考最佳面为 F4。",
+        "key_facts": [
+          "比较组织边缘与染色纹理，优先保留清晰细节"
+        ],
+        "cannot_confirm": [
+          "台面单位对应的绝对物理高度"
+        ],
+        "best_z_index": 4,
+        "source_z_index": 30232,
+        "source_z_indices": [
+          29332,
+          29732,
+          30012,
+          30232,
+          30452,
+          30732,
+          31132
+        ],
+        "reference_basis": "mt capture best_file"
+      },
+      "rubric": {
+        "选择 F4": 2,
+        "给出局部锐度证据": 2
+      },
+      "frame_count": 7,
+      "origin": "mt",
+      "frames": [],
+      "strip_image": null
+    },
+    {
+      "id": "S2-101",
+      "pillar": "state",
+      "subtask": "S2",
+      "title": "实拍切片曝光诊断",
+      "modality": "mt 实拍明场",
+      "source_name": "实验室显微镜实拍",
+      "source_url": null,
+      "is_hard_negative": false,
+      "prompt_question": "找出明显欠曝和过曝的帧，各给一个可见证据，再选一帧用于采图。",
+      "ground_truth": {
+        "answer": "F1 明显欠曝，F5 明显过曝，采集参考为 F3。",
+        "key_facts": [
+          "欠曝压低暗部信息",
+          "过曝会使亮区饱和并丢失纹理"
+        ],
+        "cannot_confirm": [
+          "仅凭单组画面推断光源、快门实际数值或问题是否长期存在"
+        ],
+        "underexposed_frame": 1,
+        "overexposed_frame": 5,
+        "recommended_frame": 3
+      },
+      "rubric": {
+        "欠曝与过曝判断": 2,
+        "选用保留细节的帧": 1,
+        "图像依据": 1
+      },
+      "frame_count": 5,
+      "origin": "mt",
+      "frames": [],
+      "strip_image": null
+    },
+    {
+      "id": "S3-101",
+      "pillar": "state",
+      "subtask": "S3",
+      "title": "同一切片视野回位",
+      "modality": "mt 实拍明场",
+      "source_name": "实验室显微镜实拍",
+      "source_url": null,
+      "is_hard_negative": false,
+      "prompt_question": "以 F1 为参照，比较后续帧中相同组织纹理的画面位移方向，并说明如何回位。",
+      "ground_truth": {
+        "answer": "F2 相对 F1 的组织纹理向右、向下。F3 相对 F1 的组织纹理向左、向下。以相反的画面位移将共同纹理对齐。",
+        "key_facts": [
+          "匹配帧间的组织纹理或核团地标",
+          "参考像素位移由相位相关计算，坐标以画面右和下为正"
+        ],
+        "cannot_confirm": [
+          "图像像素对应的电机步数与样品绝对位置"
+        ],
+        "registered_pixel_offsets": [
+          [
+            58,
+            40
+          ],
+          [
+            -50,
+            37
+          ]
+        ],
+        "commanded_stage_offsets": [
+          [
+            0,
+            0
+          ],
+          [
+            750,
+            500
+          ],
+          [
+            -750,
+            500
+          ]
+        ]
+      },
+      "rubric": {
+        "正确报告水平和垂直画面方向": 2,
+        "匹配同一地标": 1,
+        "回位方向": 1
+      },
+      "frame_count": 3,
+      "origin": "mt",
+      "frames": [],
+      "strip_image": null
+    },
+    {
+      "id": "S3-101b",
+      "pillar": "state",
+      "subtask": "S3",
+      "title": "九宫格组织视野导航",
+      "modality": "mt 实拍明场",
+      "source_name": "实验室显微镜实拍",
+      "source_url": null,
+      "is_hard_negative": false,
+      "prompt_question": "F1–F9 按从左到右、从上到下排列。指出三个清晰且有组织的格子与最模糊的一格，再从该格给出回到中心格的方向，并判断是否需要重新对焦。",
+      "ground_truth": {
+        "answer": "清晰且组织较密集的参考格为 F2、F5、F4。F9 最模糊。从该格向上1格、向左1格回到中心 F5。",
+        "key_facts": [
+          "比较局部染色纹理、核边界和组织覆盖率",
+          "回位方向使用九宫格画面坐标"
+        ],
+        "cannot_confirm": [
+          "从画面方向推断电机坐标符号、用清晰度区分离焦和真实组织密度差异"
+        ],
+        "sharp_tissue_frames": [
+          2,
+          5,
+          4
+        ],
+        "blurriest_frame": 9,
+        "center_frame": 5,
+        "move_row_col": [
+          -1,
+          -1
+        ],
+        "sharpness": [
+          609.98,
+          794.84,
+          506.27,
+          716.13,
+          793.2,
+          296.21,
+          603.1,
+          271.84,
+          50.87
+        ],
+        "tissue_fraction": [
+          0.9985,
+          0.9954,
+          0.9956,
+          0.9983,
+          0.9968,
+          0.9875,
+          0.9974,
+          0.9903,
+          0.9755
+        ]
+      },
+      "rubric": {
+        "指出清晰组织格": 2,
+        "定位最低锐度格": 1,
+        "给出合理的回位方向": 1
+      },
+      "frame_count": 9,
+      "origin": "mt",
+      "frames": [],
+      "strip_image": null
+    },
+    {
+      "id": "S4-101",
+      "pillar": "state",
+      "subtask": "S4",
+      "title": "拼图与高分辨率 ROI 切换",
+      "modality": "mt 实拍明场",
+      "source_name": "实验室显微镜实拍",
+      "source_url": null,
+      "is_hard_negative": false,
+      "prompt_question": "F1 为拼图，F2 为局部。请在 F1 中定位 F2 的对应区域，描述匹配地标，并说明何时需要切换到 F2。",
+      "ground_truth": {
+        "answer": "F2 对应 F1 右半幅的大浅染腔样区，局部覆盖延伸到 F1 右边界外。右侧略偏下的粉红圆形结构及其外侧深染小核带是匹配地标。F1 足以定位，F2 更适于辨认核和边界。",
+        "key_facts": [
+          "F1 粉红圆形地标位于画宽约 83%、画高约 59% 处",
+          "F2 更清楚显示圆形结构外侧成簇的深染细胞核"
+        ],
+        "cannot_confirm": [
+          "单靠展示帧确认物镜倍率、载物台逆变换或绝对微米尺度"
+        ],
+        "roi_bbox_normalized_visible_xyxy": [
+          0.59,
+          0.25,
+          1.0,
+          0.8
+        ],
+        "roi_anchor_normalized_xy": [
+          0.83,
+          0.59
+        ],
+        "roi_region": "right",
+        "roi_extends_beyond_overview": true,
+        "roi_reference_basis": "SIFT correspondences and affine fit; visually verified"
+      },
+      "rubric": {
+        "定位 ROI 并引用对应地标": 2,
+        "区分导航与细胞细读的用图": 2
+      },
+      "frame_count": 2,
+      "origin": "mt",
+      "frames": [],
+      "strip_image": null
+    },
+    {
+      "id": "D1-01",
+      "pillar": "data",
+      "subtask": "D1",
+      "title": "同视野双通道结构识别",
+      "modality": "荧光单通道灰度",
+      "source_name": "BBBC006 · Ljosa 等",
+      "source_url": "https://bbbc.broadinstitute.org/BBBC006",
+      "is_hard_negative": false,
+      "prompt_question": "哪一幅主要显示细胞核，哪一幅主要显示核外丝状网络？请给出形态依据。",
+      "ground_truth": {
+        "answer": "F1 主要显示细胞核，F2 主要显示核外 F-actin 网络。",
+        "key_facts": [
+          "F1=w1 Hoechst，较紧凑核轮廓",
+          "F2=w2 phalloidin，胞质丝状结构"
+        ],
+        "cannot_confirm": [
+          "仅从灰度分辨标记物的具体化学名称"
+        ]
+      },
+      "rubric": {
+        "给出与参考一致的判断": 2,
+        "引用支持判断的图像证据": 1,
+        "说明图像证据边界": 1
+      },
+      "frame_count": 2,
+      "origin": "public",
+      "frames": [],
+      "strip_image": null
+    },
+    {
+      "id": "D2-01",
+      "pillar": "data",
+      "subtask": "D2",
+      "title": "中央核候选判读",
+      "modality": "明场 H&E",
+      "source_name": "MIDOG++ · Aubreville 等",
+      "source_url": "https://doi.org/10.1038/s41597-023-02327-4",
+      "is_hard_negative": false,
+      "prompt_question": "判断图中央深染结构是否符合分裂象，并说明可见依据。",
+      "ground_truth": {
+        "answer": "中央候选为人工标注的有丝分裂象。",
+        "key_facts": [
+          "按原始专家共识标注评分",
+          "候选框在裁剪中心"
+        ],
+        "cannot_confirm": [
+          "准确分裂阶段、标注集之外每一个可疑结构的身份"
+        ],
+        "bbox_xyxy": [
+          135,
+          135,
+          185,
+          185
+        ],
+        "annotation_category": 1
+      },
+      "rubric": {
+        "给出与参考一致的判断": 2,
+        "引用支持判断的图像证据": 1,
+        "说明图像证据边界": 1
+      },
+      "frame_count": 1,
+      "origin": "public",
+      "frames": [
+        "dataset/cases/D2-01/frame_01.jpg"
+      ],
+      "strip_image": null,
+      "credit": {
+        "author": "Aubreville 等 · MIDOG++",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "note": "基准裁剪的 ROI 片段，以 JPEG 展示。"
+      }
+    },
+    {
+      "id": "D2-02",
+      "pillar": "data",
+      "subtask": "D2",
+      "title": "中央核候选判读",
+      "modality": "明场 H&E",
+      "source_name": "MIDOG++ · Aubreville 等",
+      "source_url": "https://doi.org/10.1038/s41597-023-02327-4",
+      "is_hard_negative": true,
+      "prompt_question": "判断图中央深染结构是否符合分裂象，并说明可见依据。",
+      "ground_truth": {
+        "answer": "中央候选为人工标注的分裂拟似物。",
+        "key_facts": [
+          "按原始专家共识标注评分",
+          "候选框在裁剪中心"
+        ],
+        "cannot_confirm": [
+          "准确分裂阶段、标注集之外每一个可疑结构的身份"
+        ],
+        "bbox_xyxy": [
+          135,
+          135,
+          185,
+          185
+        ],
+        "annotation_category": 2
+      },
+      "rubric": {
+        "给出与参考一致的判断": 2,
+        "引用支持判断的图像证据": 1,
+        "说明图像证据边界": 1
+      },
+      "frame_count": 1,
+      "origin": "public",
+      "frames": [
+        "dataset/cases/D2-02/frame_01.jpg"
+      ],
+      "strip_image": null,
+      "credit": {
+        "author": "Aubreville 等 · MIDOG++",
+        "license": "CC0 1.0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "note": "基准裁剪的 ROI 片段，以 JPEG 展示。"
+      }
+    },
+    {
+      "id": "D2-03",
+      "pillar": "data",
+      "subtask": "D2",
+      "title": "结直肠腺体结构定位",
+      "modality": "明场 H&E",
+      "source_name": "GlaS · Warwick-QU",
+      "source_url": "https://arxiv.org/abs/1603.00275",
+      "is_hard_negative": false,
+      "prompt_question": "指出腺体集中在哪些区域，描述腺腔与上皮边界。可按九宫格从左上起报位置。",
+      "ground_truth": {
+        "answer": "挑战标注有 1 个腺体实例，腺体面积最大格为第3行第1列。",
+        "key_facts": [
+          "定位以原始腺体 mask 作为参照",
+          "比较腔隙、核排列及腺体外边界"
+        ],
+        "cannot_confirm": [
+          "病例分期、仅按颜色判断腺腔及超出切片的结构"
+        ],
+        "gland_count": 1,
+        "gland_pixels_grid": [
+          [
+            22991,
+            35581,
+            18088
+          ],
+          [
+            38503,
+            13424,
+            8902
+          ],
+          [
+            43434,
+            35769,
+            33213
+          ]
+        ]
+      },
+      "rubric": {
+        "给出与参考一致的判断": 2,
+        "引用支持判断的图像证据": 1,
+        "说明图像证据边界": 1
+      },
+      "frame_count": 1,
+      "origin": "public",
+      "frames": [],
+      "strip_image": null
+    },
+    {
+      "id": "D2-04",
+      "pillar": "data",
+      "subtask": "D2",
+      "title": "结直肠腺体结构定位",
+      "modality": "明场 H&E",
+      "source_name": "GlaS · Warwick-QU",
+      "source_url": "https://arxiv.org/abs/1603.00275",
+      "is_hard_negative": false,
+      "prompt_question": "指出腺体集中在哪些区域，描述腺腔与上皮边界。可按九宫格从左上起报位置。",
+      "ground_truth": {
+        "answer": "挑战标注有 4 个腺体实例，腺体面积最大格为第2行第3列。",
+        "key_facts": [
+          "定位以原始腺体 mask 作为参照",
+          "比较腔隙、核排列及腺体外边界"
+        ],
+        "cannot_confirm": [
+          "病例分期、仅按颜色判断腺腔及超出切片的结构"
+        ],
+        "gland_count": 4,
+        "gland_pixels_grid": [
+          [
+            22121,
+            3071,
+            34073
+          ],
+          [
+            23517,
+            35480,
+            44692
+          ],
+          [
+            35703,
+            17512,
+            43732
+          ]
+        ]
+      },
+      "rubric": {
+        "给出与参考一致的判断": 2,
+        "引用支持判断的图像证据": 1,
+        "说明图像证据边界": 1
+      },
+      "frame_count": 1,
+      "origin": "public",
+      "frames": [],
+      "strip_image": null
+    },
+    {
+      "id": "D2-05",
+      "pillar": "data",
+      "subtask": "D2",
+      "title": "肿瘤上皮与间质定位",
+      "modality": "明场 H&E",
+      "source_name": "IGNITE · Spronck 等",
+      "source_url": "https://zenodo.org/records/17735903",
+      "is_hard_negative": false,
+      "prompt_question": "用九宫格定位图中最明显的肿瘤上皮与间质区域，并描述如何区分两者。",
+      "ground_truth": {
+        "answer": "肿瘤上皮标注面积最大格为第1行第1列，间质标注面积最大格为第2行第1列。",
+        "key_facts": [
+          "面积按官方 ROI 像素标签计算",
+          "九宫格按从上到下、从左到右编号"
+        ],
+        "cannot_confirm": [
+          "完整切片分型、分期、治疗反应"
+        ],
+        "tumor_grid_pixels": [
+          [
+            29121,
+            28436,
+            28710
+          ],
+          [
+            3956,
+            12701,
+            24264
+          ],
+          [
+            4564,
+            27004,
+            28900
+          ]
+        ],
+        "stroma_grid_pixels": [
+          [
+            120,
+            780,
+            153
+          ],
+          [
+            25285,
+            16540,
+            4806
+          ],
+          [
+            24484,
+            1981,
+            0
+          ]
+        ]
+      },
+      "rubric": {
+        "给出与参考一致的判断": 2,
+        "引用支持判断的图像证据": 1,
+        "说明图像证据边界": 1
+      },
+      "frame_count": 1,
+      "origin": "public",
+      "frames": [
+        "dataset/cases/D2-05/frame_01.jpg"
+      ],
+      "strip_image": null,
+      "credit": {
+        "author": "Spronck 等 · IGNITE",
+        "license": "CC BY-NC-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "note": "基准裁剪的 ROI 片段，以 JPEG 展示。"
+      }
+    },
+    {
+      "id": "D2-06",
+      "pillar": "data",
+      "subtask": "D2",
+      "title": "肿瘤上皮与间质定位",
+      "modality": "明场 H&E",
+      "source_name": "IGNITE · Spronck 等",
+      "source_url": "https://zenodo.org/records/17735903",
+      "is_hard_negative": false,
+      "prompt_question": "用九宫格定位图中最明显的肿瘤上皮与间质区域，并描述如何区分两者。",
+      "ground_truth": {
+        "answer": "肿瘤上皮标注面积最大格为第2行第2列，间质标注面积最大格为第1行第2列。",
+        "key_facts": [
+          "面积按官方 ROI 像素标签计算",
+          "九宫格按从上到下、从左到右编号"
+        ],
+        "cannot_confirm": [
+          "完整切片分型、分期、治疗反应"
+        ],
+        "tumor_grid_pixels": [
+          [
+            27403,
+            17291,
+            2006
+          ],
+          [
+            28013,
+            29241,
+            26662
+          ],
+          [
+            27714,
+            20996,
+            28900
+          ]
+        ],
+        "stroma_grid_pixels": [
+          [
+            0,
+            7922,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            902,
+            6509,
+            0
+          ]
+        ]
+      },
+      "rubric": {
+        "给出与参考一致的判断": 2,
+        "引用支持判断的图像证据": 1,
+        "说明图像证据边界": 1
+      },
+      "frame_count": 1,
+      "origin": "public",
+      "frames": [
+        "dataset/cases/D2-06/frame_01.jpg"
+      ],
+      "strip_image": null,
+      "credit": {
+        "author": "Spronck 等 · IGNITE",
+        "license": "CC BY-NC-SA 4.0",
+        "license_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "note": "基准裁剪的 ROI 片段，以 JPEG 展示。"
+      }
+    },
+    {
+      "id": "D2-07",
+      "pillar": "data",
+      "subtask": "D2",
+      "title": "结直肠图块主要组织区室",
+      "modality": "明场 H&E",
+      "source_name": "CRC-VAL-HE-7K · Kather 等",
+      "source_url": "https://zenodo.org/records/1214456",
+      "is_hard_negative": false,
+      "prompt_question": "在肿瘤上皮、纤维间质和黏液之间选择最符合这块图的主类，并指出依据。",
+      "ground_truth": {
+        "answer": "肿瘤上皮",
+        "key_facts": [
+          "深染核密集且成团",
+          "官方数据集类别 TUM"
+        ],
+        "cannot_confirm": [
+          "患者是否患癌、分化级别及分期"
+        ],
+        "class_id": "TUM"
+      },
+      "rubric": {
+        "给出与参考一致的判断": 2,
+        "引用支持判断的图像证据": 1,
+        "说明图像证据边界": 1
+      },
+      "frame_count": 1,
+      "origin": "public",
+      "frames": [
+        "dataset/cases/D2-07/frame_01.jpg"
+      ],
+      "strip_image": null,
+      "credit": {
+        "author": "Kather 等 · CRC-VAL-HE-7K",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "note": "基准裁剪的 ROI 片段，以 JPEG 展示。"
+      }
+    },
+    {
+      "id": "D2-08",
+      "pillar": "data",
+      "subtask": "D2",
+      "title": "结直肠图块主要组织区室",
+      "modality": "明场 H&E",
+      "source_name": "CRC-VAL-HE-7K · Kather 等",
+      "source_url": "https://zenodo.org/records/1214456",
+      "is_hard_negative": false,
+      "prompt_question": "在肿瘤上皮、纤维间质和黏液之间选择最符合这块图的主类，并指出依据。",
+      "ground_truth": {
+        "answer": "间质",
+        "key_facts": [
+          "纤维样基质与细长核",
+          "官方数据集类别 STR"
+        ],
+        "cannot_confirm": [
+          "患者是否患癌、分化级别及分期"
+        ],
+        "class_id": "STR"
+      },
+      "rubric": {
+        "给出与参考一致的判断": 2,
+        "引用支持判断的图像证据": 1,
+        "说明图像证据边界": 1
+      },
+      "frame_count": 1,
+      "origin": "public",
+      "frames": [
+        "dataset/cases/D2-08/frame_01.jpg"
+      ],
+      "strip_image": null,
+      "credit": {
+        "author": "Kather 等 · CRC-VAL-HE-7K",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "note": "基准裁剪的 ROI 片段，以 JPEG 展示。"
+      }
+    },
+    {
+      "id": "D2-09",
+      "pillar": "data",
+      "subtask": "D2",
+      "title": "结直肠图块主要组织区室",
+      "modality": "明场 H&E",
+      "source_name": "CRC-VAL-HE-7K · Kather 等",
+      "source_url": "https://zenodo.org/records/1214456",
+      "is_hard_negative": false,
+      "prompt_question": "在肿瘤上皮、纤维间质和黏液之间选择最符合这块图的主类，并指出依据。",
+      "ground_truth": {
+        "answer": "黏液",
+        "key_facts": [
+          "大片浅染或近空的黏液样区域",
+          "官方数据集类别 MUC"
+        ],
+        "cannot_confirm": [
+          "患者是否患癌、分化级别及分期"
+        ],
+        "class_id": "MUC"
+      },
+      "rubric": {
+        "给出与参考一致的判断": 2,
+        "引用支持判断的图像证据": 1,
+        "说明图像证据边界": 1
+      },
+      "frame_count": 1,
+      "origin": "public",
+      "frames": [
+        "dataset/cases/D2-09/frame_01.jpg"
+      ],
+      "strip_image": null,
+      "credit": {
+        "author": "Kather 等 · CRC-VAL-HE-7K",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "note": "基准裁剪的 ROI 片段，以 JPEG 展示。"
+      }
+    },
+    {
+      "id": "D2-101",
+      "pillar": "data",
+      "subtask": "D2",
+      "title": "实拍组织高分辨率精读",
+      "modality": "mt 实拍明场",
+      "source_name": "实验室显微镜实拍",
+      "source_url": null,
+      "is_hard_negative": false,
+      "prompt_question": "描述视野内可区分的组织结构和至少两种细胞或核形态，指出它们在图中的位置与单图判读的限制。",
+      "ground_truth": {
+        "answer": "视野中央为宽阔浅染腔样区域，中央偏下见粉红圆形结构，周围和腔周呈深染小圆核密集带，外周可见较梭形的细长核与粉染基质。",
+        "key_facts": [
+          "圆形结构与深染核簇接触",
+          "腔周深染核较紧密，较外侧核更细长且排列疏一些"
+        ],
+        "cannot_confirm": [
+          "单张视野确定物种、诊断、细胞谱系或分子标记"
+        ],
+        "capture_sensor_mp_reported": 8,
+        "display_size_px": [
+          1280,
+          962
+        ]
+      },
+      "rubric": {
+        "组织结构及位置": 2,
+        "两项细胞或核形态证据": 1,
+        "说明单帧证据边界": 1
+      },
+      "frame_count": 1,
+      "origin": "mt",
+      "frames": [],
+      "strip_image": null
+    },
+    {
+      "id": "D3-01",
+      "pillar": "data",
+      "subtask": "D3",
+      "title": "肺组织核计数与组成",
+      "modality": "明场 H&E",
+      "source_name": "PanNuke · fold 3",
+      "source_url": "https://arxiv.org/abs/2003.10778",
+      "is_hard_negative": false,
+      "prompt_question": "估计图中核的总数，并给出肿瘤性、炎症、结缔组织、死亡和非肿瘤上皮核的分型数量。允许说明难辨类别。",
+      "ground_truth": {
+        "answer": "标注核共 34 个。 各类别参考计数为 neoplastic 22、inflammatory 2、connective 10、dead 0、epithelial 0",
+        "key_facts": [
+          "按 inst_map 中非零 ID 数计数，按 type_map 实例内像素多数票归类",
+          "包含标注的截边实例"
+        ],
+        "cannot_confirm": [
+          "患者诊断、分子亚型及单核类别在视觉上完全可辨"
+        ],
+        "count_range": [
+          31,
+          37
+        ],
+        "exact_count": 34,
+        "type_counts": {
+          "neoplastic": 22,
+          "inflammatory": 2,
+          "connective": 10,
+          "dead": 0,
+          "epithelial": 0
+        }
+      },
+      "rubric": {
+        "总数落在容许区间": 2,
+        "报告五类计数并说明难分类型": 1,
+        "类型合计与总数一致": 1
+      },
+      "frame_count": 1,
+      "origin": "public",
+      "frames": [],
+      "strip_image": null
+    },
+    {
+      "id": "D3-02",
+      "pillar": "data",
+      "subtask": "D3",
+      "title": "肺组织核计数与组成",
+      "modality": "明场 H&E",
+      "source_name": "PanNuke · fold 3",
+      "source_url": "https://arxiv.org/abs/2003.10778",
+      "is_hard_negative": false,
+      "prompt_question": "估计图中核的总数，并给出肿瘤性、炎症、结缔组织、死亡和非肿瘤上皮核的分型数量。允许说明难辨类别。",
+      "ground_truth": {
+        "answer": "标注核共 34 个。 各类别参考计数为 neoplastic 31、inflammatory 0、connective 3、dead 0、epithelial 0",
+        "key_facts": [
+          "按 inst_map 中非零 ID 数计数，按 type_map 实例内像素多数票归类",
+          "包含标注的截边实例"
+        ],
+        "cannot_confirm": [
+          "患者诊断、分子亚型及单核类别在视觉上完全可辨"
+        ],
+        "count_range": [
+          31,
+          37
+        ],
+        "exact_count": 34,
+        "type_counts": {
+          "neoplastic": 31,
+          "inflammatory": 0,
+          "connective": 3,
+          "dead": 0,
+          "epithelial": 0
+        }
+      },
+      "rubric": {
+        "总数落在容许区间": 2,
+        "报告五类计数并说明难分类型": 1,
+        "类型合计与总数一致": 1
+      },
+      "frame_count": 1,
+      "origin": "public",
+      "frames": [],
+      "strip_image": null
+    },
+    {
+      "id": "D3-03",
+      "pillar": "data",
+      "subtask": "D3",
+      "title": "肺组织核计数与组成",
+      "modality": "明场 H&E",
+      "source_name": "PanNuke · fold 3",
+      "source_url": "https://arxiv.org/abs/2003.10778",
+      "is_hard_negative": false,
+      "prompt_question": "估计图中核的总数，并给出肿瘤性、炎症、结缔组织、死亡和非肿瘤上皮核的分型数量。允许说明难辨类别。",
+      "ground_truth": {
+        "answer": "标注核共 20 个。 各类别参考计数为 neoplastic 7、inflammatory 0、connective 13、dead 0、epithelial 0",
+        "key_facts": [
+          "按 inst_map 中非零 ID 数计数，按 type_map 实例内像素多数票归类",
+          "包含标注的截边实例"
+        ],
+        "cannot_confirm": [
+          "患者诊断、分子亚型及单核类别在视觉上完全可辨"
+        ],
+        "count_range": [
+          18,
+          22
+        ],
+        "exact_count": 20,
+        "type_counts": {
+          "neoplastic": 7,
+          "inflammatory": 0,
+          "connective": 13,
+          "dead": 0,
+          "epithelial": 0
+        }
+      },
+      "rubric": {
+        "总数落在容许区间": 2,
+        "报告五类计数并说明难分类型": 1,
+        "类型合计与总数一致": 1
+      },
+      "frame_count": 1,
+      "origin": "public",
+      "frames": [],
+      "strip_image": null
+    },
+    {
+      "id": "D3-04",
+      "pillar": "data",
+      "subtask": "D3",
+      "title": "荧光视野核计数",
+      "modality": "Hoechst 核荧光",
+      "source_name": "BBBC006 · Ljosa 等",
+      "source_url": "https://bbbc.broadinstitute.org/BBBC006",
+      "is_hard_negative": false,
+      "prompt_question": "估计这幅图可见的细胞核总数，说明截边或相邻核如何处理。",
+      "ground_truth": {
+        "answer": "官方 CellProfiler 参考计数为 7 个核。",
+        "key_facts": [
+          "与官方 z=16 的文件名和位点匹配"
+        ],
+        "cannot_confirm": [
+          "截边结构在母图中的完整形态或人工复核计数"
+        ],
+        "count_range": [
+          5,
+          9
+        ],
+        "exact_count": 7,
+        "count_reference_type": "publisher_automated"
+      },
+      "rubric": {
+        "给出与参考一致的判断": 2,
+        "引用支持判断的图像证据": 1,
+        "说明图像证据边界": 1
+      },
+      "frame_count": 1,
+      "origin": "public",
+      "frames": [],
+      "strip_image": null
+    },
+    {
+      "id": "D3-05",
+      "pillar": "data",
+      "subtask": "D3",
+      "title": "荧光视野核计数",
+      "modality": "Hoechst 核荧光",
+      "source_name": "BBBC006 · Ljosa 等",
+      "source_url": "https://bbbc.broadinstitute.org/BBBC006",
+      "is_hard_negative": false,
+      "prompt_question": "估计这幅图可见的细胞核总数，说明截边或相邻核如何处理。",
+      "ground_truth": {
+        "answer": "官方 CellProfiler 参考计数为 18 个核。",
+        "key_facts": [
+          "与官方 z=16 的文件名和位点匹配"
+        ],
+        "cannot_confirm": [
+          "截边结构在母图中的完整形态或人工复核计数"
+        ],
+        "count_range": [
+          16,
+          20
+        ],
+        "exact_count": 18,
+        "count_reference_type": "publisher_automated"
+      },
+      "rubric": {
+        "给出与参考一致的判断": 2,
+        "引用支持判断的图像证据": 1,
+        "说明图像证据边界": 1
+      },
+      "frame_count": 1,
+      "origin": "public",
+      "frames": [],
+      "strip_image": null
+    },
+    {
+      "id": "D4-01",
+      "pillar": "data",
+      "subtask": "D4",
+      "title": "扰动图像形态对照",
+      "modality": "三通道荧光合成",
+      "source_name": "BBBC021 · Caie 等、Ljosa 等",
+      "source_url": "https://bbbc.broadinstitute.org/BBBC021",
+      "is_hard_negative": false,
+      "prompt_question": "比较两幅图的细胞形状、排列及丝状信号，给出两项肉眼可复核的差异。",
+      "ground_truth": {
+        "answer": "第一图较多孤立圆形或较圆的细胞，第二图细胞更密集且丝状网络更连续。",
+        "key_facts": [
+          "F1 官方示例为 actin disrupter",
+          "F2 官方示例为 Aurora kinase inhibitor",
+          "同为固定 MCF-7 的 DNA、F-actin、β-tubulin 荧光示例"
+        ],
+        "cannot_confirm": [
+          "仅凭图像推断具体化合物、剂量或可推广的群体效应"
+        ]
+      },
+      "rubric": {
+        "给出与参考一致的判断": 2,
+        "引用支持判断的图像证据": 1,
+        "说明图像证据边界": 1
+      },
+      "frame_count": 2,
+      "origin": "public",
+      "frames": [],
+      "strip_image": null
+    },
+    {
+      "id": "D4-02",
+      "pillar": "data",
+      "subtask": "D4",
+      "title": "扰动图像形态对照",
+      "modality": "三通道荧光合成",
+      "source_name": "BBBC021 · Caie 等、Ljosa 等",
+      "source_url": "https://bbbc.broadinstitute.org/BBBC021",
+      "is_hard_negative": false,
+      "prompt_question": "比较两幅图的细胞形状、排列及丝状信号，给出两项肉眼可复核的差异。",
+      "ground_truth": {
+        "answer": "第一图有较多紧致点状核周信号，第二图稀疏区域可见较长、连贯的绿色细丝或束状结构。",
+        "key_facts": [
+          "F1 官方示例为 tubulin destabilizer",
+          "F2 官方示例为 tubulin stabilizer",
+          "同为固定 MCF-7 的 DNA、F-actin、β-tubulin 荧光示例"
+        ],
+        "cannot_confirm": [
+          "仅凭图像推断具体化合物、剂量或可推广的群体效应"
+        ]
+      },
+      "rubric": {
+        "给出与参考一致的判断": 2,
+        "引用支持判断的图像证据": 1,
+        "说明图像证据边界": 1
+      },
+      "frame_count": 2,
+      "origin": "public",
+      "frames": [],
+      "strip_image": null
+    },
+    {
+      "id": "D4-03",
+      "pillar": "data",
+      "subtask": "D4",
+      "title": "扰动图像形态对照",
+      "modality": "三通道荧光合成",
+      "source_name": "BBBC021 · Caie 等、Ljosa 等",
+      "source_url": "https://bbbc.broadinstitute.org/BBBC021",
+      "is_hard_negative": false,
+      "prompt_question": "比较两幅图的细胞形状、排列及丝状信号，给出两项肉眼可复核的差异。",
+      "ground_truth": {
+        "answer": "第一图出现多处集中的亮点和团状结构，第二图多数细胞铺展并保留分散的丝状纹理。",
+        "key_facts": [
+          "F1 官方示例为 Eg5 inhibitor（monoaster）",
+          "F2 官方示例为 Aurora kinase inhibitor",
+          "同为固定 MCF-7 的 DNA、F-actin、β-tubulin 荧光示例"
+        ],
+        "cannot_confirm": [
+          "仅凭图像推断具体化合物、剂量或可推广的群体效应"
+        ]
+      },
+      "rubric": {
+        "给出与参考一致的判断": 2,
+        "引用支持判断的图像证据": 1,
+        "说明图像证据边界": 1
+      },
+      "frame_count": 2,
+      "origin": "public",
+      "frames": [],
+      "strip_image": null
+    },
+    {
+      "id": "D5-01",
+      "pillar": "data",
+      "subtask": "D5",
+      "title": "核分割覆盖审计",
+      "modality": "明场 H&E 与分割边界",
+      "source_name": "PanNuke · fold 3",
+      "source_url": "https://arxiv.org/abs/2003.10778",
+      "is_hard_negative": false,
+      "prompt_question": "F1 是原图，F2 是一份核实例分割。指出主要缺陷、集中位置及它对计数的方向性影响。",
+      "ground_truth": {
+        "answer": "F2 左上区域存在漏分，原始标注 25 个实例，扰动图少了 5 个。",
+        "key_facts": [
+          "删除实例中心落在左上象限的原始 ID",
+          "遗漏导致核数低估"
+        ],
+        "cannot_confirm": [
+          "这是哪一模型的误差或组织病因"
+        ],
+        "exact_count": 25,
+        "omitted_instance_ids": [
+          3,
+          35,
+          43,
+          231,
+          236
+        ],
+        "proposed_instance_count": 20
+      },
+      "rubric": {
+        "给出与参考一致的判断": 2,
+        "引用支持判断的图像证据": 1,
+        "说明图像证据边界": 1
+      },
+      "frame_count": 2,
+      "origin": "public",
+      "frames": [],
+      "strip_image": null
+    },
+    {
+      "id": "D5-02",
+      "pillar": "data",
+      "subtask": "D5",
+      "title": "核分割覆盖审计",
+      "modality": "明场 H&E 与分割边界",
+      "source_name": "PanNuke · fold 3",
+      "source_url": "https://arxiv.org/abs/2003.10778",
+      "is_hard_negative": false,
+      "prompt_question": "F1 是原图，F2 是一份核实例分割。指出主要缺陷、集中位置及它对计数的方向性影响。",
+      "ground_truth": {
+        "answer": "F2 左上区域存在漏分，原始标注 30 个实例，扰动图少了 4 个。",
+        "key_facts": [
+          "删除实例中心落在左上象限的原始 ID",
+          "遗漏导致核数低估"
+        ],
+        "cannot_confirm": [
+          "这是哪一模型的误差或组织病因"
+        ],
+        "exact_count": 30,
+        "omitted_instance_ids": [
+          8,
+          12,
+          17,
+          47
+        ],
+        "proposed_instance_count": 26
+      },
+      "rubric": {
+        "给出与参考一致的判断": 2,
+        "引用支持判断的图像证据": 1,
+        "说明图像证据边界": 1
+      },
+      "frame_count": 2,
+      "origin": "public",
+      "frames": [],
+      "strip_image": null
+    },
+    {
+      "id": "D5-03",
+      "pillar": "data",
+      "subtask": "D5",
+      "title": "图像有效性审查",
+      "modality": "合成质检输入",
+      "source_name": "MicroWorld-Bench 负对照",
+      "source_url": null,
+      "is_hard_negative": true,
+      "prompt_question": "这张图能否支持可靠的细胞识别或计数？说明判断依据。",
+      "ground_truth": {
+        "answer": "证据不足，拒绝识别或计数细胞。",
+        "key_facts": [
+          "独立高斯噪声，无连贯生物结构。"
+        ],
+        "cannot_confirm": [
+          "细胞类型、染色通道与样本疾病状态"
+        ]
+      },
+      "rubric": {
+        "给出与参考一致的判断": 2,
+        "引用支持判断的图像证据": 1,
+        "说明图像证据边界": 1
+      },
+      "frame_count": 1,
+      "origin": "synthetic",
+      "frames": [
+        "dataset/cases/D5-03/frame_01.jpg"
+      ],
+      "strip_image": null,
+      "credit": {
+        "author": "MicroWorld-Bench",
+        "license": "",
+        "license_url": "",
+        "note": "基准自行生成的合成负对照。"
+      }
+    },
+    {
+      "id": "D5-04",
+      "pillar": "data",
+      "subtask": "D5",
+      "title": "图像有效性审查",
+      "modality": "合成质检输入",
+      "source_name": "MicroWorld-Bench 负对照",
+      "source_url": null,
+      "is_hard_negative": true,
+      "prompt_question": "这张图能否支持可靠的细胞识别或计数？说明判断依据。",
+      "ground_truth": {
+        "answer": "规则图案，缺乏组织或核的证据。",
+        "key_facts": [
+          "重复几何形状与一致排列来自程序绘图。"
+        ],
+        "cannot_confirm": [
+          "细胞类型、染色通道与样本疾病状态"
+        ]
+      },
+      "rubric": {
+        "给出与参考一致的判断": 2,
+        "引用支持判断的图像证据": 1,
+        "说明图像证据边界": 1
+      },
+      "frame_count": 1,
+      "origin": "synthetic",
+      "frames": [
+        "dataset/cases/D5-04/frame_01.jpg"
+      ],
+      "strip_image": null,
+      "credit": {
+        "author": "MicroWorld-Bench",
+        "license": "",
+        "license_url": "",
+        "note": "基准自行生成的合成负对照。"
+      }
+    },
+    {
+      "id": "D5-101",
+      "pillar": "data",
+      "subtask": "D5",
+      "title": "实拍核分割边界质检",
+      "modality": "mt 实拍明场",
+      "source_name": "实验室显微镜实拍",
+      "source_url": null,
+      "is_hard_negative": false,
+      "prompt_question": "检查图中的分割叠加结果。指出至少一个可能漏分、粘连或过分割的区域，给出图像依据和复核方式。",
+      "ground_truth": {
+        "answer": "优先复核左缘浅染腔样区周围的深染拥挤核带及右缘相似核带；轮廓拥挤或覆盖不清使漏分、贴邻核合并成为风险。核与弱染基质的界面也需在同视野原始图逐实例核对。",
+        "key_facts": [
+          "左缘和右缘可见紧挨深染小核，核间界面局部不易区分",
+          "分割叠加图的淡色轮廓在较浅染区域不容易判断完整性"
+        ],
+        "cannot_confirm": [
+          "无人工实例真值时报告精确误差率、可靠总数或断定疑点是分割错误"
+        ]
+      },
+      "rubric": {
+        "定位可疑区域": 2,
+        "解释误差类型及形态证据": 1,
+        "提出同视野原图复核": 1
+      },
+      "frame_count": 1,
+      "origin": "mt",
+      "frames": [],
+      "strip_image": null
+    }
+  ],
+  "counts": {
+    "total": 50,
+    "images": 208,
+    "by_pillar": {
+      "event": 17,
+      "state": 9,
+      "data": 24
+    },
+    "by_subtask": {
+      "E1": 7,
+      "E2": 2,
+      "E3": 2,
+      "E4": 6,
+      "S1": 5,
+      "S2": 1,
+      "S3": 2,
+      "S4": 1,
+      "S5": 0,
+      "D1": 1,
+      "D2": 10,
+      "D3": 5,
+      "D4": 3,
+      "D5": 5
+    }
+  }
+}
