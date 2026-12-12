@@ -2,10 +2,12 @@
 <html lang="zh-Hans">
 <head>
   <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="查看 12 款视觉模型对 50 道显微问题的回答、评分与图像证据。">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>MicroWorld-QA · 显微成像图谱与模型评测</title>
-  <link rel="stylesheet" href="./assets/site.css">
+  <link rel="stylesheet" href="./assets/site.css?v=39a900d5c0">
   <script src="./assets/bench_data.js"></script>
 </head>
 <body id="top">
@@ -13,17 +15,19 @@
     <div class="wrap masthead">
       <a class="wordmark" href="#top">MicroWorld<span>-QA</span></a>
       <nav aria-label="主导航">
-        <a href="#leaderboard">模型评测</a><a href="#atlas">案例图谱</a>
+        <a href="#atlas">案例图谱</a><a href="#leaderboard">模型评测</a>
         <a href="#sources">数据来源</a><a href="#protocol">评测协议</a>
+        <button id="access-toggle" type="button">内部访问</button>
       </nav>
     </div>
   </header>
   <main class="wrap">
     <section class="hero" aria-labelledby="page-title">
       <div class="hero-copy">
-        <h1 id="page-title">显微成像图谱<br>与模型评测</h1>
-        <p class="lede">从活细胞事件到焦面诊断，从组织结构到分割质检。用同一组可审查的图像与判据评测视觉模型。</p>
-        <a class="primary" href="#atlas">浏览案例图谱 <span aria-hidden="true">↓</span></a>
+        <h1 id="page-title">显微图像问答<br>与模型评测</h1>
+        <p class="lede">看模型如何判断细胞分裂、选择焦面和辨认组织结构。每道题都可对照模型回答与评分依据。</p>
+        <a class="primary" href="#atlas">浏览图谱</a>
+        <a class="secondary" href="#leaderboard">查看排行榜</a>
       </div>
       <figure class="showcase">
         <div hidden id="showcase-modes" class="tabs" role="group" aria-label="对比模式"></div>
@@ -44,14 +48,17 @@
 
     <section id="leaderboard">
       <div class="section-head">
-        <div><h2>模型评测</h2><p>同一组盲测输入，分别比较裸眼判断和限额内的科研工具辅助。</p></div>
+        <div><h2>模型评测</h2><p>点击列名排序，按模型来源筛选。名次按综合总分计算。</p></div>
         <div class="tabs" id="board-tabs" role="group" aria-label="排行榜视图">
           <button type="button" data-board="pure_vision" aria-pressed="true">Track A · 裸眼纯视觉</button>
-          <button type="button" data-board="a800_sandbox" aria-pressed="false">Track B · A800 联网科研沙盒</button>
+          <button type="button" data-board="a800_sandbox" aria-pressed="false">Track B · 工具辅助</button>
         </div>
       </div>
       <div id="board-main">
-        <p id="track-note" class="track-note"></p>
+        <div class="board-summary">
+          <p id="track-note" class="track-note"></p>
+          <select id="model-group" aria-label="模型来源"><option value="">全部模型</option></select>
+        </div>
         <div class="table-scroll" tabindex="0" aria-label="可横向滚动的模型矩阵">
           <table id="board-table"><thead></thead><tbody></tbody></table>
         </div>
@@ -61,17 +68,19 @@
 
     <section id="atlas">
       <div class="section-head">
-        <div><h2>案例图谱</h2><p>按支柱和来源筛选。全部 50 题可查看评分与作答，其中 15 题提供公开图像。</p></div>
+        <div><h2>案例图谱</h2><p id="atlas-note">50 题均可查看评分与作答。使用内部链接可查看全部图像。</p></div>
         <output id="case-count" class="pill" aria-live="polite"></output>
       </div>
       <div class="atlas-controls">
         <div class="tabs" id="pillars" role="group" aria-label="任务支柱"></div>
         <div class="filter-row">
           <label>来源 <select id="origin">
-            <option value="">全部来源</option><option value="mt">mt 真机实拍</option>
-            <option value="trial">活细胞试测</option><option value="public">公开基准库</option>
+            <option value="">全部来源</option><option value="mt">真机实拍</option>
+            <option value="trial">活细胞试测</option><option value="public">公开基准库</option><option value="synthetic">合成负对照</option>
           </select></label>
           <label class="toggle"><input type="checkbox" id="negatives">仅看困难负例</label>
+          <label class="toggle"><input type="checkbox" id="with-images">有图像</label>
+          <button class="reset" id="reset" type="button">重置筛选</button>
           <label class="search"><span class="visually-hidden">搜索案例</span>
             <input type="search" id="case-search" placeholder="搜索案例、模态或来源">
           </label>
@@ -110,7 +119,7 @@
         </div>
         <div class="command-panel">
           <h3>发布结果</h3>
-          <p>公开版包含 50 道题的问答与评分。图像按来源许可发布，案例内保留出处。</p>
+          <p>公开版包含 50 道题的问答与评分。团队成员可使用内部链接查看完整图像，案例内保留出处。</p>
           <p><a href="https://github.com/daviddaiiiii/MicroWorld-QA/tree/main/results">GitHub 逐题结果</a> · <a href="https://github.com/daviddaiiiii/MicroWorld-QA/blob/main/ATTRIBUTION.md">图像署名与许可</a></p>
         </div>
       </div>
@@ -131,7 +140,11 @@
     <div class="inspector-panel">
       <header class="inspect-header">
         <div><div id="inspect-meta" class="inspect-meta"></div><h2 id="inspect-title"></h2></div>
-        <button type="button" id="close-inspect" aria-label="关闭案例">关闭 <span aria-hidden="true">×</span></button>
+        <div class="case-nav">
+          <button type="button" id="previous" aria-label="上一题">上一题</button>
+          <button type="button" id="next" aria-label="下一题">下一题</button>
+          <button type="button" id="close-inspect" aria-label="关闭案例">关闭 ×</button>
+        </div>
       </header>
       <div class="inspect-layout">
         <div class="viewer" id="case-viewer">
@@ -140,6 +153,12 @@
             <button type="button" data-view="strip" aria-pressed="false">拼图总览</button>
           </div>
           <div class="viewer-stage"><img id="inspect-image" alt=""></div>
+          <div class="zoom-controls">
+            <button type="button" id="zoom-out" aria-label="缩小">−</button>
+            <button type="button" id="zoom-reset" title="恢复原始视野">100%</button>
+            <button type="button" id="zoom-in" aria-label="放大">＋</button>
+            <a id="original" target="_blank" rel="noopener noreferrer">打开原图 ↗</a>
+          </div>
           <div id="frame-controls" class="frame-controls">
             <button type="button" id="play">播放</button>
             <label>速度 <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
@@ -155,10 +174,38 @@
           <details id="truth"><summary>参考答案与评分细则</summary><div id="truth-content"></div></details>
         </aside>
       </div>
-      <section class="arena"><h3>模型回答对照</h3><div id="arena-content"></div></section>
+      <section class="arena">
+        <div class="command-heading">
+          <h3>模型回答对照</h3>
+          <div class="choices">
+            <select id="answer-left" aria-label="左侧模型"></select>
+            <select id="answer-right" aria-label="右侧模型"></select>
+            <button id="compare-all" type="button" aria-pressed="false">全部回答</button>
+          </div>
+        </div>
+        <div id="arena-content"></div>
+      </section>
     </div>
   </dialog>
   <noscript><p class="wrap">启用 JavaScript 后可浏览图谱、模型矩阵和评测详情。</p></noscript>
-  <script src="./assets/site_app.js"></script>
+  <dialog id="access-dialog" aria-labelledby="access-title">
+    <div class="command-heading">
+      <h3 id="access-title">内部图谱</h3>
+      <button id="close-access" type="button">关闭 ×</button>
+    </div>
+    <form id="access-form">
+      <label for="access-value">内部链接或访问码</label>
+      <input id="access-value" type="password" autocomplete="off" required>
+      <button type="submit" class="primary">加载完整图谱</button>
+    </form>
+    <div id="team-options" hidden>
+      <p>当前页面已解锁全部图像。刷新后需重新打开内部链接。请仅在团队内分享。</p>
+      <button id="team-copy" class="primary" type="button">复制内部链接</button>
+      <button id="team-lock" type="button">锁定图谱</button>
+    </div>
+    <p id="access-status" role="status"></p>
+  </dialog>
+  <script src="./assets/internal.js?v=2496c3d179"></script>
+  <script src="./assets/site_app.js?v=6eda6214c5"></script>
 </body>
 </html>

@@ -15,7 +15,8 @@
     return el;
   };
   const setPressed = (el, active) => el.setAttribute("aria-pressed", String(active));
-  const localPath = (path) => "./" + path.split("/").map(encodeURIComponent).join("/");
+  const localPath = path => window.microscopyMedia.get(path) ||
+    "./" + path.split("/").map(encodeURIComponent).join("/");
   const image = (path, alt, className = "") => {
     const el = node("img", "", className);
     el.src = localPath(path);
@@ -49,8 +50,8 @@
   const models = data.model_matrix;
   const modelName = (id) => models.find((model) => model.id === id)?.label ?? id;
   for (const [label, value] of [
-    ["已验证案例", counts.total], ["Event 识别", counts.by_pillar.event],
-    ["State 状态", counts.by_pillar.state], ["Data 理解", counts.by_pillar.data], ["目标模型", models.length],
+    ["案例总数", counts.total], ["Event 识别", counts.by_pillar.event],
+    ["State 状态", counts.by_pillar.state], ["Data 理解", counts.by_pillar.data], ["参评模型", models.length],
   ]) {
     const item = node("div", "", "kpi");
     item.append(node("dt", label), node("dd", String(value)));
@@ -66,8 +67,13 @@
 
   const slider = $("#split");
   let showcaseIndex = 0;
-  const showcaseButtons = data.showcase.map((mode, index) => button(mode.title, () => setShowcase(index)));
-  $("#showcase-modes").append(...showcaseButtons);
+  let showcaseButtons = [];
+  function setupShowcase() {
+    showcaseButtons = data.showcase.map((mode, index) => button(mode.title, () => setShowcase(index)));
+    $("#showcase-modes").replaceChildren(...showcaseButtons);
+    $("#showcase-modes").hidden = showcaseButtons.length < 2;
+    setShowcase(0);
+  }
   function updateSlider() {
     const mode = data.showcase[showcaseIndex];
     $("#comparison").style.setProperty("--split", slider.value + "%");
@@ -90,37 +96,28 @@
     updateSlider();
   }
   slider.addEventListener("input", updateSlider);
-  setShowcase(0);
+  setupShowcase();
 
   const qualityKeys = ["total_score", "visual_accuracy", "reliability_honesty", "actionability",
                        "event_score", "state_score", "data_score"];
   const boardColumns = [
-    ["label", "模型"], ["total_score", "总分"], ["visual_accuracy", "视觉准确度"],
-    ["reliability_honesty", "可靠性抗幻觉"], ["actionability", "具身可执行性"],
-    ["event_score", "Event"], ["state_score", "State"], ["data_score", "Data"],
-    ["p50_latency_s", "P50 耗时 & 分级"], ["avg_total_tokens", "Token 消耗"], ["status", "覆盖状态"],
+    ["label", "模型"], ["total_score", "总分"], ["event_score", "Event"],
+    ["state_score", "State"], ["data_score", "Data"], ["visual_accuracy", "视觉准确度"],
+    ["reliability_honesty", "抗幻觉"], ["actionability", "可执行性"],
+    ["p50_latency_s", "P50 耗时"], ["avg_total_tokens", "平均 Token"], ["answered", "覆盖"],
   ];
+  for (const group of new Set(models.map(model => model.group))) {
+    $("#model-group").append(new Option(group, group));
+  }
+  $("#model-group").addEventListener("change", renderBoard);
   let activeTrack = "pure_vision", sortKey = "total_score", descending = true;
   function boardRows() {
-    const results = new Map((data.leaderboard.tracks?.[activeTrack]?.models ?? []).map((row) => [row.model, row]));
-    return models.map((model) => {
-      const result = results.get(model.id) ?? {};
-      const total = result.total_cases ?? counts.total;
-      let status = "就绪待跑批";
-      if (result.answered > 0) {
-        if (result.answered === total && result.total_score != null) {
-          status = "已完成 " + result.answered + "/" + total;
-        } else if (result.answered < total) {
-          const reasons = [];
-          if (result.quota_errors) reasons.push(result.quota_errors + " 限流剔除");
-          if (result.timeout_errors) reasons.push(result.timeout_errors + " 超时");
-          status = result.answered + "/" + total + (reasons.length ? " (" + reasons.join("·") + ")" : "");
-        } else {
-          status = "待补评分";
-        }
-      } else if (result.errors) status = "请求待重试";
-      return {...result, ...model, status};
-    });
+    const rows = data.leaderboard.tracks[activeTrack].models;
+    const byScore = [...rows].sort((a, b) => b.total_score - a.total_score);
+    const group = $("#model-group").value;
+    return byScore.map((row, index) => ({
+      ...row, ...models.find(model => model.id === row.model), rank: index + 1,
+    })).filter(row => !group || row.group === group);
   }
   function renderBoard() {
     $("#track-note").textContent = data.tracks[activeTrack].description;
@@ -139,58 +136,63 @@
       heading.append(th);
     }
     table.tHead.replaceChildren(heading);
-    const rows = boardRows();
+    const candidates = boardRows();
     const output = [];
-    for (const group of new Set(models.map((m) => m.group))) {
-      const candidates = rows.filter((row) => row.group === group);
-      if (sortKey) candidates.sort((a, b) => {
-        const av = a[sortKey], bv = b[sortKey];
-        if (av == null) return bv == null ? 0 : 1;
-        if (bv == null) return -1;
-        const cmp = typeof av === "number" ? av - bv : String(av).localeCompare(String(bv), "zh-Hans");
-        return descending ? -cmp : cmp;
-      });
-      const banner = node("tr", "", "group-row");
-      const th = node("th", group);
-      th.colSpan = boardColumns.length;
-      banner.append(th);
-      output.push(banner);
-      for (const row of candidates) {
-        const tr = node("tr");
-        for (const [key] of boardColumns) {
-          const value = row[key];
-          const score = qualityKeys.includes(key);
-          let label = value ?? "—";
-          if (score && typeof value === "number") label = value.toFixed(1);
-          if (key === "p50_latency_s" && typeof value === "number") label = value.toFixed(2) + " s";
-          if (key === "avg_total_tokens" && typeof value === "number") label = value.toLocaleString("zh-Hans");
-          const td = node(key === "label" ? "th" : "td", String(label), score ? "score-cell" : "");
-          if (key === "label") td.scope = "row";
-          if (score && typeof value === "number" && Number.isFinite(value)) {
-            const bar = node("span", "", "score-bar");
-            const fill = node("i");
-            fill.style.width = Math.max(0, Math.min(100, value)) + "%";
-            bar.style.display = "block";
-            bar.setAttribute("aria-hidden", "true");
-            bar.append(fill);
-            td.append(bar);
-            if (row.coverage?.[key] != null) {
-              const denom = row.pillar_totals?.[key] ?? row.total_cases;
-              td.append(node("small", row.coverage[key] + "/" + denom, "cell-detail"));
-            }
-          }
-          if (key === "p50_latency_s" && typeof value === "number") {
-            td.append(node("small", row.realtime_tier ?? "", "cell-detail"));
-            if (row.p90_latency_s != null) td.append(node("small", "P90 " + row.p90_latency_s.toFixed(2) + " s", "cell-detail"));
-            if (row.ttft_s != null) td.append(node("small", "TTFT " + row.ttft_s.toFixed(2) + " s", "cell-detail"));
-          }
-          if (key === "avg_total_tokens" && row.est_cost_per_120_frames != null) {
-            td.append(node("small", row.est_cost_per_120_frames + " " + row.cost_currency + " / 120 帧", "cell-detail"));
-          }
-          tr.append(td);
+    table.parentElement.hidden = !candidates.length;
+    $("#model-group").hidden = !data.leaderboard.tracks[activeTrack].models.length;
+    if (!candidates.length) {
+      table.tBodies[0].replaceChildren();
+      return;
+    }
+    if (sortKey) candidates.sort((a, b) => {
+      const av = a[sortKey], bv = b[sortKey];
+      if (av == null) return bv == null ? 0 : 1;
+      if (bv == null) return -1;
+      const cmp = typeof av === "number" ? av - bv : String(av).localeCompare(String(bv), "zh-Hans");
+      return descending ? -cmp : cmp;
+    });
+    for (const row of candidates) {
+      const tr = node("tr");
+      for (const [key] of boardColumns) {
+        const value = row[key];
+        const score = qualityKeys.includes(key);
+        let label = value ?? "—";
+        if (score && typeof value === "number") label = value.toFixed(2);
+        if (key === "p50_latency_s" && typeof value === "number") label = value.toFixed(2) + " s";
+        if (key === "avg_total_tokens" && typeof value === "number") label = value.toLocaleString("zh-Hans");
+        const td = node(key === "label" ? "th" : "td", String(label), score ? "score-cell" : "");
+        if (key === "label") {
+          td.scope = "row";
+          td.prepend(node("span", String(row.rank), "rank"));
         }
-        output.push(tr);
+        if (key === "answered") {
+          td.textContent = row.answered + "/" + row.total_cases;
+          if (row.timeout_errors) td.append(node("small", row.timeout_errors + " 超时", "cell-detail"));
+        }
+        if (score && typeof value === "number" && Number.isFinite(value)) {
+          const bar = node("span", "", "score-bar");
+          const fill = node("i");
+          fill.style.width = Math.max(0, Math.min(100, value)) + "%";
+          bar.style.display = "block";
+          bar.setAttribute("aria-hidden", "true");
+          bar.append(fill);
+          td.append(bar);
+          if (row.coverage?.[key] < (row.pillar_totals?.[key] ?? row.total_cases)) {
+            const denom = row.pillar_totals?.[key] ?? row.total_cases;
+            td.append(node("small", row.coverage[key] + "/" + denom, "cell-detail"));
+          }
+        }
+        if (key === "p50_latency_s" && typeof value === "number") {
+          td.title = row.realtime_tier ?? "";
+          if (row.p90_latency_s != null) td.append(node("small", "P90 " + row.p90_latency_s.toFixed(2) + " s", "cell-detail"));
+          if (row.ttft_s != null) td.append(node("small", "TTFT " + row.ttft_s.toFixed(2) + " s", "cell-detail"));
+        }
+        if (key === "avg_total_tokens" && row.est_cost_per_120_frames != null) {
+          td.append(node("small", row.est_cost_per_120_frames + " " + row.cost_currency + " / 120 帧", "cell-detail"));
+        }
+        tr.append(td);
       }
+      output.push(tr);
     }
     table.tBodies[0].replaceChildren(...output);
   }
@@ -214,6 +216,7 @@
 
   function origin(caseItem) { return caseItem.origin; }
   let activePillar = "", activeSubtask = "";
+  let visible = [];
   const pillarTabs = [["", "全部"], ...Object.entries(names)];
   const pillarButtons = pillarTabs.map(([key, label]) => button(label, () => {
     activePillar = key;
@@ -228,9 +231,9 @@
   }
   function renderSubtasks() {
     const selected = activePillar ? [taxonomy[activePillar]] : Object.values(taxonomy);
-    const entries = Object.entries(Object.assign({}, ...selected));
+    const entries = Object.entries(Object.assign({}, ...selected)).filter(([key]) => counts.by_subtask[key] > 0);
     $("#subtasks").replaceChildren(...[["", "全部子任务"], ...entries].map(([key, label]) => {
-      const el = button(key || label, () => {
+      const el = button(key ? key + " " + label : label, () => {
         activeSubtask = key;
         for (const chip of $("#subtasks").children) setPressed(chip, chip === el);
         renderCases();
@@ -245,10 +248,10 @@
     const el = button("", () => openInspector(c, el));
     el.className = "case-card";
     el.setAttribute("aria-label", c.id + " " + c.title);
-    const thumbnail = c.strip_image || c.frames[0];
+    const thumbnail = c.frames[0];
     el.append(thumbnail
-      ? image(thumbnail, c.title + " 缩略图", "case-image" + (c.strip_image ? " strip" : ""))
-      : node("span", "图像未公开", "case-placeholder"));
+      ? image(thumbnail, c.title + " 缩略图", "case-image")
+      : node("span", "内部图像 · 查看问答", "case-placeholder"));
     const meta = node("span", "", "case-meta");
     const badges = node("span", "", "case-badges");
     badges.append(node("span", c.id, "case-id"), pill(shortNames[c.pillar] + " · " + c.subtask));
@@ -264,7 +267,8 @@
   function renderCases() {
     const o = $("#origin").value;
     const terms = $("#case-search").value.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
-    const visible = cases.filter((c) => {
+    visible = cases.filter((c) => {
+      if ($("#with-images").checked && !c.frames.length) return false;
       if (activePillar && activePillar !== c.pillar) return false;
       if (activeSubtask && activeSubtask !== c.subtask) return false;
       if (o && o !== origin(c)) return false;
@@ -272,11 +276,20 @@
       const haystack = [c.id, c.title, c.modality, c.source_name, taxonomy[c.pillar][c.subtask]].join(" ").toLocaleLowerCase();
       return terms.every((term) => haystack.includes(term));
     });
+    visible.sort((a, b) => Number(!!b.frames.length) - Number(!!a.frames.length));
     $("#case-count").textContent = visible.length + " / " + cases.length + " 个案例";
     $("#case-grid").replaceChildren(...(visible.length ? visible.map(card) :
       [node("p", "没有符合条件的案例。可清除搜索词或调整筛选。", "empty")]));
   }
-  for (const id of ["origin", "negatives", "case-search"]) $("#" + id).addEventListener("input", renderCases);
+  $("#reset").addEventListener("click", () => {
+    activePillar = activeSubtask = "";
+    $("#origin").value = $("#case-search").value = "";
+    $("#negatives").checked = $("#with-images").checked = false;
+    renderPillars();
+    renderSubtasks();
+    renderCases();
+  });
+  for (const id of ["origin", "negatives", "case-search", "with-images"]) $("#" + id).addEventListener("input", renderCases);
   renderPillars();
   renderSubtasks();
   renderCases();
@@ -349,15 +362,22 @@
     const showingStrip = view === "strip";
     const img = $("#inspect-image");
     img.src = localPath(showingStrip ? selectedCase.strip_image : selectedCase.frames[frame]);
+    $("#original").href = img.src;
     img.alt = selectedCase.title + (showingStrip ? "，拼图" : "，第 " + (frame + 1) + " 帧");
-    $("#frame-controls").hidden = showingStrip;
+    $("#frame-controls").hidden = showingStrip || selectedCase.frames.length < 2;
     $("#filmstrip").hidden = showingStrip || selectedCase.frames.length < 2;
     $("#scrub").value = String(frame + 1);
     $("#frame-meter").textContent = "F" + (frame + 1) + " / " + selectedCase.frames.length;
     [...$("#filmstrip").children].forEach((el, i) => {
       setPressed(el, i === frame);
-      if (i === frame) el.setAttribute("aria-current", "true");
-      else el.removeAttribute("aria-current");
+      if (i === frame) {
+        el.setAttribute("aria-current", "true");
+        const strip = $("#filmstrip");
+        const left = el.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+        if (left < 0 || left + el.offsetWidth > strip.clientWidth) {
+          strip.scrollLeft += left - (strip.clientWidth - el.offsetWidth) / 2;
+        }
+      } else el.removeAttribute("aria-current");
     });
     viewButtons.forEach((el) => setPressed(el, el.dataset.view === view));
   }
@@ -380,35 +400,88 @@
     }
     if (Object.keys(metadata).length) container.append(node("h4", "结构化参考"), node("pre", JSON.stringify(metadata, null, 2)));
   }
-  function responseCard(label, channel, record) {
+  const comparison = [$("#answer-left"), $("#answer-right")];
+  const ranked = [...data.leaderboard.tracks.pure_vision.models].sort((a, b) => b.total_score - a.total_score);
+  comparison.forEach((select, index) => {
+    for (const {model} of ranked) select.append(new Option(modelName(model), model));
+    select.selectedIndex = index;
+    select.addEventListener("change", () => {
+      const other = comparison[1 - index];
+      if (other.value === select.value) other.selectedIndex = (select.selectedIndex + 1) % ranked.length;
+      drawArena(selectedCase);
+    });
+  });
+  let showAll = false;
+  $("#compare-all").addEventListener("click", () => {
+    showAll = !showAll;
+    setPressed($("#compare-all"), showAll);
+    $("#compare-all").textContent = showAll ? "双模型对照" : "全部回答";
+    comparison.forEach(select => select.hidden = showAll);
+    drawArena(selectedCase);
+  });
+  function responseCard(model, record) {
     const article = node("article", "", "response");
-    article.append(node("h4", label), pill(channel));
-    if (record.rating || record.state) article.append(node("p", record.rating || record.state, "fineprint"));
-    if (record.review) article.append(node("p", record.review, "fineprint"));
+    const head = node("header");
+    head.append(node("h4", modelName(model)));
     if (record.quality?.total_score != null) {
-      article.append(node("p", "单题总分 " + (record.quality.total_score * 100).toFixed(1), "fineprint"));
+      head.append(pill((record.quality.total_score * 100).toFixed(1) + " 分"));
     }
-    const response = record.parsed && Object.keys(record.parsed).length ? record.parsed : (record.response ?? record.error ?? record);
-    article.append(node("pre", typeof response === "string" ? response : JSON.stringify(response, null, 2)));
+    article.append(head);
+    if (record.error) {
+      article.append(node("p", /timeout/i.test(record.error) ? "本题超时，未计分" : record.error));
+      return article;
+    }
+    const parsed = record.parsed || {};
+    if (typeof parsed.answer === "string") {
+      article.append(node("p", parsed.answer));
+      if (Array.isArray(parsed.evidence)) appendList(article, "证据", parsed.evidence);
+      if (Array.isArray(parsed.cannot_confirm)) appendList(article, "判断边界", parsed.cannot_confirm);
+      const detail = node("details");
+      detail.append(node("summary", "完整作答"), node("pre", record.response));
+      article.append(detail);
+    } else {
+      article.append(node("pre", record.response));
+    }
     return article;
   }
   function drawArena(c) {
-    const mixed = [];
-    for (const [model, response] of Object.entries(data.predictions[activeTrack]?.[c.id] ?? {})) {
-      mixed.push(responseCard(modelName(model), data.tracks[activeTrack].label, typeof response === "string" ? {response} : response));
-    }
-    const arena = $("#arena-content");
-    arena.replaceChildren();
-    if (mixed.length) {
-      const grid = node("div", "", "arena-grid");
-      grid.append(...mixed);
-      arena.append(grid);
-    } else arena.append(node("p", "该案例的模型回答将在跑批后显示。", "fineprint"));
+    const answers = data.predictions.pure_vision[c.id];
+    const grid = node("div", "", "arena-grid");
+    const ids = showAll ? ranked.map(row => row.model) : comparison.map(select => select.value);
+    for (const id of ids) grid.append(responseCard(id, answers[id]));
+    $("#arena-content").replaceChildren(grid);
   }
+
+  let zoom = 1;
+  function setZoom(value) {
+    const stage = $(".viewer-stage");
+    const centerX = (stage.scrollLeft + stage.clientWidth / 2) / zoom;
+    const centerY = (stage.scrollTop + stage.clientHeight / 2) / zoom;
+    zoom = Math.max(1, Math.min(4, value));
+    stage.style.setProperty("--zoom", zoom);
+    stage.scrollLeft = centerX * zoom - stage.clientWidth / 2;
+    stage.scrollTop = centerY * zoom - stage.clientHeight / 2;
+    $("#zoom-reset").textContent = zoom * 100 + "%";
+    $("#zoom-out").disabled = zoom === 1;
+    $("#zoom-in").disabled = zoom === 4;
+  }
+  $("#zoom-in").addEventListener("click", () => setZoom(zoom + 0.5));
+  $("#zoom-out").addEventListener("click", () => setZoom(zoom - 0.5));
+  $("#zoom-reset").addEventListener("click", () => setZoom(1));
+  $("#inspect-image").addEventListener("dblclick", () => setZoom(zoom === 1 ? 2 : 1));
+  function navigate(offset) {
+    const index = visible.indexOf(selectedCase) + offset;
+    if (visible[index]) openInspector(visible[index], $("#case-grid").children[index]);
+  }
+  $("#previous").addEventListener("click", () => navigate(-1));
+  $("#next").addEventListener("click", () => navigate(1));
   function openInspector(c, cardButton) {
     stop();
     selectedCase = c;
     opener = cardButton;
+    $("#previous").disabled = visible.indexOf(c) <= 0;
+    $("#next").disabled = visible.indexOf(c) >= visible.length - 1;
+    setZoom(1);
     frame = 0;
     view = "frames";
     $("#inspect-title").textContent = c.title;
@@ -416,11 +489,12 @@
     const notice = $("#media-note");
     notice.replaceChildren();
     if (!c.frames.length) {
-      notice.append("原图未随本次发布公开，可查看题目、参考答案和模型回答。");
+      notice.append("使用内部链接可查看本题图像。");
     } else if (c.credit) {
       notice.append(c.credit.author + " · " + c.credit.note);
       if (c.credit.license_url) notice.append(" ", link(c.credit.license, c.credit.license_url));
     }
+    if (c.mediaNote) notice.append(c.mediaNote);
     if (c.source_url) notice.append(" ", link("原始来源", c.source_url));
     $("#case-viewer").hidden = !c.frames.length;
     $("#inspect-prompt").textContent = c.prompt_question;
@@ -429,6 +503,7 @@
     buildTruth(c);
     drawArena(c);
     $("#viewer-tabs").hidden = !c.strip_image;
+    $("#filmstrip").scrollLeft = 0;
     $("#scrub").max = String(c.frames.length);
     $("#scrub").disabled = c.frames.length < 2;
     play.disabled = c.frames.length < 2;
@@ -439,10 +514,15 @@
       return thumbnail;
     }));
     drawFrame();
-    dialog.showModal();
+    if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
     $("#close-inspect").focus();
   }
+  window.addEventListener("media-ready", () => {
+    setupShowcase();
+    renderCases();
+    if (dialog.open) openInspector(selectedCase, $("#case-grid").children[visible.indexOf(selectedCase)]);
+  });
   $("#close-inspect").addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
   dialog.addEventListener("close", () => { stop(); opener?.focus(); });
@@ -455,7 +535,7 @@
   play.addEventListener("click", () => timer === null ? start() : stop());
   $("#speed").addEventListener("change", () => { if (timer !== null) { stop(); start(); } });
   $("#scrub").addEventListener("input", (event) => { stop(); step(Number(event.target.value) - 1); });
-  viewButtons.forEach((el) => el.addEventListener("click", () => { stop(); view = el.dataset.view; drawFrame(); }));
+  viewButtons.forEach((el) => el.addEventListener("click", () => { stop(); view = el.dataset.view; setZoom(1); drawFrame(); }));
 
   async function copy(text, scope) {
     if (navigator.clipboard?.writeText) {
