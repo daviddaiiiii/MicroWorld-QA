@@ -193,14 +193,6 @@ summary { cursor: pointer; color: var(--accent); font-weight: 650; }
 .guardrail-table th,.guardrail-table td { white-space: normal; vertical-align: top; }
 .guardrail-table tbody th { min-width: 5.8em; }
 
-.case-placeholder {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 4 / 3;
-  background: var(--wash);
-  color: var(--muted);
-  border-bottom: 1px solid var(--line);
-}
 .inspect-layout:has(#case-viewer[hidden]) { grid-template-columns: 1fr; }
 
 /* The image plane stays black so gray levels remain comparable at any zoom. */
@@ -241,24 +233,18 @@ main > section:not(.hero) { padding-top: 3rem; }
 .score-bar { width: 52px; }
 .cell-detail { display: block; font-size: .68rem; color: var(--muted); font-weight: 400; }
 .table-scroll { border-radius: 6px; }
-#access-toggle, #team-lock, .case-nav button, .zoom-controls button, .reset {
+.case-nav button, .zoom-controls button, .reset {
   padding: .35rem .72rem; font-size: .84rem; background: var(--white);
   border: 1px solid var(--line); border-radius: 5px; min-height: 36px;
 }
-#access-toggle { color: var(--accent); border-color: var(--accent); }
-#access-toggle:hover, .case-nav button:hover, .zoom-controls button:hover, .reset:hover {
+.case-nav button:hover, .zoom-controls button:hover, .reset:hover {
   background: var(--wash);
 }
-#access-dialog { width: min(430px, 94vw); padding: 1.4rem; border-radius: 10px; }
-#access-dialog input { width: 100%; margin: .45rem 0 .85rem; padding: .52rem; border: 1px solid var(--line); }
-#access-dialog p, #access-dialog form { margin: .85rem 0; }
-#access-status:empty { display: none; }
 #subtasks button { font-size: .78rem; }
 #subtasks { gap: .35rem; }
 .atlas-controls { border: none; padding: 0; }
 .case-card { border-radius: 7px; }
 .case-card .case-image { aspect-ratio: 16/10; object-fit: contain; background: #101715; }
-.case-placeholder { width: 100%; aspect-ratio: auto; padding: .85rem; font-size: .83rem; text-align: left; }
 .case-meta { padding: .8rem .95rem 1rem; }
 .case-card .pill { padding: 0; background: transparent; color: var(--muted); font-size: .73rem; font-weight: 450; }
 .case-title { line-height: 1.5; }
@@ -295,7 +281,6 @@ main > section:not(.hero) { padding-top: 3rem; }
   .wordmark { font-size: 1.4rem; }
   nav { gap: .5rem .8rem; }
   nav a { font-size: .8rem; }
-  #access-toggle { position: absolute; top: .6rem; right: 1rem; min-height: 30px; padding: .2rem .55rem; }
   .hero { grid-template-columns: minmax(0,1fr); padding-top: 1.7rem; }
   .lede { font-size: .94rem; }
   .kpis { margin: 0; padding: .35rem 0 1rem; }
@@ -320,5 +305,4 @@ main > section:not(.hero) { padding-top: 3rem; }
   #board-table th[scope=row] { min-width: 120px; max-width: 145px; white-space: normal; line-height: 1.4; }
   #board-table .rank { min-width: 1.25rem; }
   .viewer-stage { aspect-ratio: 4/3; }
-  .case-placeholder { font-size: .72rem; padding: .6rem; }
 }

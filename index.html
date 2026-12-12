@@ -7,8 +7,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
   <title>MicroWorld-QA · 显微成像图谱与模型评测</title>
-  <link rel="stylesheet" href="./assets/site.css?v=39a900d5c0">
-  <script src="./assets/bench_data.js"></script>
+  <link rel="stylesheet" href="./assets/site.css?v=65423ab906">
+  <script src="./assets/bench_data.js?v=a0ba7ab507"></script>
 </head>
 <body id="top">
   <header class="site-header">
@@ -17,7 +17,6 @@
       <nav aria-label="主导航">
         <a href="#atlas">案例图谱</a><a href="#leaderboard">模型评测</a>
         <a href="#sources">数据来源</a><a href="#protocol">评测协议</a>
-        <button id="access-toggle" type="button">内部访问</button>
       </nav>
     </div>
   </header>
@@ -68,7 +67,7 @@
 
     <section id="atlas">
       <div class="section-head">
-        <div><h2>案例图谱</h2><p id="atlas-note">50 题均可查看评分与作答。使用内部链接可查看全部图像。</p></div>
+        <div><h2>案例图谱</h2><p id="atlas-note">50 道题，182 张输入帧。选择案例，查看图像、模型回答和评分依据。</p></div>
         <output id="case-count" class="pill" aria-live="polite"></output>
       </div>
       <div class="atlas-controls">
@@ -79,7 +78,7 @@
             <option value="trial">活细胞试测</option><option value="public">公开基准库</option><option value="synthetic">合成负对照</option>
           </select></label>
           <label class="toggle"><input type="checkbox" id="negatives">仅看困难负例</label>
-          <label class="toggle"><input type="checkbox" id="with-images">有图像</label>
+          <label class="toggle"><input type="checkbox" id="multi-frame">仅看多帧</label>
           <button class="reset" id="reset" type="button">重置筛选</button>
           <label class="search"><span class="visually-hidden">搜索案例</span>
             <input type="search" id="case-search" placeholder="搜索案例、模态或来源">
@@ -119,7 +118,7 @@
         </div>
         <div class="command-panel">
           <h3>发布结果</h3>
-          <p>公开版包含 50 道题的问答与评分。团队成员可使用内部链接查看完整图像，案例内保留出处。</p>
+          <p>全部 50 题均附图像、问答和评分。每题标有图像来源。</p>
           <p><a href="https://github.com/daviddaiiiii/MicroWorld-QA/tree/main/results">GitHub 逐题结果</a> · <a href="https://github.com/daviddaiiiii/MicroWorld-QA/blob/main/ATTRIBUTION.md">图像署名与许可</a></p>
         </div>
       </div>
@@ -188,24 +187,6 @@
     </div>
   </dialog>
   <noscript><p class="wrap">启用 JavaScript 后可浏览图谱、模型矩阵和评测详情。</p></noscript>
-  <dialog id="access-dialog" aria-labelledby="access-title">
-    <div class="command-heading">
-      <h3 id="access-title">内部图谱</h3>
-      <button id="close-access" type="button">关闭 ×</button>
-    </div>
-    <form id="access-form">
-      <label for="access-value">内部链接或访问码</label>
-      <input id="access-value" type="password" autocomplete="off" required>
-      <button type="submit" class="primary">加载完整图谱</button>
-    </form>
-    <div id="team-options" hidden>
-      <p>当前页面已解锁全部图像。刷新后需重新打开内部链接。请仅在团队内分享。</p>
-      <button id="team-copy" class="primary" type="button">复制内部链接</button>
-      <button id="team-lock" type="button">锁定图谱</button>
-    </div>
-    <p id="access-status" role="status"></p>
-  </dialog>
-  <script src="./assets/internal.js?v=443a79df04"></script>
-  <script src="./assets/site_app.js?v=6eda6214c5"></script>
+  <script src="./assets/site_app.js?v=b7b84c08cd"></script>
 </body>
 </html>

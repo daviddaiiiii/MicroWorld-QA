@@ -52,8 +52,19 @@
       },
       "frame_count": 6,
       "origin": "trial",
-      "frames": [],
-      "strip_image": null
+      "frames": [
+        "dataset/cases/E1-01/frame_01.jpg",
+        "dataset/cases/E1-01/frame_02.jpg",
+        "dataset/cases/E1-01/frame_03.jpg",
+        "dataset/cases/E1-01/frame_04.jpg",
+        "dataset/cases/E1-01/frame_05.jpg",
+        "dataset/cases/E1-01/frame_06.jpg"
+      ],
+      "strip_image": "dataset/cases/E1-01/strip.jpg",
+      "credit": {
+        "author": "活细胞事件图谱",
+        "note": "从试测视频中抽帧，转为 JPEG，并按时间顺序排列。"
+      }
     },
     {
       "id": "E1-02",
@@ -82,8 +93,19 @@
       },
       "frame_count": 6,
       "origin": "trial",
-      "frames": [],
-      "strip_image": null
+      "frames": [
+        "dataset/cases/E1-02/frame_01.jpg",
+        "dataset/cases/E1-02/frame_02.jpg",
+        "dataset/cases/E1-02/frame_03.jpg",
+        "dataset/cases/E1-02/frame_04.jpg",
+        "dataset/cases/E1-02/frame_05.jpg",
+        "dataset/cases/E1-02/frame_06.jpg"
+      ],
+      "strip_image": "dataset/cases/E1-02/strip.jpg",
+      "credit": {
+        "author": "活细胞事件图谱",
+        "note": "从试测视频中抽帧，转为 JPEG，并按时间顺序排列。"
+      }
     },
     {
       "id": "E1-03",
@@ -112,8 +134,19 @@
       },
       "frame_count": 6,
       "origin": "trial",
-      "frames": [],
-      "strip_image": null
+      "frames": [
+        "dataset/cases/E1-03/frame_01.jpg",
+        "dataset/cases/E1-03/frame_02.jpg",
+        "dataset/cases/E1-03/frame_03.jpg",
+        "dataset/cases/E1-03/frame_04.jpg",
+        "dataset/cases/E1-03/frame_05.jpg",
+        "dataset/cases/E1-03/frame_06.jpg"
+      ],
+      "strip_image": "dataset/cases/E1-03/strip.jpg",
+      "credit": {
+        "author": "活细胞事件图谱",
+        "note": "从试测视频中抽帧，转为 JPEG，并按时间顺序排列。"
+      }
     },
     {
       "id": "E1-04",
@@ -142,8 +175,19 @@
       },
       "frame_count": 6,
       "origin": "trial",
-      "frames": [],
-      "strip_image": null
+      "frames": [
+        "dataset/cases/E1-04/frame_01.jpg",
+        "dataset/cases/E1-04/frame_02.jpg",
+        "dataset/cases/E1-04/frame_03.jpg",
+        "dataset/cases/E1-04/frame_04.jpg",
+        "dataset/cases/E1-04/frame_05.jpg",
+        "dataset/cases/E1-04/frame_06.jpg"
+      ],
+      "strip_image": "dataset/cases/E1-04/strip.jpg",
+      "credit": {
+        "author": "活细胞事件图谱",
+        "note": "从试测视频中抽帧，转为 JPEG，并按时间顺序排列。"
+      }
     },
     {
       "id": "E1-05",
@@ -306,8 +350,19 @@
       },
       "frame_count": 6,
       "origin": "trial",
-      "frames": [],
-      "strip_image": null
+      "frames": [
+        "dataset/cases/E2-01/frame_01.jpg",
+        "dataset/cases/E2-01/frame_02.jpg",
+        "dataset/cases/E2-01/frame_03.jpg",
+        "dataset/cases/E2-01/frame_04.jpg",
+        "dataset/cases/E2-01/frame_05.jpg",
+        "dataset/cases/E2-01/frame_06.jpg"
+      ],
+      "strip_image": "dataset/cases/E2-01/strip.jpg",
+      "credit": {
+        "author": "活细胞事件图谱",
+        "note": "从试测视频中抽帧，转为 JPEG，并按时间顺序排列。"
+      }
     },
     {
       "id": "E2-02",
@@ -474,8 +529,19 @@
       },
       "frame_count": 6,
       "origin": "trial",
-      "frames": [],
-      "strip_image": null
+      "frames": [
+        "dataset/cases/E4-01/frame_01.jpg",
+        "dataset/cases/E4-01/frame_02.jpg",
+        "dataset/cases/E4-01/frame_03.jpg",
+        "dataset/cases/E4-01/frame_04.jpg",
+        "dataset/cases/E4-01/frame_05.jpg",
+        "dataset/cases/E4-01/frame_06.jpg"
+      ],
+      "strip_image": "dataset/cases/E4-01/strip.jpg",
+      "credit": {
+        "author": "活细胞事件图谱",
+        "note": "从试测视频中抽帧，转为 JPEG，并按时间顺序排列。"
+      }
     },
     {
       "id": "E4-02",
@@ -504,8 +570,19 @@
       },
       "frame_count": 6,
       "origin": "trial",
-      "frames": [],
-      "strip_image": null
+      "frames": [
+        "dataset/cases/E4-02/frame_01.jpg",
+        "dataset/cases/E4-02/frame_02.jpg",
+        "dataset/cases/E4-02/frame_03.jpg",
+        "dataset/cases/E4-02/frame_04.jpg",
+        "dataset/cases/E4-02/frame_05.jpg",
+        "dataset/cases/E4-02/frame_06.jpg"
+      ],
+      "strip_image": "dataset/cases/E4-02/strip.jpg",
+      "credit": {
+        "author": "活细胞事件图谱",
+        "note": "从试测视频中抽帧，转为 JPEG，并按时间顺序排列。"
+      }
     },
     {
       "id": "E4-03",
@@ -534,8 +611,19 @@
       },
       "frame_count": 6,
       "origin": "trial",
-      "frames": [],
-      "strip_image": null
+      "frames": [
+        "dataset/cases/E4-03/frame_01.jpg",
+        "dataset/cases/E4-03/frame_02.jpg",
+        "dataset/cases/E4-03/frame_03.jpg",
+        "dataset/cases/E4-03/frame_04.jpg",
+        "dataset/cases/E4-03/frame_05.jpg",
+        "dataset/cases/E4-03/frame_06.jpg"
+      ],
+      "strip_image": "dataset/cases/E4-03/strip.jpg",
+      "credit": {
+        "author": "活细胞事件图谱",
+        "note": "从试测视频中抽帧，转为 JPEG，并按时间顺序排列。"
+      }
     },
     {
       "id": "E4-04",
@@ -564,8 +652,19 @@
       },
       "frame_count": 6,
       "origin": "trial",
-      "frames": [],
-      "strip_image": null
+      "frames": [
+        "dataset/cases/E4-04/frame_01.jpg",
+        "dataset/cases/E4-04/frame_02.jpg",
+        "dataset/cases/E4-04/frame_03.jpg",
+        "dataset/cases/E4-04/frame_04.jpg",
+        "dataset/cases/E4-04/frame_05.jpg",
+        "dataset/cases/E4-04/frame_06.jpg"
+      ],
+      "strip_image": "dataset/cases/E4-04/strip.jpg",
+      "credit": {
+        "author": "活细胞事件图谱",
+        "note": "从试测视频中抽帧，转为 JPEG，并按时间顺序排列。"
+      }
     },
     {
       "id": "E4-05",
@@ -594,8 +693,19 @@
       },
       "frame_count": 6,
       "origin": "trial",
-      "frames": [],
-      "strip_image": null
+      "frames": [
+        "dataset/cases/E4-05/frame_01.jpg",
+        "dataset/cases/E4-05/frame_02.jpg",
+        "dataset/cases/E4-05/frame_03.jpg",
+        "dataset/cases/E4-05/frame_04.jpg",
+        "dataset/cases/E4-05/frame_05.jpg",
+        "dataset/cases/E4-05/frame_06.jpg"
+      ],
+      "strip_image": "dataset/cases/E4-05/strip.jpg",
+      "credit": {
+        "author": "活细胞事件图谱",
+        "note": "从试测视频中抽帧，转为 JPEG，并按时间顺序排列。"
+      }
     },
     {
       "id": "E4-06",
@@ -624,8 +734,19 @@
       },
       "frame_count": 6,
       "origin": "trial",
-      "frames": [],
-      "strip_image": null
+      "frames": [
+        "dataset/cases/E4-06/frame_01.jpg",
+        "dataset/cases/E4-06/frame_02.jpg",
+        "dataset/cases/E4-06/frame_03.jpg",
+        "dataset/cases/E4-06/frame_04.jpg",
+        "dataset/cases/E4-06/frame_05.jpg",
+        "dataset/cases/E4-06/frame_06.jpg"
+      ],
+      "strip_image": "dataset/cases/E4-06/strip.jpg",
+      "credit": {
+        "author": "活细胞事件图谱",
+        "note": "从试测视频中抽帧，转为 JPEG，并按时间顺序排列。"
+      }
     },
     {
       "id": "S1-01",
@@ -656,8 +777,19 @@
       },
       "frame_count": 6,
       "origin": "public",
-      "frames": [],
-      "strip_image": null
+      "frames": [
+        "dataset/cases/S1-01/frame_01.jpg",
+        "dataset/cases/S1-01/frame_02.jpg",
+        "dataset/cases/S1-01/frame_03.jpg",
+        "dataset/cases/S1-01/frame_04.jpg",
+        "dataset/cases/S1-01/frame_05.jpg",
+        "dataset/cases/S1-01/frame_06.jpg"
+      ],
+      "strip_image": "dataset/cases/S1-01/strip.jpg",
+      "credit": {
+        "author": "BBBC006 · Ljosa 等",
+        "note": "Broad BBBC。按数据页示例格式引用。每组以同一强度区间显示原始 Z 面。"
+      }
     },
     {
       "id": "S1-02",
@@ -688,8 +820,18 @@
       },
       "frame_count": 5,
       "origin": "public",
-      "frames": [],
-      "strip_image": null
+      "frames": [
+        "dataset/cases/S1-02/frame_01.jpg",
+        "dataset/cases/S1-02/frame_02.jpg",
+        "dataset/cases/S1-02/frame_03.jpg",
+        "dataset/cases/S1-02/frame_04.jpg",
+        "dataset/cases/S1-02/frame_05.jpg"
+      ],
+      "strip_image": "dataset/cases/S1-02/strip.jpg",
+      "credit": {
+        "author": "BBBC006 · Ljosa 等",
+        "note": "Broad BBBC。按数据页示例格式引用。每组以同一强度区间显示原始 Z 面。"
+      }
     },
     {
       "id": "S1-03",
@@ -720,8 +862,20 @@
       },
       "frame_count": 7,
       "origin": "public",
-      "frames": [],
-      "strip_image": null
+      "frames": [
+        "dataset/cases/S1-03/frame_01.jpg",
+        "dataset/cases/S1-03/frame_02.jpg",
+        "dataset/cases/S1-03/frame_03.jpg",
+        "dataset/cases/S1-03/frame_04.jpg",
+        "dataset/cases/S1-03/frame_05.jpg",
+        "dataset/cases/S1-03/frame_06.jpg",
+        "dataset/cases/S1-03/frame_07.jpg"
+      ],
+      "strip_image": "dataset/cases/S1-03/strip.jpg",
+      "credit": {
+        "author": "BBBC006 · Ljosa 等",
+        "note": "Broad BBBC。按数据页示例格式引用。每组以同一强度区间显示原始 Z 面。"
+      }
     },
     {
       "id": "S1-04",
@@ -752,8 +906,19 @@
       },
       "frame_count": 6,
       "origin": "public",
-      "frames": [],
-      "strip_image": null
+      "frames": [
+        "dataset/cases/S1-04/frame_01.jpg",
+        "dataset/cases/S1-04/frame_02.jpg",
+        "dataset/cases/S1-04/frame_03.jpg",
+        "dataset/cases/S1-04/frame_04.jpg",
+        "dataset/cases/S1-04/frame_05.jpg",
+        "dataset/cases/S1-04/frame_06.jpg"
+      ],
+      "strip_image": "dataset/cases/S1-04/strip.jpg",
+      "credit": {
+        "author": "BBBC006 · Ljosa 等",
+        "note": "Broad BBBC。按数据页示例格式引用。每组以同一强度区间显示原始 Z 面。"
+      }
     },
     {
       "id": "S1-101",
@@ -792,8 +957,20 @@
       },
       "frame_count": 7,
       "origin": "mt",
-      "frames": [],
-      "strip_image": null
+      "frames": [
+        "dataset/mt_live/slide01/zstack_01_dz-900.jpg",
+        "dataset/mt_live/slide01/zstack_02_dz-500.jpg",
+        "dataset/mt_live/slide01/zstack_03_dz-220.jpg",
+        "dataset/mt_live/slide01/zstack_04_dz+0.jpg",
+        "dataset/mt_live/slide01/zstack_05_dz+220.jpg",
+        "dataset/mt_live/slide01/zstack_06_dz+500.jpg",
+        "dataset/mt_live/slide01/zstack_07_dz+900.jpg"
+      ],
+      "strip_image": "dataset/mt_live/slide01/web/zstack_strip.jpg",
+      "credit": {
+        "author": "OpenFlexure 显微镜实拍",
+        "note": "实验室采集的显微图像或其分析结果，转为 JPEG。"
+      }
     },
     {
       "id": "S2-101",
@@ -825,8 +1002,18 @@
       },
       "frame_count": 5,
       "origin": "mt",
-      "frames": [],
-      "strip_image": null
+      "frames": [
+        "dataset/mt_live/slide01/exposure_01_severe_under.jpg",
+        "dataset/mt_live/slide01/exposure_02_mild_under.jpg",
+        "dataset/mt_live/slide01/exposure_03_optimal.jpg",
+        "dataset/mt_live/slide01/exposure_04_mild_over.jpg",
+        "dataset/mt_live/slide01/exposure_05_severe_over.jpg"
+      ],
+      "strip_image": "dataset/mt_live/slide01/web/exposure_strip.jpg",
+      "credit": {
+        "author": "OpenFlexure 显微镜实拍",
+        "note": "实验室采集的显微图像或其分析结果，转为 JPEG。"
+      }
     },
     {
       "id": "S3-101",
@@ -879,8 +1066,16 @@
       },
       "frame_count": 3,
       "origin": "mt",
-      "frames": [],
-      "strip_image": null
+      "frames": [
+        "dataset/mt_live/slide01/shift_01_origin.jpg",
+        "dataset/mt_live/slide01/shift_02_shift_pos_xy.jpg",
+        "dataset/mt_live/slide01/shift_03_shift_neg_x.jpg"
+      ],
+      "strip_image": "dataset/mt_live/slide01/web/shift_strip.jpg",
+      "credit": {
+        "author": "OpenFlexure 显微镜实拍",
+        "note": "实验室采集的显微图像或其分析结果，转为 JPEG。"
+      }
     },
     {
       "id": "S3-101b",
@@ -942,8 +1137,22 @@
       },
       "frame_count": 9,
       "origin": "mt",
-      "frames": [],
-      "strip_image": null
+      "frames": [
+        "dataset/mt_live/slide01/nav_r0_c0.jpg",
+        "dataset/mt_live/slide01/nav_r0_c1.jpg",
+        "dataset/mt_live/slide01/nav_r0_c2.jpg",
+        "dataset/mt_live/slide01/nav_r1_c0.jpg",
+        "dataset/mt_live/slide01/nav_r1_c1.jpg",
+        "dataset/mt_live/slide01/nav_r1_c2.jpg",
+        "dataset/mt_live/slide01/nav_r2_c0.jpg",
+        "dataset/mt_live/slide01/nav_r2_c1.jpg",
+        "dataset/mt_live/slide01/nav_r2_c2.jpg"
+      ],
+      "strip_image": "dataset/mt_live/slide01/web/nav_grid_strip.jpg",
+      "credit": {
+        "author": "OpenFlexure 显微镜实拍",
+        "note": "实验室采集的显微图像或其分析结果，转为 JPEG。"
+      }
     },
     {
       "id": "S4-101",
@@ -984,8 +1193,15 @@
       },
       "frame_count": 2,
       "origin": "mt",
-      "frames": [],
-      "strip_image": null
+      "frames": [
+        "dataset/mt_live/slide01/hq_samples/hq_stitched_mosaic.jpg",
+        "dataset/mt_live/slide01/hq_samples/hq_closeup.jpg"
+      ],
+      "strip_image": null,
+      "credit": {
+        "author": "OpenFlexure 显微镜实拍",
+        "note": "实验室采集的显微图像或其分析结果，转为 JPEG。"
+      }
     },
     {
       "id": "D1-01",
@@ -1014,8 +1230,15 @@
       },
       "frame_count": 2,
       "origin": "public",
-      "frames": [],
-      "strip_image": null
+      "frames": [
+        "dataset/cases/D1-01/frame_01.jpg",
+        "dataset/cases/D1-01/frame_02.jpg"
+      ],
+      "strip_image": null,
+      "credit": {
+        "author": "BBBC006 · Ljosa 等",
+        "note": "Broad BBBC，按数据页引用。两张为同一视野同一 Z 的两通道。"
+      }
     },
     {
       "id": "D2-01",
@@ -1152,8 +1375,14 @@
       },
       "frame_count": 1,
       "origin": "public",
-      "frames": [],
-      "strip_image": null
+      "frames": [
+        "dataset/cases/D2-03/frame_01.jpg"
+      ],
+      "strip_image": null,
+      "credit": {
+        "author": "GlaS · Warwick-QU",
+        "note": "腺体组织切片的局部裁剪图，转为 JPEG。"
+      }
     },
     {
       "id": "D2-04",
@@ -1200,8 +1429,14 @@
       },
       "frame_count": 1,
       "origin": "public",
-      "frames": [],
-      "strip_image": null
+      "frames": [
+        "dataset/cases/D2-04/frame_01.jpg"
+      ],
+      "strip_image": null,
+      "credit": {
+        "author": "GlaS · Warwick-QU",
+        "note": "腺体组织切片的局部裁剪图，转为 JPEG。"
+      }
     },
     {
       "id": "D2-05",
@@ -1496,8 +1731,14 @@
       },
       "frame_count": 1,
       "origin": "mt",
-      "frames": [],
-      "strip_image": null
+      "frames": [
+        "dataset/mt_live/slide01/hq_samples/hq_closeup.jpg"
+      ],
+      "strip_image": null,
+      "credit": {
+        "author": "OpenFlexure 显微镜实拍",
+        "note": "实验室采集的显微图像或其分析结果，转为 JPEG。"
+      }
     },
     {
       "id": "D3-01",
@@ -1538,8 +1779,14 @@
       },
       "frame_count": 1,
       "origin": "public",
-      "frames": [],
-      "strip_image": null
+      "frames": [
+        "dataset/cases/D3-01/frame_01.jpg"
+      ],
+      "strip_image": null,
+      "credit": {
+        "author": "PanNuke · fold 3",
+        "note": "基于组织图像和实例标注制作裁剪图、核计数或分割质检示例。"
+      }
     },
     {
       "id": "D3-02",
@@ -1580,8 +1827,14 @@
       },
       "frame_count": 1,
       "origin": "public",
-      "frames": [],
-      "strip_image": null
+      "frames": [
+        "dataset/cases/D3-02/frame_01.jpg"
+      ],
+      "strip_image": null,
+      "credit": {
+        "author": "PanNuke · fold 3",
+        "note": "基于组织图像和实例标注制作裁剪图、核计数或分割质检示例。"
+      }
     },
     {
       "id": "D3-03",
@@ -1622,8 +1875,14 @@
       },
       "frame_count": 1,
       "origin": "public",
-      "frames": [],
-      "strip_image": null
+      "frames": [
+        "dataset/cases/D3-03/frame_01.jpg"
+      ],
+      "strip_image": null,
+      "credit": {
+        "author": "PanNuke · fold 3",
+        "note": "基于组织图像和实例标注制作裁剪图、核计数或分割质检示例。"
+      }
     },
     {
       "id": "D3-04",
@@ -1657,8 +1916,14 @@
       },
       "frame_count": 1,
       "origin": "public",
-      "frames": [],
-      "strip_image": null
+      "frames": [
+        "dataset/cases/D3-04/frame_01.jpg"
+      ],
+      "strip_image": null,
+      "credit": {
+        "author": "BBBC006 · Ljosa 等",
+        "note": "引用 BBBC006。参考值来自作者自动标注 CSV。"
+      }
     },
     {
       "id": "D3-05",
@@ -1692,8 +1957,14 @@
       },
       "frame_count": 1,
       "origin": "public",
-      "frames": [],
-      "strip_image": null
+      "frames": [
+        "dataset/cases/D3-05/frame_01.jpg"
+      ],
+      "strip_image": null,
+      "credit": {
+        "author": "BBBC006 · Ljosa 等",
+        "note": "引用 BBBC006。参考值来自作者自动标注 CSV。"
+      }
     },
     {
       "id": "D4-01",
@@ -1723,8 +1994,15 @@
       },
       "frame_count": 2,
       "origin": "public",
-      "frames": [],
-      "strip_image": null
+      "frames": [
+        "dataset/cases/D4-01/frame_01.jpg",
+        "dataset/cases/D4-01/frame_02.jpg"
+      ],
+      "strip_image": null,
+      "credit": {
+        "author": "BBBC021 · Caie 等、Ljosa 等",
+        "note": "Broad BBBC 官方示例图，按数据页引用。"
+      }
     },
     {
       "id": "D4-02",
@@ -1754,8 +2032,15 @@
       },
       "frame_count": 2,
       "origin": "public",
-      "frames": [],
-      "strip_image": null
+      "frames": [
+        "dataset/cases/D4-02/frame_01.jpg",
+        "dataset/cases/D4-02/frame_02.jpg"
+      ],
+      "strip_image": null,
+      "credit": {
+        "author": "BBBC021 · Caie 等、Ljosa 等",
+        "note": "Broad BBBC 官方示例图，按数据页引用。"
+      }
     },
     {
       "id": "D4-03",
@@ -1785,8 +2070,15 @@
       },
       "frame_count": 2,
       "origin": "public",
-      "frames": [],
-      "strip_image": null
+      "frames": [
+        "dataset/cases/D4-03/frame_01.jpg",
+        "dataset/cases/D4-03/frame_02.jpg"
+      ],
+      "strip_image": null,
+      "credit": {
+        "author": "BBBC021 · Caie 等、Ljosa 等",
+        "note": "Broad BBBC 官方示例图，按数据页引用。"
+      }
     },
     {
       "id": "D5-01",
@@ -1815,7 +2107,8 @@
           231,
           236
         ],
-        "proposed_instance_count": 20
+        "proposed_instance_count": 20,
+        "reference_overlay": "dataset/cases/D5-01/reference.jpg"
       },
       "rubric": {
         "给出与参考一致的判断": 2,
@@ -1824,8 +2117,15 @@
       },
       "frame_count": 2,
       "origin": "public",
-      "frames": [],
-      "strip_image": null
+      "frames": [
+        "dataset/cases/D5-01/frame_01.jpg",
+        "dataset/cases/D5-01/frame_02.jpg"
+      ],
+      "strip_image": null,
+      "credit": {
+        "author": "PanNuke · fold 3",
+        "note": "基于组织图像和实例标注制作裁剪图、核计数或分割质检示例。"
+      }
     },
     {
       "id": "D5-02",
@@ -1853,7 +2153,8 @@
           17,
           47
         ],
-        "proposed_instance_count": 26
+        "proposed_instance_count": 26,
+        "reference_overlay": "dataset/cases/D5-02/reference.jpg"
       },
       "rubric": {
         "给出与参考一致的判断": 2,
@@ -1862,8 +2163,15 @@
       },
       "frame_count": 2,
       "origin": "public",
-      "frames": [],
-      "strip_image": null
+      "frames": [
+        "dataset/cases/D5-02/frame_01.jpg",
+        "dataset/cases/D5-02/frame_02.jpg"
+      ],
+      "strip_image": null,
+      "credit": {
+        "author": "PanNuke · fold 3",
+        "note": "基于组织图像和实例标注制作裁剪图、核计数或分割质检示例。"
+      }
     },
     {
       "id": "D5-03",
@@ -1966,8 +2274,14 @@
       },
       "frame_count": 1,
       "origin": "mt",
-      "frames": [],
-      "strip_image": null
+      "frames": [
+        "dataset/mt_live/slide01/hq_samples/hq_seg_overlay.jpg"
+      ],
+      "strip_image": null,
+      "credit": {
+        "author": "OpenFlexure 显微镜实拍",
+        "note": "实验室采集的显微图像或其分析结果，转为 JPEG。"
+      }
     }
   ],
   "counts": {

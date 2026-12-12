@@ -1,5 +1,7 @@
 "use strict";
 (() => {
+  // Discard fragments from bookmarks made before the gallery became public.
+  if (location.hash.startsWith("#access=")) history.replaceState(null, "", location.pathname + location.search);
   const data = window.__MICROWORLD_BENCH__;
   const $ = (selector) => document.querySelector(selector);
   const node = (tag, text = "", className = "") => {
@@ -15,8 +17,7 @@
     return el;
   };
   const setPressed = (el, active) => el.setAttribute("aria-pressed", String(active));
-  const localPath = path => window.microscopyMedia.get(path) ||
-    "./" + path.split("/").map(encodeURIComponent).join("/");
+  const localPath = path => "./" + path.split("/").map(encodeURIComponent).join("/");
   const image = (path, alt, className = "") => {
     const el = node("img", "", className);
     el.src = localPath(path);
@@ -248,10 +249,7 @@
     const el = button("", () => openInspector(c, el));
     el.className = "case-card";
     el.setAttribute("aria-label", c.id + " " + c.title);
-    const thumbnail = c.frames[0];
-    el.append(thumbnail
-      ? image(thumbnail, c.title + " 缩略图", "case-image")
-      : node("span", "内部图像 · 查看问答", "case-placeholder"));
+    el.append(image(c.frames[0], c.title + " 缩略图", "case-image"));
     const meta = node("span", "", "case-meta");
     const badges = node("span", "", "case-badges");
     badges.append(node("span", c.id, "case-id"), pill(shortNames[c.pillar] + " · " + c.subtask));
@@ -268,7 +266,7 @@
     const o = $("#origin").value;
     const terms = $("#case-search").value.toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
     visible = cases.filter((c) => {
-      if ($("#with-images").checked && !c.frames.length) return false;
+      if ($("#multi-frame").checked && c.frames.length < 2) return false;
       if (activePillar && activePillar !== c.pillar) return false;
       if (activeSubtask && activeSubtask !== c.subtask) return false;
       if (o && o !== origin(c)) return false;
@@ -284,12 +282,12 @@
   $("#reset").addEventListener("click", () => {
     activePillar = activeSubtask = "";
     $("#origin").value = $("#case-search").value = "";
-    $("#negatives").checked = $("#with-images").checked = false;
+    $("#negatives").checked = $("#multi-frame").checked = false;
     renderPillars();
     renderSubtasks();
     renderCases();
   });
-  for (const id of ["origin", "negatives", "case-search", "with-images"]) $("#" + id).addEventListener("input", renderCases);
+  for (const id of ["origin", "negatives", "case-search", "multi-frame"]) $("#" + id).addEventListener("input", renderCases);
   renderPillars();
   renderSubtasks();
   renderCases();
@@ -488,13 +486,10 @@
     $("#inspect-meta").textContent = [c.id, names[c.pillar], c.modality, c.source_name].join(" / ");
     const notice = $("#media-note");
     notice.replaceChildren();
-    if (!c.frames.length) {
-      notice.append("使用内部链接可查看本题图像。");
-    } else if (c.credit) {
+    if (c.credit) {
       notice.append(c.credit.author + " · " + c.credit.note);
       if (c.credit.license_url) notice.append(" ", link(c.credit.license, c.credit.license_url));
     }
-    if (c.mediaNote) notice.append(c.mediaNote);
     if (c.source_url) notice.append(" ", link("原始来源", c.source_url));
     $("#case-viewer").hidden = !c.frames.length;
     $("#inspect-prompt").textContent = c.prompt_question;
@@ -518,11 +513,6 @@
     dialog.scrollTop = 0;
     $("#close-inspect").focus();
   }
-  window.addEventListener("media-ready", () => {
-    setupShowcase();
-    renderCases();
-    if (dialog.open) openInspector(selectedCase, $("#case-grid").children[visible.indexOf(selectedCase)]);
-  });
   $("#close-inspect").addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", (event) => { if (event.target === dialog) dialog.close(); });
   dialog.addEventListener("close", () => { stop(); opener?.focus(); });

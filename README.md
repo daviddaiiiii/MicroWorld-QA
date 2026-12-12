@@ -14,6 +14,6 @@ MicroWorld-QA 是 [OpenMHS](https://github.com/daviddaiiiii/OpenMHS) 显微视�
 
 - [题库 manifest](dataset/manifest.json) 含 50 道题的提示词、参考答案、评分细则和公开图像索引。
 - [逐题 JSON](results/predictions/pure_vision/) 按模型提供原作答、评分、可观测耗时及缺测状态。逐题质量分和裁判分使用 0–1，榜单质量分使用 0–100。
-- 15 道题提供公开图像，另外 35 道题的素材已加密。团队成员可用内部链接在浏览器内解锁完整图谱，查看 182 张输入帧、25 张拼图与 2 张分割参考图。第三方公开媒体沿用各自的来源许可，见 [署名与变更说明](ATTRIBUTION.md)。站点代码沿用 [OpenMHS 的 GPL-3.0](LICENSE)。
+- 全部 50 道题均可直接查看图像，包括 182 张输入帧、25 张拼图和 2 张分割参考图。第三方素材的使用和再分发遵循各自的许可，来源及处理方式见[图像署名](ATTRIBUTION.md)。站点代码沿用 [OpenMHS 的 GPL-3.0](LICENSE)。
 
-下载仓库后直接打开 index.html 可浏览公开内容。内部图像通过 HTTPS 加载，密钥仅在当前页面使用。GitHub Pages 从 main 分支的根目录发布静态文件。
+下载仓库后直接打开 index.html 即可离线浏览完整图谱。GitHub Pages 从 main 分支的根目录发布静态文件。
