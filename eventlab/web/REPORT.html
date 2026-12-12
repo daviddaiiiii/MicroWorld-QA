@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EventLab · 采集与数据说明</title>
+<style>body{max-width:780px;margin:2em auto;padding:0 5%;color:#142e29;background:#fafbf8;font:16px/1.8 system-ui}h1,h2{line-height:1.35}h2{margin-top:1.4em}a{color:#007665}p{overflow-wrap:anywhere}</style>
+<nav><a href="../">← 调度台</a>　<a href="../#library">事件库</a>　<a href="../results/catalog.csv">下载清单</a></nav>
+<h1>如何读懂一次触发</h1>
+<p>在图像上点按目标，选择放大倍数、曝光和相对照明，设置决策延迟，再触发采集。点击结果缩略图可保存模拟裁剪。记录和校订只在当前浏览器中保存。回放允许暂停、回看与揭示参考窗，适合教学演练。</p>
+<h2>错过三秒会怎样？</h2><p>在<a href="../#logs">轨迹与训练</a>中点“定位到这次决策”。在同一时点先后尝试 0 和 3000 ms 延迟，观察能取到的帧。时间依据原始记录，截止点由演练设定。最邻近均值策略只复盘同一条记录，用前 12 个间隔学习、后 5 个验证。前后段可能相关，不能推断跨样本泛化。</p>
+<h2>参数与边界</h2>
+<p>巡视视野按 160 × 120 µm、20× 起算。移台时间按距离和速度计算，非零位移另加 80 ms。切换到 40× 或 60× 分别增加 1.8 或 2.6 秒。每层加 10 ms 读出，调度时钟计入决策延迟，随后选取满足时限的下一张已有图像。不会合成缺失的时间点。</p>
+<p>物镜仅模拟视野裁切。剂量为照明比例、曝光毫秒、层数与帧数的乘积，演练预算 120，单层照明曝光积范围 5–65。均为模拟值，不用于真机操作。演练通过只代表满足时间、目标位置与预算等条件。参考窗口和目标中心未经独立复核。</p>
+<h2>样本来源和处理</h2>
+<p>本页提供 35 类事件、37 个样本，包括 35 段 PLOS 补充视频及两组多维数据。已抽帧、缩放、转为 WebP。部分视频含箭头、拼版或轨迹，不能当作盲测。时基标为“假设”或“估算”的样本不能用来评价真实时延。原始数据以来源链接为准，网页预览不用于定量测量。</p>
+<p><a href="../#s2">果蝇 S2</a> 来自 Eric Griffis 提供的 <a href="https://imagej.net/images/mitosis.tif">ImageJ 示例</a>。51 个时间点，5 个焦层，2 个通道。各时点按通道拉伸显示。采样周期为演练假设。</p>
+<p><a href="../#eda">iSIM 线粒体</a> 来源于 Mahečić 等的 <a href="https://doi.org/10.1038/s41592-022-01589-x">事件驱动显微成像研究</a>和 <a href="https://zenodo.org/records/5548355">Zenodo 数据集</a>，按 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 署名。选取 band_10 的 28–63 帧调节显示范围、交替曝光配对、伪彩叠加及裁剪。两路曝光有时间差。神经网络响应只用作调度线索。</p>
+<p>论文视频的作者和许可见各样本下的核查页。公开版的线虫早胚案例采用 <a href="https://doi.org/10.1371/journal.pbio.1000088">PLOS Biology 的两段示范视频</a>。如需另行研究原始线虫三维谱系，请前往 <a href="https://celltrackingchallenge.net/3d-datasets/">Cell Tracking Challenge 官方数据入口</a>并遵循<a href="https://celltrackingchallenge.net/datasets/">使用条件</a>。</p>
+<h2>视频来源索引</h2><div id="links"></div><script src="data.js"></script><script>for(const row of LAB.filter(r=>r.id.startsWith('m'))){const a=document.createElement('a');a.textContent=row.title+' · '+row.bio;a.href='../evidence/'+row.id+'.html';document.getElementById('links').append(a,document.createElement('br'))}</script></html>

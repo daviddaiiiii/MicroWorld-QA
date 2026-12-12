@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EventLab · 显微事件调度台</title><link rel="stylesheet" href="web/style.css"></head>
+<body>
+<header><div class="wrap head"><strong><svg width="31" height="31" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="4" fill="currentColor"/><path d="M16 0v9m0 14v9M0 16h9m14 0h9"/></svg>EventLab</strong><nav><button data-page="lab" class="on">调度台</button><button data-page="library">事件库</button><button data-page="logs">轨迹与训练</button></nav><a class="return" href="../">返回 QA ↗</a></div></header>
+<main class="wrap">
+<section id="lab">
+<div class="headline"><div><div class="eyebrow" id="category"></div><h1 id="title"></h1><div id="detail"></div></div><div class="actions"><button id="prev" aria-label="上一样本">←</button><select id="cases" aria-label="事件样本"></select><button id="next" aria-label="下一样本">→</button></div></div>
+<div class="work">
+<div>
+<article class="scope">
+<div class="bar"><span id="fmt"></span><span id="clock"></span></div>
+<div id="stage"><button id="loading" hidden>加载中…</button><div id="plane"><img id="img" alt="显微观测帧" draggable="false"><div id="focus"></div></div></div>
+<div class="bar"><span id="pixel"></span><div><select id="z" aria-label="焦面"></select> <select id="ch" aria-label="通道"></select></div></div>
+<div class="track"><div id="interval"></div><input type="range" min="0" value="0" id="time" aria-label="时间轴"></div>
+<div class="bar"><div class="actions"><button id="back">‹</button><button id="play">▶ 播放</button><button id="forth">›</button><select id="speed" aria-label="回放速度"><option value="1">1×</option><option value="3">3×</option><option value="0.3">0.3×</option></select></div><span id="frame"></span><label><input type="checkbox" id="reveal"> 参考窗</label></div>
+</article>
+<div class="foot" id="clue"></div>
+<div id="timing" hidden><b>原始曝光时序</b><p>每条竖线代表一组交替曝光。点选竖线跳转到对应观测。</p><div id="ruler"></div><small>0 s　　　慢扫约 5 s / 对　　→　　密集采集约 0.26 s / 对　　　32.86 s</small></div>
+</div>
+<article class="panel">
+<div class="pair"><h2>采集策略</h2><button id="reset">重置</button></div>
+<p>点按画面定位。以下为虚拟工况，不连接硬件。</p>
+<div class="pair"><label>目标物镜<select id="mag"><option value="1">20× · 保持</option><option value="2" selected>40× · 切换</option><option value="3">60× · 切换</option></select></label><label>采集平面<select id="layers"></select></label></div>
+<div id="sliders"></div>
+<div class="pair"><label>连续采集<select id="burst"><option>1</option><option selected>2</option><option>3</option></select></label><label>策略延迟 (ms)<input id="lag" inputmode="numeric" type="number" value="250" min="0" max="600000" step="50"></label></div>
+<div id="cost"></div>
+<button class="primary" id="shoot">触发采集</button>
+<div id="feedback" role="status">回放使用抽样帧。每次触发后，时钟推进至下一可用观测。</div>
+</article>
+</div>
+<article class="evidence"><div><h2>样本与设备</h2><div id="source"></div></div><div><h2>模拟边界</h2><p>时间轴以样本时间为准，播放速度仅用于浏览。物镜切换模拟视野裁切，照明用相对亮度和剂量近似。未拍到的时间点不插值。视频没有原始纵深或光功率信息。</p><details><summary>校订演练窗与目标</summary><p>将青框中心用作新目标。帧号从 1 开始，修改仅保存在本机。</p><div class="pair"><label>起始帧<input type="number" id="lo"></label><label>截止帧<input type="number" id="hi"></label></div><div class="actions"><button id="save">采用当前目标</button><button id="undo">恢复原记录</button></div></details></div></article>
+</section>
+<section id="library" hidden><div class="headline"><div><div class="eyebrow">MICROWORLD / COLLECTION</div><h1>事件库</h1><p id="counts"></p></div><a href="results/catalog.csv" download>下载来源清单 ↓</a></div><div class="filters"><input type="search" id="search" placeholder="搜索事件、设备或物种"><select id="group" aria-label="过程"></select><select id="kind" aria-label="数据层级"></select><span id="count"></span></div><div id="cards"></div></section>
+<section id="logs" hidden><div class="headline"><div><div class="eyebrow">MICROWORLD / POLICY</div><h1>轨迹与训练</h1></div><div class="actions"><button id="export">导出操作 JSONL</button><button id="labels">导出校订 JSON</button></div></div>
+<article class="evidence"><div><h2>轻量策略 · 预测采样速度</h2><p id="experiment"></p><div id="stats"></div><p>用当前 iSIM 响应峰值预测下一组曝光是否在 1 秒内到来。前 12 段拟合，后 5 段检查。只演示单条记录的调度模仿，不能说明生物事件识别准确率。</p></div><div><h2>后 5 段 · 预测与实际</h2><div id="test"></div><div class="links"><a href="results/teacher.jsonl" download>观测记录</a> <a href="results/student.jsonl" download>预测结果</a> <a href="results/policy.json" download>模型参数</a> <a href="web/REPORT.html">实验说明</a></div></div></article>
+<article class="evidence"><div><h2>同一动作，多等三秒会怎样？</h2><p>在 iSIM 的真实时间戳上，帧差控制器于 25.00 s 触发。40× 裁切、相对照明 30%、单层 50 ms 均相同。演练窗止于 27.34 s，时间覆盖不等于分裂识别。</p><button id="example">定位到这次决策</button></div><div id="delay"><a href="results/motion/eda_14.png"><img loading="lazy" src="results/motion/eda_14.png" alt="低延迟下的模拟采集">27.34 s · 窗内</a><a href="results/slow/eda_16.png"><img loading="lazy" src="results/slow/eda_16.png" alt="增加三秒延迟后的模拟采集">32.60 s · 超时</a></div></article>
+<h2>本设备采集记录</h2><p>记录包括失败、参数、预算和参考窗是否可见。演练分数不用于宣称识别率。</p><div id="history"></div>
+</section>
+<footer>MicroWorld　 /　 EventLab　 ·　 数据与策略原型　　<a href="web/REPORT.html">来源与方法</a></footer>
+</main>
+<script src="web/data.js"></script><script src="web/pilot.js"></script><script src="web/frames.js"></script><script src="web/app.js"></script>
+</body></html>

@@ -1,0 +1,1 @@
+window.PILOT={"means": [77.582, 79.45428571428572], "actions": [{"t": 12, "peak": 92.41, "fast": 1, "gap": 0.2603, "pred": 1}, {"t": 13, "peak": 62.23, "fast": 1, "gap": 0.2593, "pred": 0}, {"t": 14, "peak": 60.63, "fast": 1, "gap": 0.2603, "pred": 0}, {"t": 15, "peak": 95.44, "fast": 0, "gap": 4.9997, "pred": 1}, {"t": 16, "peak": 90.81, "fast": 1, "gap": 0.2603, "pred": 1}]};

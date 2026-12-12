@@ -17,3 +17,7 @@ MicroWorld-QA 是 [OpenMHS](https://github.com/daviddaiiiii/OpenMHS) 显微视�
 - 全部 50 道题均可直接查看图像，包括 182 张输入帧、25 张拼图和 2 张分割参考图。第三方素材的使用和再分发遵循各自的许可，来源及处理方式见[图像署名](ATTRIBUTION.md)。站点代码沿用 [OpenMHS 的 GPL-3.0](LICENSE)。
 
 下载仓库后直接打开 index.html 即可离线浏览完整图谱。GitHub Pages 从 main 分支的根目录发布静态文件。
+
+## EventLab 显微事件调度台
+
+[在手机或电脑上回放 35 类事件](https://daviddaiiiii.github.io/MicroWorld-QA/eventlab/) · [来源与模拟说明](eventlab/web/REPORT.html) · [样本索引](eventlab/results/catalog.csv)。回放预览按视图分块加载。所有调度均为模拟，操作记录与校订仅保存于当前浏览器。

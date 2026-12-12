@@ -60,3 +60,7 @@
 - D5-01 [PanNuke · fold 3](https://arxiv.org/abs/2003.10778)。基于组织图像和实例标注制作裁剪图、核计数或分割质检示例。
 - D5-02 [PanNuke · fold 3](https://arxiv.org/abs/2003.10778)。基于组织图像和实例标注制作裁剪图、核计数或分割质检示例。
 - D5-101 OpenFlexure 显微镜实拍。实验室采集的显微图像或其分析结果，转为 JPEG。
+
+## EventLab
+
+[来源索引](eventlab/results/catalog.csv) · [预览处理与数据来源](eventlab/web/REPORT.html)。各补充视频的作者、出处与许可列于对应的设备核查页。

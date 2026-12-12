@@ -306,3 +306,14 @@ main > section:not(.hero) { padding-top: 3rem; }
   #board-table .rank { min-width: 1.25rem; }
   .viewer-stage { aspect-ratio: 4/3; }
 }
+
+.masthead .eventlab {display:inline-flex;align-items:center;border:1px solid var(--accent);color:var(--accent);font-weight:600;padding:.3em .7em;border-radius:6px;text-decoration:none}
+.masthead .eventlab:hover {background:var(--accent);color:white}
+@media(max-width:720px){
+ .masthead{position:relative}
+ .masthead .eventlab{position:absolute;right:0;top:.65rem;font-size:.82rem}
+}
+@media(max-width:355px){
+ .masthead .wordmark{font-size:1.12rem}
+ .masthead .eventlab{font-size:.72rem;padding:.26rem .42rem}
+}
