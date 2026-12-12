@@ -19,14 +19,39 @@
     return new URLSearchParams(fragment).get("access") || fragment;
   }
 
+  const atlasNote = $("#atlas-note");
+  const publicNote = atlasNote.textContent;
+  function downloadImages() {
+    return new Promise((resolve, reject) => {
+      const request = new XMLHttpRequest();
+      request.open("GET", "./assets/internal.bin");
+      request.responseType = "arraybuffer";
+      const failed = () => reject(new Error("素材下载失败，请检查网络后重新打开内部链接。"));
+      request.onerror = request.onabort = failed;
+      request.onprogress = ({loaded, total, lengthComputable}) => {
+        const progress = lengthComputable && total
+          ? Math.floor(100 * loaded / total) + "%"
+          : (loaded / 1048576).toFixed(1) + " MB";
+        toggle.textContent = "下载 " + progress;
+        atlasNote.textContent = "正在下载 35 题的图像（" + progress + "），可先浏览问答和评分。";
+        if (dialog.open) status.textContent = atlasNote.textContent;
+      };
+      request.onload = () => {
+        if (request.status !== 200) return failed();
+        toggle.textContent = "解密中…";
+        status.textContent = atlasNote.textContent = "正在解密 35 题的图像…";
+        resolve(new Uint8Array(request.response));
+      };
+      request.send();
+    });
+  }
+
   async function decrypt(token) {
     if (!/^[\w-]{43}$/.test(token)) throw new Error("请粘贴完整的内部链接或访问码。");
     const encoded = token.replaceAll("-", "+").replaceAll("_", "/") + "=";
     const bytes = Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
     const key = await crypto.subtle.importKey("raw", bytes, "AES-GCM", false, ["decrypt"]);
-    const response = await fetch("./assets/internal.bin", {credentials: "omit"});
-    if (!response.ok) throw new Error("素材包暂时无法下载，请稍后重试。");
-    const encrypted = new Uint8Array(await response.arrayBuffer());
+    const encrypted = await downloadImages();
     const plain = await crypto.subtle.decrypt(
       {name: "AES-GCM", iv: encrypted.subarray(0, 12)}, key, encrypted.subarray(12)
     );
@@ -53,20 +78,21 @@
     const token = parseToken(input);
     form.reset();
     toggle.textContent = "加载图像…";
-    status.textContent = "正在解密 35 组图像…";
+    status.textContent = atlasNote.textContent = "正在连接，准备下载内部图像…";
     form.querySelector("button").disabled = true;
     try {
       await decrypt(token);
       unlocked = true;
       teamLink = location.origin + location.pathname + "#access=" + token;
       toggle.textContent = "内部图谱 · 50 题";
-      $("#atlas-note").textContent = "50 题图像已就绪。可逐帧播放、放大细节或并排对照模型回答。";
+      atlasNote.textContent = "50 题图像已就绪。可逐帧播放、放大细节或并排对照模型回答。";
       $("#team-options").hidden = false;
       form.hidden = true;
       status.textContent = "";
       if (dialog.open) dialog.close();
       window.dispatchEvent(new Event("media-ready"));
     } catch (error) {
+      atlasNote.textContent = publicNote;
       toggle.textContent = "内部访问";
       status.textContent = error.name === "OperationError" ? "访问码不匹配，请检查内部链接。" :
         error.name === "TypeError" ? "素材加载失败，请检查网络并通过 HTTPS 打开网站。" : error.message;
@@ -85,7 +111,10 @@
   }
 
   window.microscopyMedia = media;
-  toggle.addEventListener("click", () => dialog.showModal());
+  toggle.addEventListener("click", () => {
+    if (loading) status.textContent = atlasNote.textContent;
+    dialog.showModal();
+  });
   $("#close-access").addEventListener("click", () => dialog.close());
   form.addEventListener("submit", event => {
     event.preventDefault();
